@@ -1,16 +1,6 @@
 {
   "events": [
     {
-      "id": "EV-CPHI-INDIA-2026",
-      "status": "live",
-      "title": "CPHI India 2026",
-      "place": "Yashobhoomi, Dwarka Sector, New Delhi",
-      "dates": "23 – 25 November, 2026",
-      "booth": "Booth: 2L38",
-      "image": "assets/events/new-delhi-redfort.png",
-      "tag": "Meet us at"
-    },
-    {
       "id": "EV-DCAT-WEEK-2027",
       "status": "live",
       "title": "DCAT Week 2027",
@@ -19,6 +9,46 @@
       "booth": "Member Suite: Floor 4",
       "image": "assets/events/new-york.png",
       "tag": "Partnering at"
+    },
+    {
+      "id": "EV-CPHI-JAPAN-2027",
+      "status": "live",
+      "title": "CPHI Japan 2027",
+      "place": "Tokyo, Japan",
+      "dates": "21 – 23 April, 2027",
+      "booth": "Booth: 2C-45",
+      "image": "assets/events/tokyo.jpg",
+      "tag": "Meet us at"
+    },
+    {
+      "id": "EV-IPHEX-2027",
+      "status": "live",
+      "title": "iPHEX 2027",
+      "place": "New Delhi, India",
+      "dates": "19 – 21 August, 2027",
+      "booth": "Booth: 2C-28",
+      "image": "assets/events/new-delhi-indiagate.jpg",
+      "tag": "Meet us at"
+    },
+    {
+      "id": "EV-CPHI-FRANKFURT-2027",
+      "status": "live",
+      "title": "CPHI Frankfurt 2027",
+      "place": "Frankfurt, Germany",
+      "dates": "9 – 11 November, 2027",
+      "booth": "Booth: 42H63",
+      "image": "assets/events/frankfurt.jpg",
+      "tag": "Meet us at"
+    },
+    {
+      "id": "EV-CPHI-INDIA-2027",
+      "status": "live",
+      "title": "CPHI India 2027",
+      "place": "New Delhi, India",
+      "dates": "22 – 24 November, 2027",
+      "booth": "Booth: 1G-44",
+      "image": "assets/events/new-delhi-redfort.png",
+      "tag": "Meet us at"
     }
   ],
   "news": [
@@ -102,6 +132,16 @@
       "dates": "2 – 4 November, 2026",
       "booth": "Booth: Hall B-114",
       "image": "assets/events/stockholm.png",
+      "tag": "Meet us at"
+    },
+    {
+      "id": "EV-CPHI-INDIA-2026",
+      "status": "concluded",
+      "title": "CPHI India 2026",
+      "place": "Yashobhoomi, Dwarka Sector, New Delhi",
+      "dates": "23 – 25 November, 2026",
+      "booth": "Booth: 2L38",
+      "image": "assets/events/new-delhi-redfort.png",
       "tag": "Meet us at"
     }
   ]
