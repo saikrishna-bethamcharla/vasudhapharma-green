@@ -227,9 +227,8 @@
   position: relative;
   overflow: visible;
   cursor: grab;
-  /* Instant 0ms Visual Placeholder: Soft emerald atmospheric depth matches 3D globe immediately */
-  background: radial-gradient(circle at 45% 42%, rgba(5, 150, 105, 0.22) 0%, rgba(2, 44, 34, 0.40) 48%, rgba(4, 26, 19, 0.70) 76%, rgba(3, 18, 14, 0.90) 100%);
-  box-shadow: inset 0 0 40px rgba(29, 184, 138, 0.25), 0 0 50px rgba(5, 150, 105, 0.12);
+  background: transparent;
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -239,41 +238,11 @@
   cursor: grabbing;
 }
 
-/* Atmospheric Multi-Layer Glow Halos wrapping the half sphere */
-.vp-globe-shadow-grp {
-  position: absolute;
-  inset: 1.5%;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 1;
-}
-
+/* Halo layers disabled per clean globe look */
+.vp-globe-shadow-grp,
 .vp-globe-shadow {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.vp-globe-shadow.vp-shadow-emerald {
-  box-shadow: 0 0.65rem 2.2rem 0 rgba(29, 184, 138, 0.40),
-              inset 0 -6.5rem 5rem -3.5rem #059669,
-              inset 0 -8rem 11rem 0.6rem rgba(2, 44, 34, 0.95);
-}
-
-.vp-globe-shadow.vp-shadow-cyan {
-  box-shadow: inset 0 8.5rem 8.5rem -2.5rem rgba(14, 165, 233, 0.40),
-              inset 0 20rem 17rem -4rem rgba(15, 23, 42, 0.92);
-}
-
-.vp-globe-shadow.vp-shadow-plus {
-  box-shadow: -0.85rem -1.25rem 3rem 0 rgba(29, 184, 138, 0.25),
-              inset 0 2rem 4rem -2rem rgba(110, 231, 192, 0.35);
-  opacity: 0.6;
-}
-
-.vp-globe-shadow.vp-shadow-ambient {
-  box-shadow: 0 0 60px rgba(29, 184, 138, 0.20);
+  display: none !important;
+  box-shadow: none !important;
 }
 
 #vpGlobeCanvas {
