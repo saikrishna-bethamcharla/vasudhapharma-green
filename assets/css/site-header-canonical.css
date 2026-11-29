@@ -2048,6 +2048,14 @@ footer::after {
   color: #ffffff !important;
 }
 
+/* Hide decorative hero/section pill badges */
+.cp-hero-badge,
+.rp-hero-badge,
+.vp-events-badge,
+.section-badge {
+  display: none !important;
+}
+
 /* Keyboard accessibility: preserve visible focus ring across all controls */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid #0A7356 !important;
