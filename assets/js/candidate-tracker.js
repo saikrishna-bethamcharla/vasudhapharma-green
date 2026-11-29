@@ -40,15 +40,91 @@
       statusLabel: 'Technical Evaluation In Progress',
       statusClass: 'in-progress',
       reviewerNote: 'Application profile approved by Talent Acquisition. Non-infringing route scouting case study is currently under technical review by Principal Scientist.'
+    },
+    'VP-TN-2026-B812FA': {
+      id: 'VP-TN-2026-B812FA',
+      name: 'Ananya Reddy',
+      role: 'Talent Network — Regulatory Affairs & DMF Submissions',
+      location: 'Corporate Office, Hyderabad',
+      appliedDate: '15 September, 2026',
+      currentStep: 2,
+      statusLabel: 'Matched to Upcoming Role',
+      statusClass: 'in-progress',
+      source: 'talent_network',
+      reviewerNote: 'Profile verified in the Vasudha Talent Network and shortlisted for upcoming USFDA/EDQM DMF filing openings.'
     }
   };
 
-  const STEPS_DATA = [
-    { num: 1, title: 'Profile Screening', desc: 'Initial CV & cGMP credential evaluation by Talent Acquisition' },
-    { num: 2, title: 'Technical Assessment', desc: 'Written synthesis / chromatography evaluation' },
-    { num: 3, title: 'Panel Interview', desc: 'Department Head & Technical Leadership consultation' },
-    { num: 4, title: 'Offer & Onboarding', desc: 'Formal offer issuance, verification & Day-1 induction' }
-  ];
+  function getCategoryConfig(app) {
+    const id = String(app.id || '').toUpperCase();
+    const role = String(app.role || '').toLowerCase();
+    const src = String(app.source || '').toLowerCase();
+
+    if (src === 'talent_network' || id.startsWith('VP-TN-')) {
+      return {
+        categoryLabel: 'Talent Network Track',
+        steps: [
+          { num: 1, title: 'Profile Registered', desc: 'Added to Vasudha Talent Network & skill-matched pool' },
+          { num: 2, title: 'Role Alignment', desc: 'Matched against openings across Units 1–5 & R&D' },
+          { num: 3, title: 'Recruiter Outreach', desc: 'Direct Talent Acquisition invite for matching roles' },
+          { num: 4, title: 'Fast-Track Interview', desc: 'Priority technical panel & formal offer discussion' }
+        ]
+      };
+    }
+    if (id.includes('-GET') || role.includes('trainee') || role.includes('fresher') || role.includes('graduate')) {
+      return {
+        categoryLabel: 'Campus / Trainee Track',
+        steps: [
+          { num: 1, title: 'Profile Screening', desc: 'Academic credentials & core discipline eligibility check' },
+          { num: 2, title: 'Aptitude & Technical Test', desc: 'Written domain fundamentals & analytical evaluation' },
+          { num: 3, title: 'Technical & HR Panel', desc: 'Department mentor & HR leadership interaction' },
+          { num: 4, title: 'Offer & Induction', desc: 'Appointment letter & structured plant/R&D induction' }
+        ]
+      };
+    }
+    if (id.includes('-QA') || id.includes('-QC') || role.includes('quality') || /\bqa\b|\bqc\b/.test(role)) {
+      return {
+        categoryLabel: 'Quality & Compliance Track',
+        steps: [
+          { num: 1, title: 'Profile Screening', desc: 'CV & cGMP / ICH Q7 / regulatory audit review' },
+          { num: 2, title: 'Quality Assessment', desc: 'Analytical methods, OOS/CAPA & data integrity check' },
+          { num: 3, title: 'QA/QC Leadership Panel', desc: 'Site Quality Head & Technical Leadership consultation' },
+          { num: 4, title: 'Offer & Onboarding', desc: 'Formal offer issuance, verification & Day-1 induction' }
+        ]
+      };
+    }
+    if (id.includes('-RND') || role.includes('research') || role.includes('scientist') || role.includes('synthesis') || role.includes('r&d')) {
+      return {
+        categoryLabel: 'R&D & Process Chemistry Track',
+        steps: [
+          { num: 1, title: 'Profile Screening', desc: 'Publication, patent & route-scouting background review' },
+          { num: 2, title: 'Technical Case Study', desc: 'Non-infringing synthesis, process safety & scale-up' },
+          { num: 3, title: 'R&D Leadership Panel', desc: 'Principal Scientist & R&D Head technical discussion' },
+          { num: 4, title: 'Offer & Onboarding', desc: 'Formal offer issuance & Vikasith R&D induction' }
+        ]
+      };
+    }
+    if (role.includes('production') || role.includes('manufacturing') || role.includes('plant') || role.includes('engineer') || role.includes('ehs') || role.includes('safety')) {
+      return {
+        categoryLabel: 'Manufacturing & Operations Track',
+        steps: [
+          { num: 1, title: 'Profile Screening', desc: 'Plant operations, equipment & cGMP/EHS review' },
+          { num: 2, title: 'Technical & Safety Check', desc: 'Batch execution, process control & safety protocols' },
+          { num: 3, title: 'Plant Leadership Panel', desc: 'Unit Head, Operations & HR leadership consultation' },
+          { num: 4, title: 'Offer & Onboarding', desc: 'Formal offer issuance, medical check & site induction' }
+        ]
+      };
+    }
+    return {
+      categoryLabel: 'Corporate & Regulatory Track',
+      steps: [
+        { num: 1, title: 'Profile Screening', desc: 'Initial CV & domain credential evaluation by TA' },
+        { num: 2, title: 'Domain Assessment', desc: 'Functional expertise & role-specific evaluation' },
+        { num: 3, title: 'Panel Interview', desc: 'Department Head & Leadership consultation' },
+        { num: 4, title: 'Offer & Onboarding', desc: 'Formal offer issuance, verification & Day-1 induction' }
+      ]
+    };
+  }
 
   function initTracker() {
     const portalBox = document.querySelector('.cp-form-box');
@@ -138,8 +214,10 @@
           } catch (e) {}
         }
 
-        // Default sample view
-        fetchStatus('VP-2026-GET');
+        // Keep result area empty until user enters a Reference ID and clicks Track Status (or clicks a sample chip)
+        if (!searchInput.value.trim()) {
+          resultContainer.innerHTML = '';
+        }
       }
     }
 
@@ -230,6 +308,8 @@
       const safeStatusLabel = escapeHtml(app.statusLabel || 'Profile Screening');
       const safeStatusClass = escapeHtml(app.statusClass || 'in-progress');
       const safeNotes = escapeHtml(app.reviewerNote || 'Your application credentials have been registered in the hiring pipeline. Initial qualification screening is in progress.');
+      const catConfig = getCategoryConfig(app);
+      const stepsData = catConfig.steps;
 
       resultContainer.innerHTML = `
         <div class="cat-result-card">
@@ -238,6 +318,9 @@
               <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
                 <span style="font-size:12px; font-weight:800; color:var(--cat-primary); text-transform:uppercase; letter-spacing:0.06em; font-family:monospace;">
                   Reference ID: ${safeId}
+                </span>
+                <span style="background:#ECFDF5; color:#0A7356; border:1px solid #A7F3D0; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:4px; text-transform:uppercase;">
+                  ${escapeHtml(catConfig.categoryLabel)}
                 </span>
                 ${app.source === 'talent_network' ? `
                   <span class="cat-live-pill" style="background:#E0F2FE; color:#0369A1; border:1px solid #BAE6FD;">
@@ -271,7 +354,7 @@
 
           <!-- 4-Stage Stepper -->
           <div class="cat-stepper">
-            ${STEPS_DATA.map(step => {
+            ${stepsData.map(step => {
               let stateClass = '';
               let circleContent = step.num;
               if (step.num < stepNum) {
