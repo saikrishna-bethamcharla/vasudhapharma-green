@@ -4400,25 +4400,9 @@
       overflow: hidden;
     }
 
-    /* Address */
+    /* Address hidden visually on unit cards (kept in DOM for Copy address button) */
     .vp-fac-address-wrap {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
-      line-height: 1.48;
-      color: #334155;
-    }
-    .vp-fac-address-wrap svg {
-      flex-shrink: 0;
-      width: 15px;
-      height: 15px;
-      margin-top: 2px;
-      color: #0E8F6C;
-    }
-    .vp-fac-address {
-      font-style: normal;
-      color: #334155;
+      display: none !important;
     }
 
     /* Borderless single-line metadata rows (no nested box clutter) */
