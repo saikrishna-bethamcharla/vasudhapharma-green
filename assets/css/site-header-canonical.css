@@ -2029,3 +2029,63 @@ footer::after {
     border: none !important;
   }
 }
+
+/* ─── SIGNATURE GRADIENT BANNERS, TABS & MODALS + UX ACCESSIBILITY POLISH ── */
+.news-modal-head,
+.gov-modal-head,
+.vp-modal-header,
+.news-filter-btn.active,
+.vp-tab.active,
+.cat-tab.active {
+  background: linear-gradient(90deg, #0E8F6C 0%, #1DB88A 55%, #2F7DE1 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.vp-glass-book-btn {
+  background: linear-gradient(90deg, #0A7356 0%, #0E8F6C 55%, #1D64C9 100%) !important;
+  color: #ffffff !important;
+}
+
+/* Keyboard accessibility: preserve visible focus ring across all controls */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #0A7356 !important;
+  outline-offset: 2px !important;
+}
+
+/* Readable minimum table & filter text on product pages */
+.api-table td,
+.api-table th,
+.pellet-table td,
+.pellet-table th,
+.int-table td,
+.int-table th,
+.pip-table td,
+.pip-table th,
+.udev-table td,
+.udev-table th,
+.cmo-table td,
+.cmo-table th,
+.api-table p,
+.udev-table p,
+.api-table li,
+.udev-table li {
+  font-size: max(12.5px, 0.8125rem);
+}
+
+/* Comfortable mobile touch targets (>= 38px) on utility bar & filter pills */
+@media (max-width: 768px) {
+  .top-utility-bar a,
+  .top-utility-bar button,
+  .vp-util-bar a,
+  .vp-util-bar button,
+  .api-filter-pill,
+  .news-filter-btn {
+    min-height: 38px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+}

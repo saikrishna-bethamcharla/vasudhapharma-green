@@ -477,7 +477,7 @@
   box-shadow: 0 2px 8px rgba(220, 38, 38, 0.12);
 }
 .vp-rfq-btn-submit {
-  background: linear-gradient(135deg, #0E8F6C 0%, #10B981 100%);
+  background: linear-gradient(90deg, #0A7356 0%, #0E8F6C 55%, #1D64C9 100%);
   color: #FFFFFF;
   border: none;
   padding: 11px 24px;
@@ -489,11 +489,11 @@
   align-items: center;
   gap: 8px;
   box-shadow: 0 4px 16px rgba(14, 143, 108, 0.35);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), filter 0.25s ease, box-shadow 0.25s ease;
   user-select: none;
 }
 .vp-rfq-btn-submit:hover {
-  background: linear-gradient(135deg, #0B7A5C 0%, #0E8F6C 100%);
+  filter: brightness(0.94);
   transform: translateY(-2px);
   box-shadow: 0 6px 22px rgba(14, 143, 108, 0.45);
 }
@@ -606,10 +606,11 @@
   color: #0F172A !important;
 }
 .api-filter-pill.active {
-  background: #0E8F6C !important;
+  background: linear-gradient(90deg, #0E8F6C 0%, #1DB88A 55%, #2F7DE1 100%) !important;
   color: #FFFFFF !important;
-  border-color: #0E8F6C !important;
-  box-shadow: 0 2px 6px rgba(14, 143, 108, 0.25) !important;
+  border-color: transparent !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 2px 8px rgba(14, 143, 108, 0.28) !important;
 }
 
 /* ===== 8. Pellet Table 6-Column Layout Alignment ===== */
