@@ -1695,6 +1695,43 @@ footer::after {
   vertical-align: middle !important;
 }
 
+/* Zailabs credit relocated into glassy footer Connect/Contact column */
+.footer-zailabs-wrap {
+  margin-top: 22px !important;
+  padding-top: 16px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+.footer-zailabs-credit {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 9999px !important;
+  padding: 7px 16px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14) !important;
+  font-family: 'Inter', -apple-system, sans-serif !important;
+  font-size: 13px !important;
+  color: #475569 !important;
+  white-space: nowrap !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.footer-zailabs-credit:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 16px rgba(29, 184, 138, 0.28) !important;
+}
+
+.footer-zailabs-credit a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  color: #0f172a !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
 @media (max-width: 1240px) {
   .footer-bottom-right {
     margin-right: 20px !important;
