@@ -66,7 +66,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'leads_csv') {
   $out = fopen('php://output', 'w');
   // Output BOM for Excel UTF-8 compatibility
   fputs($out, "\xEF\xBB\xBF");
-  fputcsv($out, ['Reference ID', 'Type / Channel', 'Date', 'Client Name', 'Email', 'Phone', 'Company / Org', 'Product / Service', 'Category', 'Quantity', 'Grade / Reg', 'Status', 'Technical Dossier / Requirements']);
+  fputcsv($out, ['Reference ID', 'Type / Channel', 'Date', 'Client Name', 'Email', 'Phone', 'Company / Org', 'Product / Service', 'Category', 'Quantity', 'Grade / Reg', 'Technical Dossier / Requirements']);
   foreach ($unifiedLeads as $l) {
     fputcsv($out, [
       $l['id'] ?? '',
@@ -80,7 +80,6 @@ if (isset($_GET['export']) && $_GET['export'] === 'leads_csv') {
       $l['category'] ?? ($l['productCategory'] ?? ''),
       $l['quantity'] ?? ($l['qty'] ?? ''),
       $l['reg'] ?? ($l['regulatoryStatus'] ?? ($l['spec'] ?? '')),
-      $l['status'] ?? 'New',
       str_replace(["\r\n", "\r", "\n"], ' | ', $l['description'] ?? ($l['message'] ?? ''))
     ]);
   }
@@ -95,50 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   staff_verify_csrf();
   $action = $_POST['action'] ?? '';
 
-  // 1. Update Lead Status / Notes
-  if ($action === 'update_lead_status') {
-    $leadId = trim($_POST['lead_id'] ?? '');
-    $newStatus = trim($_POST['status'] ?? 'New');
-    $internalNotes = trim($_POST['internal_notes'] ?? '');
-    $origin = trim($_POST['source_origin'] ?? 'enquiries');
 
-    $found = false;
-    if ($origin === 'contacts') {
-      foreach ($contacts as &$c) {
-        if (($c['id'] ?? '') === $leadId) {
-          $c['status'] = $newStatus;
-          if ($internalNotes !== '') $c['internal_notes'] = $internalNotes;
-          $c['updated_at'] = date('Y-m-d H:i:s');
-          $found = true;
-          break;
-        }
-      }
-      if ($found) {
-        staff_save_contacts($contacts);
-        staff_log_audit('lead_status_changed', "Updated contact inquiry $leadId status to $newStatus", $leadId, 'Commercial Leads');
-        $msg = 'Contact inquiry "' . htmlspecialchars($leadId) . '" status updated to ' . htmlspecialchars($newStatus) . '.';
-      }
-    } else {
-      foreach ($enquiries as &$e) {
-        if (($e['id'] ?? '') === $leadId) {
-          $e['status'] = $newStatus;
-          if ($internalNotes !== '') $e['internal_notes'] = $internalNotes;
-          $e['updated_at'] = date('Y-m-d H:i:s');
-          $found = true;
-          break;
-        }
-      }
-      if ($found) {
-        staff_save_enquiries($enquiries);
-        staff_log_audit('lead_status_changed', "Updated commercial inquiry $leadId status to $newStatus", $leadId, 'Commercial Leads');
-        $msg = 'Commercial lead "' . htmlspecialchars($leadId) . '" status updated to ' . htmlspecialchars($newStatus) . '.';
-      }
-    }
-
-    // Refresh unified stream
-    header('Location: marketing.php?tab=leads&msg=' . urlencode($msg));
-    exit;
-  }
 
   // 2. Catalog: Save Product Item
   if ($action === 'save_item') {
@@ -748,9 +704,6 @@ foreach ($data['items'] as $it) {
   <a href="marketing.php?tab=leads" class="btn" style="<?php echo $currentTab === 'leads' ? 'background:var(--sp-primary); color:#FFFFFF; font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,0.1);' : 'background:transparent; color:#475569; font-weight:500; border:none; box-shadow:none;'; ?> font-size:12.5px; border-radius:8px; padding:7px 14px;">
     <span>Commercial Inquiries &amp; Leads</span>
     <span style="background:<?php echo $currentTab === 'leads' ? 'rgba(255,255,255,0.25)' : '#CBD5E1'; ?>; color:<?php echo $currentTab === 'leads' ? '#FFFFFF' : '#334155'; ?>; padding:1px 7px; border-radius:10px; font-size:11px; margin-left:4px;"><?php echo $leadStats['total']; ?></span>
-    <?php if ($leadStats['new'] > 0): ?>
-      <span style="background:#EF4444; color:#FFFFFF; font-size:10px; font-weight:800; padding:1px 6px; border-radius:10px; margin-left:2px;"><?php echo $leadStats['new']; ?> NEW</span>
-    <?php endif; ?>
   </a>
   <a href="marketing.php?tab=catalog" class="btn" style="<?php echo $currentTab === 'catalog' ? 'background:var(--sp-primary); color:#FFFFFF; font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,0.1);' : 'background:transparent; color:#475569; font-weight:500; border:none; box-shadow:none;'; ?> font-size:12.5px; border-radius:8px; padding:7px 14px;">
     <span>Product Catalog Manager</span>
@@ -772,7 +725,7 @@ foreach ($data['items'] as $it) {
     <div class="stat-card">
       <div class="stat-label">Total Received Leads</div>
       <div class="stat-num"><?php echo $leadStats['total']; ?></div>
-      <div class="stat-sub"><?php echo $leadStats['new']; ?> unread &bull; <?php echo $leadStats['in_review']; ?> in review</div>
+      <div class="stat-sub">All incoming website channels</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">CDMO &amp; CDA Proposals</div>
@@ -797,7 +750,7 @@ foreach ($data['items'] as $it) {
       <div>
         <h2 style="margin:0; font-size:18px;">Incoming Client Leads Registry (<span id="visibleLeadsCount"><?php echo count($unifiedLeads); ?></span> / <?php echo count($unifiedLeads); ?>)</h2>
         <div style="font-size:12.5px; color:var(--sp-text-muted); margin-top:2px;">
-          Filter by channel, search by client, company, or molecule, and update lead pipeline status in real-time.
+          Filter by channel, search by client, company, or molecule, and inspect technical dossiers.
         </div>
       </div>
     </div>
@@ -826,7 +779,6 @@ foreach ($data['items'] as $it) {
           <th>Buyer / Company</th>
           <th>Product / Molecule</th>
           <th>Quantity &amp; Specs</th>
-          <th>Status</th>
           <th style="text-align:right">Actions</th>
         </tr>
       </thead>
@@ -841,12 +793,6 @@ foreach ($data['items'] as $it) {
         elseif (strpos($lowType, 'regional') !== false) { $channelKey = 'regional'; $badgeClass = 'badge-regional'; }
         elseif (strpos($lowType, 'rfq') !== false || strpos($lowType, 'product') !== false) { $channelKey = 'rfq'; $badgeClass = 'badge-rfq'; }
 
-        $status = $l['status'] ?? 'New';
-        $statusClass = 'status-new';
-        if ($status === 'In Review') $statusClass = 'status-review';
-        elseif ($status === 'Quoted') $statusClass = 'status-quoted';
-        elseif ($status === 'Closed') $statusClass = 'status-closed';
-
         $phone = preg_replace('/[^0-9+]/', '', $l['phone'] ?? '');
         $email = $l['email'] ?? '';
         $name = $l['name'] ?? 'Prospective Client';
@@ -855,9 +801,8 @@ foreach ($data['items'] as $it) {
         $qty = $l['quantity'] ?? ($l['qty'] ?? ($l['quantityRequired'] ?? '—'));
         $desc = $l['description'] ?? ($l['message'] ?? '');
         $leadId = $l['id'] ?? 'VP-LEAD';
-        $origin = $l['source_origin'] ?? 'enquiries';
       ?>
-        <tr data-channel="<?php echo $channelKey; ?>" data-status="<?php echo htmlspecialchars($status); ?>">
+        <tr data-channel="<?php echo $channelKey; ?>">
           <td>
             <code style="background:#F1F5F9; font-weight:700; color:#0F172A; padding:2px 6px; border-radius:4px; font-size:11.5px;"><?php echo htmlspecialchars($leadId); ?></code>
             <div style="font-size:11.5px; color:#64748B; margin-top:3px;"><?php echo htmlspecialchars($l['date'] ?? 'Recent'); ?></div>
@@ -888,9 +833,6 @@ foreach ($data['items'] as $it) {
             <?php if (!empty($l['reg']) || !empty($l['spec'])): ?>
               <div style="font-size:11px; color:#64748B;"><?php echo htmlspecialchars($l['reg'] ?: $l['spec']); ?></div>
             <?php endif; ?>
-          </td>
-          <td>
-            <span class="status-pill <?php echo $statusClass; ?>"><?php echo htmlspecialchars($status); ?></span>
           </td>
           <td style="text-align:right; white-space:nowrap;">
             <button type="button" class="btn btn-ghost" style="padding:5px 9px; font-size:11.5px;" onclick="openLeadModal(<?php echo htmlspecialchars(json_encode($l), ENT_QUOTES, 'UTF-8'); ?>)">
@@ -943,34 +885,9 @@ foreach ($data['items'] as $it) {
         <div id="modalDescription" style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:14px; font-size:13px; line-height:1.6; white-space:pre-wrap; max-height:200px; overflow-y:auto; color:#1E293B; font-family:monospace;"></div>
       </div>
 
-      <!-- Status Update Form -->
-      <form method="post" action="marketing.php?tab=leads" style="background:#F1F5F9; border-radius:10px; padding:16px; border:1px solid #E2E8F0;">
-        <?php echo staff_csrf_field(); ?>
-        <input type="hidden" name="action" value="update_lead_status">
-        <input type="hidden" name="lead_id" id="formLeadId" value="">
-        <input type="hidden" name="source_origin" id="formSourceOrigin" value="">
-
-        <div style="display:grid; grid-template-columns: 1fr 2fr; gap:12px; align-items:end;">
-          <div>
-            <label style="font-size:12px; font-weight:700; color:#334155;">Pipeline Status</label>
-            <select name="status" id="formLeadStatus" style="width:100%; padding:8px 10px; font-size:13px; border-radius:6px; border:1px solid #CBD5E1; background:#FFFFFF;">
-              <option value="New">● New (Unread)</option>
-              <option value="In Review">⏳ In Review</option>
-              <option value="Quoted">💼 Quoted / Commercial Pack Sent</option>
-              <option value="Closed">✓ Closed / Completed</option>
-            </select>
-          </div>
-          <div>
-            <label style="font-size:12px; font-weight:700; color:#334155;">Internal Ops &amp; Sales Notes</label>
-            <input type="text" name="internal_notes" id="formInternalNotes" placeholder="e.g. Sent CDA draft on 21 Oct; assigned to Unit-3 technical team..." style="width:100%; padding:8px 10px; font-size:13px; border-radius:6px; border:1px solid #CBD5E1; background:#FFFFFF;">
-          </div>
-        </div>
-
-        <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
-          <button type="button" onclick="closeLeadModal();" class="btn btn-ghost" style="font-size:12.5px;">Close</button>
-          <button type="submit" class="btn btn-primary" style="font-size:12.5px; font-weight:700;">Save Status Updates</button>
-        </div>
-      </form>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" onclick="closeLeadModal();" class="btn btn-ghost" style="font-size:12.5px;">Close</button>
+      </div>
     </div>
   </div>
 
@@ -1033,11 +950,6 @@ foreach ($data['items'] as $it) {
     document.getElementById('modalProduct').textContent = lead.product || lead.productName || 'General Sourcing';
     document.getElementById('modalQty').textContent = lead.quantity || lead.qty || lead.quantityRequired || 'Not specified';
     document.getElementById('modalDescription').textContent = lead.description || lead.message || 'No additional technical notes provided.';
-
-    document.getElementById('formLeadId').value = lead.id || '';
-    document.getElementById('formSourceOrigin').value = lead.source_origin || 'enquiries';
-    document.getElementById('formLeadStatus').value = lead.status || 'New';
-    document.getElementById('formInternalNotes').value = lead.internal_notes || '';
 
     document.getElementById('leadModalBackdrop').style.display = 'flex';
   }
