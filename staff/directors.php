@@ -1982,35 +1982,46 @@ function deletePhotoNow(type) {
   const name = isDir ? document.getElementById('edit_name').value : document.getElementById('edit_mgmt_name').value;
   if (!id) return;
 
-  if (!confirm('Are you sure you want to permanently delete the portrait photo for "' + name + '" right now? The profile will immediately revert to clean text view and re-sync all website pages.')) {
-    return;
+  const submitDeletePhoto = () => {
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'directors.php' + (isDir ? '' : '?tab=management');
+
+    const csrfInput = document.createElement('input');
+    csrfInput.type = 'hidden';
+    csrfInput.name = 'csrf_token';
+    const existingCsrf = document.querySelector('input[name="csrf_token"]');
+    csrfInput.value = existingCsrf ? existingCsrf.value : '';
+    form.appendChild(csrfInput);
+
+    const actionInput = document.createElement('input');
+    actionInput.type = 'hidden';
+    actionInput.name = 'action';
+    actionInput.value = isDir ? 'delete_director_photo' : 'delete_management_photo';
+    form.appendChild(actionInput);
+
+    const idInput = document.createElement('input');
+    idInput.type = 'hidden';
+    idInput.name = 'id';
+    idInput.value = id;
+    form.appendChild(idInput);
+
+    document.body.appendChild(form);
+    form.submit();
+  };
+
+  const msg = 'Are you sure you want to permanently delete the portrait photo for "' + name + '" right now? The profile will immediately revert to clean text view and re-sync all website pages.';
+  if (typeof window.vpConfirmModal === 'function') {
+    window.vpConfirmModal({
+      variant: 'danger',
+      title: 'Confirm Photo Deletion',
+      message: msg,
+      confirmText: 'Yes, Delete Photo',
+      onConfirm: submitDeletePhoto
+    });
+  } else if (confirm(msg)) {
+    submitDeletePhoto();
   }
-
-  const form = document.createElement('form');
-  form.method = 'POST';
-  form.action = 'directors.php' + (isDir ? '' : '?tab=management');
-  
-  const csrfInput = document.createElement('input');
-  csrfInput.type = 'hidden';
-  csrfInput.name = 'csrf_token';
-  const existingCsrf = document.querySelector('input[name="csrf_token"]');
-  csrfInput.value = existingCsrf ? existingCsrf.value : '';
-  form.appendChild(csrfInput);
-
-  const actionInput = document.createElement('input');
-  actionInput.type = 'hidden';
-  actionInput.name = 'action';
-  actionInput.value = isDir ? 'delete_director_photo' : 'delete_management_photo';
-  form.appendChild(actionInput);
-
-  const idInput = document.createElement('input');
-  idInput.type = 'hidden';
-  idInput.name = 'id';
-  idInput.value = id;
-  form.appendChild(idInput);
-
-  document.body.appendChild(form);
-  form.submit();
 }
 
 function openEditModal(d) {
