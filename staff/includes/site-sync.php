@@ -66,7 +66,7 @@ function staff_sync_foundation_marquees_to_html($data, $siteRoot) {
   if (is_file($indexPath)) {
     $indexHtml = file_get_contents($indexPath);
     if ($indexHtml) {
-      $indexHtml = preg_replace('/(<div class="fg-track" id="fgTrackMoments">)[\s\S]*?(<\/div>\s*<\/div>\s*<\/div>\s*<\/section>\s*<!-- CTA Banner)/i', '$1' . "\n" . $mHtml . '        </div>' . "\n" . '      </div>' . "\n" . '    </div>' . "\n" . '  </section>' . "\n\n  <!-- CTA Banner', $indexHtml);
+      $indexHtml = preg_replace('/(<div class="fg-track" id="fgTrackMoments">)[\s\S]*?(<\/div>\s*<\/div>\s*<\/div>\s*<\/section>\s*<!-- CTA Banner)/i', '$1' . "\n" . $mHtml . '        </div>' . "\n" . '      </div>' . "\n" . '    </div>' . "\n" . '  </section>' . "\n\n" . '  <!-- CTA Banner', $indexHtml);
       @file_put_contents($indexPath, $indexHtml);
     }
   }

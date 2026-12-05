@@ -194,7 +194,7 @@ function staff_require_desk($desk) {
  */
 function staff_safe_unlink(string $relOrAbsPath, string $allowedSubdir = 'assets'): bool {
   $relOrAbsPath = trim($relOrAbsPath);
-  if ($relOrAbsPath === '' || str_contains($relOrAbsPath, "\0")) {
+  if ($relOrAbsPath === '' || strpos($relOrAbsPath, "\0") !== false) {
     return false;
   }
   $siteRoot = realpath(dirname(staff_root()));
@@ -206,14 +206,14 @@ function staff_safe_unlink(string $relOrAbsPath, string $allowedSubdir = 'assets
     return false;
   }
   $normalized = str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $relOrAbsPath);
-  $candidate = str_starts_with($normalized, $siteRoot)
+  $candidate = strncmp($normalized, $siteRoot, strlen($siteRoot)) === 0
     ? $normalized
     : ($siteRoot . DIRECTORY_SEPARATOR . ltrim($normalized, DIRECTORY_SEPARATOR));
   $target = realpath($candidate);
   if ($target === false || !is_file($target)) {
     return false;
   }
-  if (!str_starts_with($target, $allowedBase . DIRECTORY_SEPARATOR)) {
+  if (strncmp($target, $allowedBase . DIRECTORY_SEPARATOR, strlen($allowedBase . DIRECTORY_SEPARATOR)) !== 0) {
     return false;
   }
   return @unlink($target);
@@ -280,13 +280,13 @@ function staff_sanitize_and_save_image(array $fileUpload, string $targetDir, str
   if ($fh) fclose($fh);
 
   $magicOk = false;
-  if (($ext === 'jpg' || $ext === 'jpeg') && str_starts_with($header, "\xFF\xD8\xFF")) {
+  if (($ext === 'jpg' || $ext === 'jpeg') && strncmp($header, "\xFF\xD8\xFF", 3) === 0) {
     $magicOk = true;
-  } elseif ($ext === 'png' && str_starts_with($header, "\x89PNG\r\n\x1a\n")) {
+  } elseif ($ext === 'png' && strncmp($header, "\x89PNG\r\n\x1a\n", 8) === 0) {
     $magicOk = true;
-  } elseif ($ext === 'webp' && str_starts_with($header, "RIFF") && substr($header, 8, 4) === "WEBP") {
+  } elseif ($ext === 'webp' && strncmp($header, "RIFF", 4) === 0 && substr($header, 8, 4) === "WEBP") {
     $magicOk = true;
-  } elseif ($ext === 'gif' && (str_starts_with($header, "GIF87a") || str_starts_with($header, "GIF89a"))) {
+  } elseif ($ext === 'gif' && (strncmp($header, "GIF87a", 6) === 0 || strncmp($header, "GIF89a", 6) === 0)) {
     $magicOk = true;
   }
 
@@ -369,11 +369,11 @@ function staff_validate_and_save_document(array $fileUpload, string $targetDir, 
   if ($fh) fclose($fh);
 
   $magicValid = false;
-  if ($ext === 'pdf' && str_starts_with($headerBytes, "%PDF-")) {
+  if ($ext === 'pdf' && strncmp($headerBytes, "%PDF-", 5) === 0) {
     $magicValid = true;
-  } elseif ($ext === 'doc' && str_starts_with($headerBytes, "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1")) {
+  } elseif ($ext === 'doc' && strncmp($headerBytes, "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1", 8) === 0) {
     $magicValid = true;
-  } elseif ($ext === 'docx' && str_starts_with($headerBytes, "PK\x03\x04")) {
+  } elseif ($ext === 'docx' && strncmp($headerBytes, "PK\x03\x04", 4) === 0) {
     $magicValid = true;
   }
 
