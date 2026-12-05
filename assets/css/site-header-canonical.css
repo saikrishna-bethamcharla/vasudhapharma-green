@@ -290,7 +290,7 @@ header.is-sticky .header-inner {
     letter-spacing: 0.025em !important;
     font-weight: 800 !important;
     line-height: 1.15 !important;
-    color: #006039 !important;
+    color: #EC3237 !important;
     white-space: nowrap !important;
     text-transform: uppercase !important;
     display: block !important;
@@ -547,7 +547,7 @@ header .anniv-ring,
   inset: 2px !important;
   border-radius: 50% !important;
   border: 2.5px solid transparent !important;
-  border-top-color: #006039 !important;
+  border-top-color: #EC3237 !important;
   border-right-color: rgba(236, 50, 55, 0.35) !important;
   border-bottom-color: rgba(184, 134, 11, 0.75) !important;
   border-left-color: rgba(236, 50, 55, 0.2) !important;
@@ -563,7 +563,7 @@ header .anniv-ring--2,
   border-radius: 50% !important;
   border: 2.5px solid transparent !important;
   border-top-color: rgba(184, 134, 11, 0.9) !important;
-  border-right-color: #006039 !important;
+  border-right-color: #EC3237 !important;
   border-bottom-color: transparent !important;
   border-left-color: rgba(184, 134, 11, 0.45) !important;
   box-shadow: none !important;
@@ -596,7 +596,7 @@ header .anniv-num,
   font-size: 21px !important;
   font-weight: 800 !important;
   line-height: 1 !important;
-  color: #006039 !important;
+  color: #EC3237 !important;
   letter-spacing: -0.5px !important;
   display: block !important;
   text-align: center !important;
@@ -610,7 +610,7 @@ header .anniv-lbl,
   font-size: 8px !important;
   font-weight: 700 !important;
   letter-spacing: 0.12em !important;
-  color: #006039 !important;
+  color: #EC3237 !important;
   margin-top: 2px !important;
   display: block !important;
   text-align: center !important;
@@ -626,7 +626,7 @@ header .header-right .anniv-badge-wrap .anniv-since {
   font-style: italic !important;
   font-weight: 700 !important;
   font-size: 19px !important;
-  color: #006039 !important;
+  color: #EC3237 !important;
   letter-spacing: 0.06em !important;
   margin-top: 3px !important;
   white-space: nowrap !important;
@@ -1625,7 +1625,7 @@ footer::after {
   letter-spacing: 0.025em !important;
   font-weight: 800 !important;
   line-height: 1.15 !important;
-  color: #006039 !important;
+  color: #EC3237 !important;
   white-space: nowrap !important;
   text-transform: uppercase !important;
   display: block !important;
