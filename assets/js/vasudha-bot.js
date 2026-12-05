@@ -503,8 +503,7 @@
           <img src="${LOGO_SRC}" alt="Vasudha Assistant" onerror="this.src='${BASE_PREFIX}assets/vasudha-logo.webp'">
         </div>
         <div class="vp-teaser-content">
-          <div class="vp-teaser-title">Need pricing, DMFs, or technical specs?</div>
-          <div class="vp-teaser-desc">Search 265+ molecules or request instant quotes.</div>
+          <div class="vp-teaser-title">Need product specs, DMFs, or a quote?</div>
         </div>
         <button type="button" class="vp-teaser-close" id="vpTeaserClose" aria-label="Dismiss">&times;</button>
       </div>
