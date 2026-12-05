@@ -813,9 +813,9 @@ foreach ($docsData['documents'] as $d) {
 ?>
 
 <style>
-  .doc-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13px; }
-  .doc-table th { background: #F8FAFC; color: #475569; font-weight: 700; text-align: left; padding: 12px 14px; border-bottom: 2px solid var(--sp-border); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; }
-  .doc-table td { padding: 14px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+  .doc-table { width: 100%; border-collapse: collapse; margin-top: 0; font-size: 13px; }
+  .doc-table th { background: #F8FAFC; color: #475569; font-weight: 700; text-align: left; padding: 11px 12px; border-bottom: 2px solid var(--sp-border); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+  .doc-table td { padding: 13px 12px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
   .doc-table tr:hover { background: #F8FAFC; }
 
   .badge-category { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -998,15 +998,16 @@ foreach ($docsData['documents'] as $d) {
     </a>
   </div>
 
+  <div style="overflow-x:auto;">
   <table class="doc-table">
     <thead>
       <tr>
-        <th style="width:50px;">Year</th>
+        <th style="width:78px;">Year</th>
         <th>Website Title &amp; Scrolldown Menu Name</th>
         <th>Category</th>
         <th>Unit / Scope</th>
-        <th>File Path &amp; Size</th>
-        <th>Last Updated</th>
+        <th style="max-width:210px;">File Path &amp; Size</th>
+        <th style="white-space:nowrap;">Last Updated</th>
         <th style="text-align:right;">Actions</th>
       </tr>
     </thead>
@@ -1020,8 +1021,8 @@ foreach ($docsData['documents'] as $d) {
         $searchIndex = strtolower(($d['id'] ?? '') . ' ' . ($d['title'] ?? '') . ' ' . $menuLabel . ' ' . ($d['year'] ?? '') . ' ' . ($d['unit'] ?? '') . ' ' . ($d['file'] ?? '') . ' ' . ($d['description'] ?? ''));
       ?>
         <tr class="doc-row" data-cat="<?php echo htmlspecialchars($cat); ?>" data-search="<?php echo htmlspecialchars($searchIndex); ?>">
-          <td>
-            <span style="font-weight:700; font-family:monospace; font-size:12.5px; color:#0F172A; background:#F1F5F9; padding:2px 6px; border-radius:4px;">
+          <td style="white-space:nowrap;">
+            <span style="font-weight:700; font-family:monospace; font-size:12px; color:#0F172A; background:#F1F5F9; padding:3px 7px; border-radius:5px; display:inline-block;">
               <?php echo htmlspecialchars($d['year'] ?? '—'); ?>
             </span>
           </td>
@@ -1052,7 +1053,7 @@ foreach ($docsData['documents'] as $d) {
               <?php echo htmlspecialchars($d['unit'] ?? 'Corporate'); ?>
             </span>
           </td>
-          <td>
+          <td style="max-width:210px; word-break:break-word;">
             <?php $isHashTarget = strpos(trim($d['file'] ?? ''), '#') === 0; ?>
             <?php if ($isHashTarget): ?>
               <div style="font-size:11.5px; font-weight:700; color:#047857;">
@@ -1128,6 +1129,7 @@ foreach ($docsData['documents'] as $d) {
       <?php endforeach; ?>
     </tbody>
   </table>
+  </div>
 </div>
 
 
