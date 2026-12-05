@@ -202,8 +202,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     /* Info Notification */
     .info-alert {
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
+      background: #E0F2FE;
+      border: 1px solid #BAE6FD;
       color: #1E40AF;
       border-radius: 10px;
       padding: 12px 14px;

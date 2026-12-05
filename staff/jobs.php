@@ -230,7 +230,7 @@ $totalJobs = count($data['jobs'] ?? []);
               $cCount = $applicantCounts[strtoupper($j['id'])] ?? 0;
               if ($cCount > 0): 
             ?>
-              <a href="candidates.php?job=<?php echo urlencode($j['id']); ?>" style="display:inline-flex; align-items:center; gap:4px; font-size:11px; background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; padding:2px 8px; border-radius:12px; text-decoration:none; margin-top:4px; font-weight:600;" title="View <?php echo $cCount; ?> candidate applications for this position">
+              <a href="candidates.php?job=<?php echo urlencode($j['id']); ?>" style="display:inline-flex; align-items:center; gap:4px; font-size:11px; background:#ECFDF5; color:#00482B; border:1px solid #A7F3D0; padding:2px 8px; border-radius:12px; text-decoration:none; margin-top:4px; font-weight:600;" title="View <?php echo $cCount; ?> candidate applications for this position">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
                 <?php echo $cCount; ?> Applicants &rarr;
               </a>
@@ -261,7 +261,7 @@ $totalJobs = count($data['jobs'] ?? []);
               <input type="hidden" name="id" value="<?php echo htmlspecialchars($j['id']); ?>">
               <button class="btn btn-ghost" style="padding:5px 10px; font-size:11.5px;" name="action" value="clone" title="Duplicate Requisition">Clone</button>
               <?php if (!$isOpen): ?>
-                <button class="btn btn-ghost" style="padding:5px 10px; font-size:11.5px; color:#059669; border-color:#A7F3D0;" name="action" value="open" title="Publish">Publish</button>
+                <button class="btn btn-ghost" style="padding:5px 10px; font-size:11.5px; color:#006039; border-color:#A7F3D0;" name="action" value="open" title="Publish">Publish</button>
               <?php else: ?>
                 <button class="btn btn-ghost" style="padding:5px 10px; font-size:11.5px; color:#64748B;" name="action" value="close" title="Close Requisition">Close</button>
               <?php endif; ?>

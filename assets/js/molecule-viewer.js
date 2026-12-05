@@ -17,7 +17,7 @@
     N:  { color: '#254696', highlight: '#60A5FA', r: 17 },
     O:  { color: '#DC2626', highlight: '#F87171', r: 16 },
     S:  { color: '#D97706', highlight: '#FBBF24', r: 20 },
-    Cl: { color: '#059669', highlight: '#34D399', r: 21 },
+    Cl: { color: '#006039', highlight: '#34D399', r: 21 },
     F:  { color: '#10B981', highlight: '#6EE7B7', r: 13 },
     Br: { color: '#7C3AED', highlight: '#C4B5FD', r: 22 },
     P:  { color: '#EA580C', highlight: '#FB923C', r: 19 },

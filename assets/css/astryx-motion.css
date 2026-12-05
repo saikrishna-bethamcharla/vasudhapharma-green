@@ -76,7 +76,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #0E8F6C !important;
+  outline: 2px solid #006039 !important;
   outline-offset: 2px !important;
 }
 
@@ -194,7 +194,7 @@ table tbody tr:hover {
   height: 32px;
   border-radius: 50%;
   background: #ecfdf5;
-  color: #0E8F6C;
+  color: #006039;
   border: 1.5px solid #a7f3d0;
   display: flex;
   align-items: center;
@@ -228,7 +228,7 @@ table tbody tr:hover {
 .astryx-toast-action {
   padding: 6px 12px;
   border-radius: var(--astryx-radius-md);
-  background: #0E8F6C;
+  background: #006039;
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
@@ -239,7 +239,7 @@ table tbody tr:hover {
 }
 
 .astryx-toast-action:hover {
-  background: #09634B;
+  background: #00482B;
   transform: scale(1.04);
 }
 
@@ -248,7 +248,7 @@ table tbody tr:hover {
   bottom: 0;
   left: 0;
   height: 3px;
-  background: #0E8F6C;
+  background: #006039;
   width: 100%;
   transform-origin: left;
   animation: astryxToastBar linear forwards;
@@ -311,7 +311,7 @@ table tbody tr:hover {
 }
 
 .astryx-step-pill.active .astryx-step-circle {
-  background: #0E8F6C;
+  background: #006039;
   color: #ffffff;
   box-shadow: 0 0 0 4px rgba(14, 143, 108, 0.2);
   transform: scale(1.08);
@@ -330,7 +330,7 @@ table tbody tr:hover {
 }
 
 .astryx-step-pill.active .astryx-step-label {
-  color: #0E8F6C;
+  color: #006039;
 }
 
 .astryx-step-pill.completed .astryx-step-label {
@@ -395,15 +395,15 @@ table tbody tr:hover {
 }
 
 .astryx-chip-item:hover {
-  border-color: #0E8F6C;
+  border-color: #006039;
   background: #f0fdf4;
   transform: translateY(-1px);
 }
 
 .astryx-chip-item.active {
   background: #ecfdf5;
-  border-color: #0E8F6C;
-  color: #065f46;
+  border-color: #006039;
+  color: #00482B;
   font-weight: 700;
   box-shadow: 0 2px 6px rgba(14, 143, 108, 0.15);
 }
@@ -412,7 +412,7 @@ table tbody tr:hover {
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: #0E8F6C;
+  background: #006039;
   color: #fff;
   display: none;
   align-items: center;
@@ -480,13 +480,13 @@ table tbody tr:hover {
 .astryx-rfq-cart-banner-info strong {
   display: block;
   font-size: 14px;
-  color: #065f46;
+  color: #00482B;
 }
 
 .astryx-rfq-cart-banner-info p {
   margin: 2px 0 0;
   font-size: 12.5px;
-  color: #047857;
+  color: #006039;
 }
 
 .astryx-rfq-cart-banner-actions {
@@ -506,17 +506,17 @@ table tbody tr:hover {
 }
 
 .astryx-btn-sm.btn-primary {
-  background: #0E8F6C;
+  background: #006039;
   color: #fff;
 }
 .astryx-btn-sm.btn-primary:hover {
-  background: #09634B;
+  background: #00482B;
 }
 
 .astryx-btn-sm.btn-outline {
   background: #fff;
-  color: #0E8F6C;
-  border: 1px solid #0E8F6C;
+  color: #006039;
+  border: 1px solid #006039;
 }
 .astryx-btn-sm.btn-outline:hover {
   background: #ecfdf5;

@@ -17,7 +17,7 @@
   color: #ffffff;
   overflow: hidden;
   border-bottom: 3px solid transparent;
-  border-image: linear-gradient(90deg, #0E8F6C 0%, #1DB88A 55%, #2F7DE1 100%) 1;
+  border-image: linear-gradient(90deg, #006039 0%, #10B981 55%, #0088AA 100%) 1;
 }
 .cp-hero::before {
   content: '';
@@ -65,7 +65,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: linear-gradient(90deg, #0A7356 0%, #0E8F6C 55%, #1D64C9 100%);
+  background: linear-gradient(90deg, #0A7356 0%, #006039 55%, #006680 100%);
   color: #ffffff !important;
   font-size: 14px;
   font-weight: 700;
@@ -218,7 +218,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #0E8F6C 0%, #1DB88A 55%, #2F7DE1 100%);
+  background: linear-gradient(90deg, #006039 0%, #10B981 55%, #0088AA 100%);
 }
 .cp-val-card:hover {
   transform: translateY(-4px);
@@ -246,7 +246,7 @@
   width: 36px;
   height: 2.5px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #0E8F6C 0%, #2F7DE1 100%);
+  background: linear-gradient(90deg, #006039 0%, #0088AA 100%);
 }
 .cp-val-card p {
   font-size: 14.5px;
@@ -336,7 +336,7 @@
   transition: all 0.2s ease;
 }
 .search-submit-btn:hover {
-  background: #09634b;
+  background: #00482B;
 }
 
 .jobs-count-wrap {
@@ -512,7 +512,7 @@
   box-shadow: 0 4px 12px rgba(0, 96, 57, 0.25);
 }
 .careers-apply-btn:hover {
-  background: #0e8f6c;
+  background: #006039;
   transform: translateY(-1px);
 }
 

@@ -130,14 +130,14 @@ $htmlBody = '<!DOCTYPE html>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #f8fafc; margin: 0; padding: 24px; color: #0f172a; }
     .card { max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; padding: 28px 24px; box-shadow: 0 4px 18px rgba(0,0,0,0.06); }
-    .header { border-bottom: 2px solid #0E8F6C; padding-bottom: 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
-    .title { font-size: 18px; font-weight: 800; color: #096B51; }
-    .badge { background: #ECFDF5; color: #0E8F6C; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 13px; font-family: monospace; }
+    .header { border-bottom: 2px solid #006039; padding-bottom: 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .title { font-size: 18px; font-weight: 800; color: #00482B; }
+    .badge { background: #ECFDF5; color: #006039; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 13px; font-family: monospace; }
     .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
     .meta-table td { padding: 8px 10px; font-size: 13px; border-bottom: 1px solid #f1f5f9; }
     .meta-table td.label { font-weight: 600; color: #64748b; width: 35%; }
     .meta-table td.val { color: #0f172a; }
-    .msg-box { background: #f8fafc; border-left: 4px solid #0E8F6C; border-radius: 6px; padding: 14px; font-size: 13.5px; line-height: 1.6; color: #1e293b; white-space: pre-wrap; margin: 16px 0; }
+    .msg-box { background: #f8fafc; border-left: 4px solid #006039; border-radius: 6px; padding: 14px; font-size: 13.5px; line-height: 1.6; color: #1e293b; white-space: pre-wrap; margin: 16px 0; }
     .footer { font-size: 12px; color: #94a3b8; text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
   </style>
 </head>
@@ -149,9 +149,9 @@ $htmlBody = '<!DOCTYPE html>
     </div>
     <table class="meta-table">
       <tr><td class="label">Candidate Name:</td><td class="val"><strong>' . htmlspecialchars($name) . '</strong></td></tr>
-      <tr><td class="label">Email:</td><td class="val"><a href="mailto:' . htmlspecialchars($email) . '" style="color:#0E8F6C; font-weight:600;">' . htmlspecialchars($email) . '</a></td></tr>
+      <tr><td class="label">Email:</td><td class="val"><a href="mailto:' . htmlspecialchars($email) . '" style="color:#006039; font-weight:600;">' . htmlspecialchars($email) . '</a></td></tr>
       <tr><td class="label">Phone / WhatsApp:</td><td class="val">' . htmlspecialchars($phone ?: 'Not provided') . '</td></tr>
-      <tr><td class="label">Primary Domain:</td><td class="val"><strong style="color:#096B51;">' . htmlspecialchars($domainLabel) . '</strong></td></tr>
+      <tr><td class="label">Primary Domain:</td><td class="val"><strong style="color:#00482B;">' . htmlspecialchars($domainLabel) . '</strong></td></tr>
       <tr><td class="label">Experience Level:</td><td class="val">' . htmlspecialchars($expLabel) . '</td></tr>
       <tr><td class="label">Preferred Location:</td><td class="val">' . htmlspecialchars($locLabel) . '</td></tr>
       <tr><td class="label">Registration Date:</td><td class="val">' . htmlspecialchars($record['date']) . '</td></tr>
@@ -163,7 +163,7 @@ if ($summary) {
 }
 
 $htmlBody .= '<div style="text-align: center; margin: 24px 0;">
-      <a href="' . htmlspecialchars($staffPortalUrl) . '" style="background: #0E8F6C; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 13px; display: inline-block;">
+      <a href="' . htmlspecialchars($staffPortalUrl) . '" style="background: #006039; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 13px; display: inline-block;">
         View in Talent Community Pool &rarr;
       </a>
     </div>
@@ -197,12 +197,12 @@ if ($email) {
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #f4fbf7; margin: 0; padding: 24px; color: #0f172a; }
     .card { max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; padding: 32px 28px; box-shadow: 0 4px 18px rgba(0,0,0,0.06); }
-    .header { border-bottom: 2px solid #0E8F6C; padding-bottom: 16px; margin-bottom: 22px; text-align: center; }
-    .company { font-size: 20px; font-weight: 800; color: #096B51; letter-spacing: 0.5px; }
-    .subhead { font-size: 12px; color: #0E8F6C; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
-    .id-box { background: #ECFDF5; border: 2px dashed #059669; border-radius: 10px; padding: 18px 20px; text-align: center; margin: 24px 0; }
-    .id-label { font-size: 11px; font-weight: 700; color: #065F46; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
-    .id-value { font-size: 24px; font-weight: 800; color: #096B51; font-family: monospace; letter-spacing: 2px; }
+    .header { border-bottom: 2px solid #006039; padding-bottom: 16px; margin-bottom: 22px; text-align: center; }
+    .company { font-size: 20px; font-weight: 800; color: #00482B; letter-spacing: 0.5px; }
+    .subhead { font-size: 12px; color: #006039; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+    .id-box { background: #ECFDF5; border: 2px dashed #006039; border-radius: 10px; padding: 18px 20px; text-align: center; margin: 24px 0; }
+    .id-label { font-size: 11px; font-weight: 700; color: #00482B; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+    .id-value { font-size: 24px; font-weight: 800; color: #00482B; font-family: monospace; letter-spacing: 2px; }
     .footer { font-size: 12px; color: #94a3b8; text-align: center; margin-top: 28px; padding-top: 18px; border-top: 1px solid #e2e8f0; }
   </style>
 </head>

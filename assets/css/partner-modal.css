@@ -14,12 +14,12 @@
 }
 
 .prod-card:hover .prod-more {
-  color: var(--primary-red, #EC3237) !important;
+  color: var(--primary-red, #006039) !important;
   gap: 12px !important;
 }
 
 .prod-card:focus-visible {
-  outline: 2px solid var(--primary-red, #EC3237);
+  outline: 2px solid var(--primary-red, #006039);
   outline-offset: 3px;
 }
 
@@ -91,7 +91,7 @@
   height: 58px;
   border-radius: 50%;
   background: #ecfdf5;
-  color: #0E8F6C;
+  color: #006039;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -105,7 +105,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #0E8F6C;
+  color: #006039;
   background: rgba(29, 184, 138, 0.08);
   padding: 4px 12px;
   border-radius: 12px;
@@ -148,7 +148,7 @@
 .vp-partner-url-tag {
   font-size: 11px;
   font-weight: 700;
-  color: #0E8F6C;
+  color: #006039;
   background: #ffffff;
   padding: 2px 8px;
   border-radius: 6px;
@@ -182,7 +182,7 @@
 .vp-partner-btn-primary {
   flex: 1.25;
   padding: 12px 18px;
-  background: var(--primary-red, #EC3237);
+  background: var(--primary-red, #006039);
   border: none;
   color: #ffffff;
   border-radius: 10px;

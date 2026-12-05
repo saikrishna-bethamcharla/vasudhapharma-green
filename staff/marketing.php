@@ -360,8 +360,8 @@ foreach ($data['items'] as $it) {
   font-weight: 700;
   letter-spacing: 0.02em;
 }
-.badge-cat-api { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
-.badge-cat-int { background: #EFF6FF; color: #2563EB; border: 1px solid #BFDBFE; }
+.badge-cat-api { background: #ECFDF5; color: #006039; border: 1px solid #A7F3D0; }
+.badge-cat-int { background: #E0F2FE; color: #0088AA; border: 1px solid #BAE6FD; }
 .badge-cat-pel { background: #F5F3FF; color: #7C3AED; border: 1px solid #DDD6FE; }
 .badge-cat-pip { background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; }
 .badge-cat-dev { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
@@ -379,9 +379,9 @@ foreach ($data['items'] as $it) {
   letter-spacing: 0.03em;
 }
 .badge-cdmo { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
-.badge-rfq { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+.badge-rfq { background: #E0F2FE; color: #005F77; border: 1px solid #BAE6FD; }
 .badge-bot { background: #F3E8FF; color: #7E22CE; border: 1px solid #E9D5FF; }
-.badge-regional { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+.badge-regional { background: #ECFDF5; color: #006039; border: 1px solid #A7F3D0; }
 .badge-contact { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
 
 .status-pill {
@@ -393,7 +393,7 @@ foreach ($data['items'] as $it) {
 }
 .status-new { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; }
 .status-review { background: #FEF9C3; color: #A16207; border: 1px solid #FDE047; }
-.status-quoted { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+.status-quoted { background: #E0F2FE; color: #1E40AF; border: 1px solid #93C5FD; }
 .status-closed { background: #F1F5F9; color: #64748B; border: 1px solid #CBD5E1; }
 
 /* Synchronized Top Scrollbar */
@@ -426,7 +426,7 @@ foreach ($data['items'] as $it) {
 }
 .top-scrollbar-wrap::-webkit-scrollbar-thumb:hover,
 .table-container::-webkit-scrollbar-thumb:hover {
-  background: #0E8F6C;
+  background: #006039;
 }
 
 /* Table Container & Responsiveness */
@@ -569,7 +569,7 @@ foreach ($data['items'] as $it) {
   padding: 5px 10px;
   font-size: 12px;
   font-weight: 600;
-  color: #0E8F6C;
+  color: #006039;
   background: #ECFDF5;
   border: 1px solid #A7F3D0;
   border-radius: 6px;
@@ -579,7 +579,7 @@ foreach ($data['items'] as $it) {
 }
 .btn-action-edit:hover {
   background: #D1FAE5;
-  color: #096B51;
+  color: #00482B;
   border-color: #6EE7B7;
   transform: translateY(-1px);
 }
@@ -734,7 +734,7 @@ foreach ($data['items'] as $it) {
     </div>
     <div class="stat-card">
       <div class="stat-label">Product RFQs &amp; Carts</div>
-      <div class="stat-num" style="color: #2563EB;"><?php echo $leadStats['rfq']; ?></div>
+      <div class="stat-num" style="color: #0088AA;"><?php echo $leadStats['rfq']; ?></div>
       <div class="stat-sub">Commercial molecules &amp; sourcing</div>
     </div>
     <div class="stat-card">
@@ -816,7 +816,7 @@ foreach ($data['items'] as $it) {
             <div style="font-weight:700; color:#0F172A; font-size:13.5px;"><?php echo htmlspecialchars($name); ?></div>
             <div style="font-size:12px; color:#475569;"><?php echo htmlspecialchars($comp); ?></div>
             <div style="font-size:11.5px; color:#64748B; margin-top:2px;">
-              <a href="mailto:<?php echo htmlspecialchars($email); ?>" style="color:#0E8F6C; text-decoration:none;"><?php echo htmlspecialchars($email); ?></a>
+              <a href="mailto:<?php echo htmlspecialchars($email); ?>" style="color:#006039; text-decoration:none;"><?php echo htmlspecialchars($email); ?></a>
               <?php if (!empty($l['phone'])): ?>
                 &bull; <?php echo htmlspecialchars($l['phone']); ?>
               <?php endif; ?>
@@ -839,7 +839,7 @@ foreach ($data['items'] as $it) {
               📋 Dossier
             </button>
             <?php if ($email): ?>
-              <a class="btn btn-ghost" style="padding:5px 8px; font-size:11.5px; color:#0E8F6C;" href="mailto:<?php echo htmlspecialchars($email); ?>?subject=<?php echo urlencode('[Vasudha Pharma Chem] Inquiry Follow-up (' . $leadId . ')'); ?>" title="Direct Email">
+              <a class="btn btn-ghost" style="padding:5px 8px; font-size:11.5px; color:#006039;" href="mailto:<?php echo htmlspecialchars($email); ?>?subject=<?php echo urlencode('[Vasudha Pharma Chem] Inquiry Follow-up (' . $leadId . ')'); ?>" title="Direct Email">
                 ✉️ Email
               </a>
             <?php endif; ?>
@@ -1073,12 +1073,12 @@ foreach ($data['items'] as $it) {
     </div>
     <div class="stat-card">
       <div class="stat-label">APIs (Active)</div>
-      <div class="stat-num" style="color: #059669;"><?php echo $counts['APIs'] ?? 0; ?></div>
+      <div class="stat-num" style="color: #006039;"><?php echo $counts['APIs'] ?? 0; ?></div>
       <div class="stat-sub">Commercial APIs</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Intermediates</div>
-      <div class="stat-num" style="color: #2563EB;"><?php echo $counts['Intermediates'] ?? 0; ?></div>
+      <div class="stat-num" style="color: #0088AA;"><?php echo $counts['Intermediates'] ?? 0; ?></div>
       <div class="stat-sub">Advanced Intermediates</div>
     </div>
     <div class="stat-card">
@@ -1125,7 +1125,7 @@ foreach ($data['items'] as $it) {
         </span>
         <div style="display: flex; gap: 6px;">
           <button type="button" class="btn btn-ghost" onclick="scrollTableTo('left')" style="padding: 2px 9px; font-size: 11px; height: 24px; line-height: 1; border-radius: 4px;">◄ Scroll Left</button>
-          <button type="button" class="btn btn-ghost" onclick="scrollTableTo('right')" style="padding: 2px 9px; font-size: 11px; height: 24px; line-height: 1; border-radius: 4px; color: #0E8F6C; font-weight: 700; border-color: #A7F3D0; background: #ECFDF5;">Scroll to Actions ►</button>
+          <button type="button" class="btn btn-ghost" onclick="scrollTableTo('right')" style="padding: 2px 9px; font-size: 11px; height: 24px; line-height: 1; border-radius: 4px; color: #006039; font-weight: 700; border-color: #A7F3D0; background: #ECFDF5;">Scroll to Actions ►</button>
         </div>
       </div>
       <div class="top-scrollbar-wrap" id="topScrollbarWrap">
@@ -1475,7 +1475,7 @@ foreach ($data['items'] as $it) {
   <div class="card" style="margin-bottom: 24px; background: linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 100%); border-left: 4px solid #10B981;">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
       <div>
-        <div style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; text-transform:uppercase; color:#065F46; background:#ECFDF5; border:1px solid #A7F3D0; padding:2px 8px; border-radius:12px; margin-bottom:6px;">
+        <div style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; text-transform:uppercase; color:#00482B; background:#ECFDF5; border:1px solid #A7F3D0; padding:2px 8px; border-radius:12px; margin-bottom:6px;">
           <span style="display:inline-block; width:6px; height:6px; background:#10B981; border-radius:50%;"></span>
           Synchronized to Homepage &amp; Products Page
         </div>
@@ -1522,7 +1522,7 @@ foreach ($data['items'] as $it) {
               <h3 style="margin:2px 0 0; font-size:17px; color:var(--sp-primary); font-weight:700;"><?php echo htmlspecialchars($card['title']); ?></h3>
             </div>
             <?php if (!empty($card['total'])): ?>
-              <span style="background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:20px; white-space:nowrap;">
+              <span style="background:#ECFDF5; color:#00482B; border:1px solid #A7F3D0; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:20px; white-space:nowrap;">
                 <?php echo htmlspecialchars($card['total']); ?>
               </span>
             <?php endif; ?>

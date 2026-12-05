@@ -18,7 +18,7 @@
     </div>
   </div>
 </footer>
-<button type="button" id="staffBackToTop" aria-label="Scroll to top" title="Back to top" style="position:fixed; right:24px; bottom:24px; width:44px; height:44px; border-radius:50%; border:none; background:linear-gradient(135deg, #0E8F6C 0%, #1DB88A 55%, #2F7DE1 100%); color:#ffffff; box-shadow:0 6px 18px rgba(14,143,108,0.32); display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:9990; opacity:0; visibility:hidden; transform:translateY(10px); transition:opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;">
+<button type="button" id="staffBackToTop" aria-label="Scroll to top" title="Back to top" style="position:fixed; right:24px; bottom:24px; width:44px; height:44px; border-radius:50%; border:none; background:linear-gradient(135deg, #006039 0%, #10B981 55%, #0088AA 100%); color:#ffffff; box-shadow:0 6px 18px rgba(14,143,108,0.32); display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:9990; opacity:0; visibility:hidden; transform:translateY(10px); transition:opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
 </button>
 <script>
@@ -100,7 +100,7 @@ setTimeout(() => {
     </div>
     <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; padding-top:16px; border-top:1px solid #F1F5F9;">
       <button type="button" id="vpConfirmCancel" style="background:#F8FAFC; color:#475569; border:1px solid #CBD5E1; border-radius:9px; padding:9px 16px; font-size:13px; font-weight:600; cursor:pointer;">Cancel</button>
-      <button type="button" id="vpConfirmOk" style="background:#0E8F6C; color:#FFFFFF; border:none; border-radius:9px; padding:9px 18px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 4px 12px rgba(14,143,108,0.22);">Confirm</button>
+      <button type="button" id="vpConfirmOk" style="background:#006039; color:#FFFFFF; border:none; border-radius:9px; padding:9px 18px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 4px 12px rgba(14,143,108,0.22);">Confirm</button>
     </div>
   </div>
 </div>
@@ -138,9 +138,9 @@ setTimeout(() => {
       okBtn.style.boxShadow = '0 4px 12px rgba(220,38,38,0.25)';
     } else {
       iconBox.style.background = '#ECFDF5';
-      iconBox.style.color = '#0E8F6C';
+      iconBox.style.color = '#006039';
       iconBox.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>';
-      okBtn.style.background = '#0E8F6C';
+      okBtn.style.background = '#006039';
       okBtn.style.boxShadow = '0 4px 12px rgba(14,143,108,0.25)';
     }
 

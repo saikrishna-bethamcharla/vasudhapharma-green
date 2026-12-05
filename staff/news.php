@@ -400,7 +400,7 @@ function ne_thumb($src) {
             <?php if ($isLive): ?>
               <button class="btn btn-ghost" style="padding:5px 9px; font-size:12px;" name="action" value="done">Archive</button>
             <?php else: ?>
-              <button class="btn btn-ghost" style="padding:5px 9px; font-size:12px; color:#059669;" name="action" value="live">Make Live</button>
+              <button class="btn btn-ghost" style="padding:5px 9px; font-size:12px; color:#006039;" name="action" value="live">Make Live</button>
             <?php endif; ?>
             <button class="btn btn-danger" style="padding:5px 9px; font-size:12px;" name="action" value="delete" onclick="return confirm('Remove event <?php echo htmlspecialchars($row['title']); ?>?');">Delete</button>
           </form>
@@ -465,7 +465,7 @@ function ne_thumb($src) {
       <div>
         <label style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
           <span>Event Cover Photo</span>
-          <span style="font-size:11px; font-weight:600; color:#059669; background:#ECFDF5; border:1px solid #A7F3D0; padding:2px 8px; border-radius:12px;">📐 16:9 (800 × 450 px ideal)</span>
+          <span style="font-size:11px; font-weight:600; color:#006039; background:#ECFDF5; border:1px solid #A7F3D0; padding:2px 8px; border-radius:12px;">📐 16:9 (800 × 450 px ideal)</span>
         </label>
         <input type="file" name="image" accept="image/jpeg,image/png,image/webp">
         <div style="font-size:11px; color:#64748B; margin-top:4px;">Recommended: 16:9 ratio, 800 × 450 px (Min 640 × 360 px), JPG/PNG/WEBP under 5 MB.</div>
@@ -545,7 +545,7 @@ function ne_thumb($src) {
             <?php if ($isLive): ?>
               <button class="btn btn-ghost" style="padding:5px 9px; font-size:12px;" name="action" value="done">Archive</button>
             <?php else: ?>
-              <button class="btn btn-ghost" style="padding:5px 9px; font-size:12px; color:#059669;" name="action" value="live">Make Live</button>
+              <button class="btn btn-ghost" style="padding:5px 9px; font-size:12px; color:#006039;" name="action" value="live">Make Live</button>
             <?php endif; ?>
             <button class="btn btn-danger" style="padding:5px 9px; font-size:12px;" name="action" value="delete" onclick="return confirm('Remove news item <?php echo htmlspecialchars($row['title']); ?>?');">Delete</button>
           </form>
@@ -610,7 +610,7 @@ function ne_thumb($src) {
       <div>
         <label style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
           <span>Article Cover Photo</span>
-          <span style="font-size:11px; font-weight:600; color:#059669; background:#ECFDF5; border:1px solid #A7F3D0; padding:2px 8px; border-radius:12px;">📐 16:9 (800 × 450 px ideal)</span>
+          <span style="font-size:11px; font-weight:600; color:#006039; background:#ECFDF5; border:1px solid #A7F3D0; padding:2px 8px; border-radius:12px;">📐 16:9 (800 × 450 px ideal)</span>
         </label>
         <input type="file" name="image" accept="image/jpeg,image/png,image/webp">
         <div style="font-size:11px; color:#64748B; margin-top:4px;">Recommended: 16:9 ratio, 800 × 450 px (Min 600 × 338 px), JPG/PNG/WEBP under 5 MB.</div>

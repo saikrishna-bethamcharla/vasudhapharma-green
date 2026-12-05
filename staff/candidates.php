@@ -83,7 +83,7 @@ function get_stage_meta($step) {
     case 3:
       return ['num' => 3, 'title' => 'Panel Interview Scheduled', 'badge' => 'badge-purple', 'class' => 'in-progress', 'color' => '#7E22CE'];
     case 4:
-      return ['num' => 4, 'title' => 'Formal Offer Issued', 'badge' => 'badge-open', 'class' => 'passed', 'color' => '#059669'];
+      return ['num' => 4, 'title' => 'Formal Offer Issued', 'badge' => 'badge-open', 'class' => 'passed', 'color' => '#006039'];
     case -1:
       return ['num' => -1, 'title' => 'Archived / Position Closed', 'badge' => 'badge-closed', 'class' => 'rejected', 'color' => '#64748B'];
     default:
@@ -229,20 +229,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $candBody = '<!DOCTYPE html><html><body style="font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif; background:#f4fbf7; margin:0; padding:24px; color:#0f172a;">
           <div style="max-width:560px; margin:0 auto; background:#ffffff; border-radius:14px; border:1px solid #e2e8f0; padding:28px 24px; box-shadow:0 4px 18px rgba(0,0,0,0.06);">
-            <div style="border-bottom:2px solid #0E8F6C; padding-bottom:14px; margin-bottom:18px;">
-              <h2 style="margin:0; font-size:20px; color:#096B51;">Vasudha Pharma Chem Limited</h2>
-              <div style="font-size:12px; color:#0E8F6C; margin-top:2px;">Recruitment &amp; Talent Acquisition Desk</div>
+            <div style="border-bottom:2px solid #006039; padding-bottom:14px; margin-bottom:18px;">
+              <h2 style="margin:0; font-size:20px; color:#00482B;">Vasudha Pharma Chem Limited</h2>
+              <div style="font-size:12px; color:#006039; margin-top:2px;">Recruitment &amp; Talent Acquisition Desk</div>
             </div>
             <p>Dear <strong>' . htmlspecialchars($updatedCand['name']) . '</strong>,</p>
             <p>Your application for <strong>' . htmlspecialchars($updatedCand['job_title']) . '</strong> (Reference ID: <code>' . htmlspecialchars($targetId) . '</code>) has an updated status:</p>
-            <div style="background:#ECFDF5; border-left:4px solid #0E8F6C; padding:14px; border-radius:6px; margin:16px 0;">
-              <div style="font-size:13px; font-weight:700; color:#065F46; text-transform:uppercase;">Current Hiring Stage</div>
-              <div style="font-size:18px; font-weight:800; color:#096B51; margin-top:4px;">' . htmlspecialchars($statusLabel) . '</div>
+            <div style="background:#ECFDF5; border-left:4px solid #006039; padding:14px; border-radius:6px; margin:16px 0;">
+              <div style="font-size:13px; font-weight:700; color:#00482B; text-transform:uppercase;">Current Hiring Stage</div>
+              <div style="font-size:18px; font-weight:800; color:#00482B; margin-top:4px;">' . htmlspecialchars($statusLabel) . '</div>
               <div style="margin-top:10px; font-size:13.5px; color:#1E293B; line-height:1.6; white-space:pre-wrap;">' . htmlspecialchars($bodyContent) . '</div>
             </div>
             <p style="font-size:13.5px; line-height:1.6; color:#475569;">You can track real-time progress of your application credentials at any time on our Careers Portal.</p>
             <div style="text-align:center; margin:24px 0;">
-              <a href="https://' . htmlspecialchars($siteHost) . '/apply.html" style="background:#0E8F6C; color:#ffffff; padding:12px 24px; text-decoration:none; border-radius:8px; font-weight:700; font-size:14px; display:inline-block;">Track Application Status &rarr;</a>
+              <a href="https://' . htmlspecialchars($siteHost) . '/apply.html" style="background:#006039; color:#ffffff; padding:12px 24px; text-decoration:none; border-radius:8px; font-weight:700; font-size:14px; display:inline-block;">Track Application Status &rarr;</a>
             </div>
             <div style="border-top:1px solid #e2e8f0; padding-top:16px; font-size:12px; color:#94a3b8; text-align:center;">
               Vasudha Pharma Chem Limited &bull; Hyderabad &amp; Visakhapatnam, India
@@ -430,12 +430,12 @@ require __DIR__ . '/includes/header.php';
   .badge-closed { background: #F1F5F9; color: #64748B; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 11.5px; display: inline-flex; align-items: center; gap: 4px; }
   
   .desk-hero-banner.general-hero {
-    background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%) !important;
+    background: linear-gradient(135deg, #005F77 0%, #0088AA 100%) !important;
   }
   .cand-card {
     background: #FFFFFF;
     border: 1px solid var(--sp-border);
-    border-left: 4px solid #0E8F6C;
+    border-left: 4px solid #006039;
     border-radius: 14px;
     padding: 22px 24px;
     margin-bottom: 18px;
@@ -444,14 +444,14 @@ require __DIR__ . '/includes/header.php';
     position: relative;
   }
   .cand-card:hover {
-    border-color: #0E8F6C;
+    border-color: #006039;
     box-shadow: 0 6px 20px rgba(14, 143, 108, 0.08);
   }
   .cand-card.general-card {
-    border-left: 4px solid #2563EB;
+    border-left: 4px solid #0088AA;
   }
   .cand-card.general-card:hover {
-    border-color: #2563EB;
+    border-color: #0088AA;
     box-shadow: 0 6px 20px rgba(37, 99, 235, 0.09);
   }
   .cand-header {
@@ -487,7 +487,7 @@ require __DIR__ . '/includes/header.php';
     display: inline-flex;
     align-items: center;
   }
-  .cand-copy-btn:hover { color: #0E8F6C; }
+  .cand-copy-btn:hover { color: #006039; }
   
   .filter-tabs {
     display: flex;
@@ -510,12 +510,12 @@ require __DIR__ . '/includes/header.php';
     gap: 6px;
   }
   .filter-tab:hover {
-    border-color: #0E8F6C;
-    color: #0E8F6C;
+    border-color: #006039;
+    color: #006039;
   }
   .filter-tab.active {
-    background: #0E8F6C;
-    border-color: #0E8F6C;
+    background: #006039;
+    border-color: #006039;
     color: #FFFFFF;
   }
   
@@ -533,8 +533,8 @@ require __DIR__ . '/includes/header.php';
   }
   .preset-chip:hover {
     background: #ECFDF5;
-    border-color: #0E8F6C;
-    color: #065F46;
+    border-color: #006039;
+    color: #00482B;
   }
 
   .bulk-bar {
@@ -586,7 +586,7 @@ require __DIR__ . '/includes/header.php';
     </div>
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
       <?php if ($currentTab === 'general'): ?>
-        <a href="candidates.php?tab=general&export=general_csv" class="btn" style="background:#FFFFFF; color:#1E3A8A; font-weight:700; font-size:12.5px; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+        <a href="candidates.php?tab=general&export=general_csv" class="btn" style="background:#FFFFFF; color:#005F77; font-weight:700; font-size:12.5px; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Export General CSV
         </a>
@@ -620,7 +620,7 @@ require __DIR__ . '/includes/header.php';
     <span>Job Applications</span>
     <span style="background:<?php echo $currentTab === 'active' ? 'rgba(255,255,255,0.25)' : '#CBD5E1'; ?>; color:<?php echo $currentTab === 'active' ? '#FFFFFF' : '#334155'; ?>; padding:1px 7px; border-radius:10px; font-size:11px; margin-left:4px;"><?php echo count($jobApps); ?></span>
   </a>
-  <a href="candidates.php?tab=general" class="btn" style="<?php echo $currentTab === 'general' ? 'background:#2563EB; color:#FFFFFF; font-weight:600; box-shadow:0 1px 3px rgba(37,99,235,0.25);' : 'background:transparent; color:#475569; font-weight:500; border:none; box-shadow:none;'; ?> font-size:12.5px; border-radius:8px; padding:7px 14px;">
+  <a href="candidates.php?tab=general" class="btn" style="<?php echo $currentTab === 'general' ? 'background:#0088AA; color:#FFFFFF; font-weight:600; box-shadow:0 1px 3px rgba(37,99,235,0.25);' : 'background:transparent; color:#475569; font-weight:500; border:none; box-shadow:none;'; ?> font-size:12.5px; border-radius:8px; padding:7px 14px;">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
     <span>General Applications</span>
     <span style="background:<?php echo $currentTab === 'general' ? 'rgba(255,255,255,0.25)' : '#CBD5E1'; ?>; color:<?php echo $currentTab === 'general' ? '#FFFFFF' : '#334155'; ?>; padding:1px 7px; border-radius:10px; font-size:11px; margin-left:4px;"><?php echo count($generalApps); ?></span>
@@ -655,14 +655,14 @@ require __DIR__ . '/includes/header.php';
 
   <!-- KPI Metrics Strip for General Applications -->
   <div class="row-4" style="margin-bottom:22px;">
-    <div class="stat-card" style="border-left:4px solid #2563EB;">
+    <div class="stat-card" style="border-left:4px solid #0088AA;">
       <div class="stat-label">Total General Applications</div>
-      <div class="stat-num" style="color:#1E3A8A;"><?php echo $generalCounts['all']; ?></div>
+      <div class="stat-num" style="color:#005F77;"><?php echo $generalCounts['all']; ?></div>
       <div class="stat-sub">Open &amp; spontaneous submissions</div>
     </div>
-    <div class="stat-card" style="border-left:4px solid #059669;">
+    <div class="stat-card" style="border-left:4px solid #006039;">
       <div class="stat-label">Screening / Available</div>
-      <div class="stat-num" style="color:#059669;"><?php echo $generalCounts['screening']; ?></div>
+      <div class="stat-num" style="color:#006039;"><?php echo $generalCounts['screening']; ?></div>
       <div class="stat-sub">Ready for initial review</div>
     </div>
     <div class="stat-card" style="border-left:4px solid #0284C7;">
@@ -718,7 +718,7 @@ require __DIR__ . '/includes/header.php';
         <p style="color:#64748B; font-size:14px; max-width:500px; margin:0 auto 18px;">
           Candidates who submit a general application without selecting a specific requisition on <code>apply.html</code> will appear here.
         </p>
-        <a href="../apply.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#2563EB; display:inline-flex; align-items:center; gap:6px;">
+        <a href="../apply.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#0088AA; display:inline-flex; align-items:center; gap:6px;">
           <span>Open General Application Form &rarr;</span>
         </a>
       </div>
@@ -756,14 +756,14 @@ require __DIR__ . '/includes/header.php';
           $gMeta = get_stage_meta($gArchived ? -1 : $gStep);
           $gStatusLabel = $g['statusLabel'] ?? $gMeta['title'];
           $gStatusBucket = $gArchived ? 'archived' : ($gStep === 1 ? 'screening' : (($gStep === 2 || $gStep === 3) ? 'engaged' : 'converted'));
-          $badgeBg = $gArchived ? '#F1F5F9' : ($gStep === 4 ? '#DCFCE7' : ($gStep >= 2 ? '#DBEAFE' : '#FEF3C7'));
-          $badgeFg = $gArchived ? '#64748B' : ($gStep === 4 ? '#15803D' : ($gStep >= 2 ? '#1D4ED8' : '#B45309'));
+          $badgeBg = $gArchived ? '#F1F5F9' : ($gStep === 4 ? '#DCFCE7' : ($gStep >= 2 ? '#E0F2FE' : '#FEF3C7'));
+          $badgeFg = $gArchived ? '#64748B' : ($gStep === 4 ? '#15803D' : ($gStep >= 2 ? '#005F77' : '#B45309'));
         } else {
           $gStatusLabel = $g['status'] ?? 'Available';
           $gStatusBucket = $gStatusLabel === 'Available' ? 'screening' : ($gStatusLabel === 'Contacted' ? 'engaged' : ($gStatusLabel === 'Converted' ? 'converted' : 'archived'));
           $statusColors = [
             'Available' => ['bg' => '#DCFCE7', 'fg' => '#15803D'],
-            'Contacted' => ['bg' => '#DBEAFE', 'fg' => '#1D4ED8'],
+            'Contacted' => ['bg' => '#E0F2FE', 'fg' => '#005F77'],
             'Converted' => ['bg' => '#F3E8FF', 'fg' => '#7E22CE'],
             'Archived'  => ['bg' => '#F1F5F9', 'fg' => '#64748B']
           ];
@@ -776,7 +776,7 @@ require __DIR__ . '/includes/header.php';
       <div class="cand-card general-card" data-exp="<?php echo htmlspecialchars($gExpBucket); ?>" data-status="<?php echo htmlspecialchars($gStatusBucket); ?>" data-search="<?php echo htmlspecialchars(strtolower($gId . ' ' . $gName . ' ' . $gEmail . ' ' . $gPhone . ' ' . $gInterest . ' ' . $gDegree . ' ' . $gSummary)); ?>">
         <div class="cand-header">
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <span class="cand-id-badge" style="background:#EFF6FF; border-color:#BFDBFE; color:#1D4ED8;">
+            <span class="cand-id-badge" style="background:#E0F2FE; border-color:#BAE6FD; color:#005F77;">
               <?php echo htmlspecialchars($gId); ?>
             </span>
             <span style="background:#EEF2FF; color:#4338CA; border:1px solid #C7D2FE; padding:3px 10px; border-radius:6px; font-size:11.5px; font-weight:700;">
@@ -798,7 +798,7 @@ require __DIR__ . '/includes/header.php';
             </h3>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-              <span style="background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; padding:3px 10px; border-radius:6px; font-size:12px; font-weight:700;">
+              <span style="background:#E0F2FE; color:#005F77; border:1px solid #BAE6FD; padding:3px 10px; border-radius:6px; font-size:12px; font-weight:700;">
                 🎯 <?php echo htmlspecialchars($gInterest); ?>
               </span>
               <?php if ($gDegree): ?>
@@ -822,7 +822,7 @@ require __DIR__ . '/includes/header.php';
             <!-- Direct Contact & CV Actions -->
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
               <?php if ($gCvPath): ?>
-                <a href="../<?php echo htmlspecialchars($gCvPath); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#2563EB; font-size:12px; padding:6px 12px; font-weight:600;">
+                <a href="../<?php echo htmlspecialchars($gCvPath); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#0088AA; font-size:12px; padding:6px 12px; font-weight:600;">
                   📄 View / Download CV
                 </a>
               <?php elseif ($gOrigin === 'applications'): ?>
@@ -838,7 +838,7 @@ require __DIR__ . '/includes/header.php';
               <?php endif; ?>
 
               <?php if ($gEmail): ?>
-                <a href="mailto:<?php echo htmlspecialchars($gEmail); ?>?subject=<?php echo rawurlencode('Vasudha Pharma Careers — General Application (' . $gId . ')'); ?>" class="btn" style="background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; font-size:12px; padding:6px 12px; font-weight:600;">
+                <a href="mailto:<?php echo htmlspecialchars($gEmail); ?>?subject=<?php echo rawurlencode('Vasudha Pharma Careers — General Application (' . $gId . ')'); ?>" class="btn" style="background:#E0F2FE; color:#005F77; border:1px solid #BAE6FD; font-size:12px; padding:6px 12px; font-weight:600;">
                   ✉️ <?php echo htmlspecialchars($gEmail); ?>
                 </a>
               <?php endif; ?>
@@ -855,7 +855,7 @@ require __DIR__ . '/includes/header.php';
             </div>
 
             <?php if ($gSummary): ?>
-              <div style="background:#F8FAFC; border-left:3px solid #2563EB; border-radius:6px; padding:12px 14px; font-size:13px; line-height:1.6; color:#334155; margin-top:8px;">
+              <div style="background:#F8FAFC; border-left:3px solid #0088AA; border-radius:6px; padding:12px 14px; font-size:13px; line-height:1.6; color:#334155; margin-top:8px;">
                 <strong style="color:#0F172A; display:block; font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px;">Profile Summary &amp; Credentials:</strong>
                 <?php echo nl2br(htmlspecialchars($gSummary)); ?>
               </div>
@@ -863,7 +863,7 @@ require __DIR__ . '/includes/header.php';
           </div>
 
           <!-- Right: Status Update & HR Notes -->
-          <div style="background:#F8FAFC; border:1px solid #DBEAFE; border-radius:10px; padding:16px;">
+          <div style="background:#F8FAFC; border:1px solid #E0F2FE; border-radius:10px; padding:16px;">
             <?php if ($gOrigin === 'applications'): ?>
               <form method="post">
                 <?php echo staff_csrf_field(); ?>
@@ -882,7 +882,7 @@ require __DIR__ . '/includes/header.php';
                 <label style="font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; display:block; margin-bottom:4px;">Private HR Notes</label>
                 <textarea name="internal_notes" rows="2" placeholder="e.g. Strong API synthesis background; consider for upcoming Unit-5 opening..." style="width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #CBD5E1; border-radius:6px; font-size:12.5px; resize:vertical; margin-bottom:10px;"><?php echo htmlspecialchars($gNotes); ?></textarea>
 
-                <button type="submit" class="btn btn-primary" style="background:#2563EB; width:100%; font-size:12.5px; padding:8px 12px; justify-content:center;">
+                <button type="submit" class="btn btn-primary" style="background:#0088AA; width:100%; font-size:12.5px; padding:8px 12px; justify-content:center;">
                   Save Application Status
                 </button>
               </form>
@@ -915,7 +915,7 @@ require __DIR__ . '/includes/header.php';
                 <label style="font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; display:block; margin-bottom:4px;">Private HR Notes</label>
                 <textarea name="notes" rows="2" placeholder="e.g. Cleared preliminary telephonic screening; consider for Unit-2 expansion..." style="width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #CBD5E1; border-radius:6px; font-size:12.5px; resize:vertical; margin-bottom:10px;"><?php echo htmlspecialchars($gNotes); ?></textarea>
 
-                <button type="submit" class="btn btn-primary" style="background:#2563EB; width:100%; font-size:12.5px; padding:8px 12px; justify-content:center;">
+                <button type="submit" class="btn btn-primary" style="background:#0088AA; width:100%; font-size:12.5px; padding:8px 12px; justify-content:center;">
                   Save Application Status
                 </button>
               </form>
@@ -1043,7 +1043,7 @@ require __DIR__ . '/includes/header.php';
       <option value="archive">Move to Archive / Closed</option>
       <option value="delete">Permanently Delete Records</option>
     </select>
-    <button type="submit" class="btn btn-primary" style="background:#0E8F6C; font-size:12.5px;" onclick="return confirm('Apply bulk action to all selected candidates?');">
+    <button type="submit" class="btn btn-primary" style="background:#006039; font-size:12.5px;" onclick="return confirm('Apply bulk action to all selected candidates?');">
       Apply to Selected
     </button>
   </div>
@@ -1085,7 +1085,7 @@ require __DIR__ . '/includes/header.php';
               <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
                 <span class="cand-id-badge">
                   <?php echo htmlspecialchars($candId); ?>
-                  <button type="button" class="cand-copy-btn" title="Copy Reference ID" onclick="navigator.clipboard.writeText('<?php echo htmlspecialchars($candId); ?>'); this.style.color='#0E8F6C';">
+                  <button type="button" class="cand-copy-btn" title="Copy Reference ID" onclick="navigator.clipboard.writeText('<?php echo htmlspecialchars($candId); ?>'); this.style.color='#006039';">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                   </button>
                 </span>
@@ -1102,10 +1102,10 @@ require __DIR__ . '/includes/header.php';
               <h3 style="margin:0 0 4px; font-size:18px; color:#0F172A;">
                 <?php echo htmlspecialchars($cand['name'] ?? 'Candidate'); ?>
               </h3>
-              <div style="font-size:14px; font-weight:600; color:#096B51; display:flex; align-items:center; gap:8px;">
+              <div style="font-size:14px; font-weight:600; color:#00482B; display:flex; align-items:center; gap:8px;">
                 <span>Position: <?php echo htmlspecialchars($cand['job_title'] ?? 'Pharmaceutical Candidate'); ?></span>
                 <?php if (!empty($cand['job_id'])): ?>
-                  <a href="jobs.php?edit=<?php echo urlencode($cand['job_id']); ?>" style="font-size:11.5px; color:#0E8F6C; text-decoration:underline;">[View Requisition]</a>
+                  <a href="jobs.php?edit=<?php echo urlencode($cand['job_id']); ?>" style="font-size:11.5px; color:#006039; text-decoration:underline;">[View Requisition]</a>
                 <?php endif; ?>
               </div>
             </div>
@@ -1113,7 +1113,7 @@ require __DIR__ . '/includes/header.php';
 
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <?php if (!empty($cand['cv_path'])): ?>
-              <a href="../<?php echo htmlspecialchars($cand['cv_path']); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:7px 14px; font-size:12.5px; background:#0E8F6C;">
+              <a href="../<?php echo htmlspecialchars($cand['cv_path']); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:7px 14px; font-size:12.5px; background:#006039;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="12" y2="18"/><line x1="15" y1="15" x2="12" y2="18"/></svg>
                 View / Download Resume (CV)
               </a>
@@ -1167,7 +1167,7 @@ require __DIR__ . '/includes/header.php';
             <div style="color:#64748B; font-size:11.5px; font-weight:600;">LOCATION &amp; PREFERRED PLANT</div>
             <div style="font-weight:600; color:#0F172A; margin-top:2px;">
               <?php echo htmlspecialchars($cand['location'] ?: 'India'); ?><br>
-              <span style="color:#0E8F6C; font-weight:600;"><?php echo !empty($cand['preferred_plant']) ? ucfirst(htmlspecialchars($cand['preferred_plant'])) : 'Open Location'; ?></span>
+              <span style="color:#006039; font-weight:600;"><?php echo !empty($cand['preferred_plant']) ? ucfirst(htmlspecialchars($cand['preferred_plant'])) : 'Open Location'; ?></span>
             </div>
           </div>
           <div>
@@ -1184,7 +1184,7 @@ require __DIR__ . '/includes/header.php';
           <div style="margin-bottom:12px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <span style="font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase;">AI Extracted Competencies:</span>
             <?php foreach ($skills as $sk): ?>
-              <span style="background:#EFF6FF; color:#1D4ED8; font-size:11px; font-weight:600; padding:2px 8px; border-radius:4px; border:1px solid #BFDBFE;">
+              <span style="background:#E0F2FE; color:#005F77; font-size:11px; font-weight:600; padding:2px 8px; border-radius:4px; border:1px solid #BAE6FD;">
                 <?php echo htmlspecialchars(strtoupper($sk)); ?>
               </span>
             <?php endforeach; ?>
@@ -1201,12 +1201,12 @@ require __DIR__ . '/includes/header.php';
         <!-- HR Pipeline Stage Updater Form -->
         <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:10px; padding:16px 18px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
-            <div style="font-size:13.5px; font-weight:700; color:#065F46; display:flex; align-items:center; gap:6px;">
+            <div style="font-size:13.5px; font-weight:700; color:#00482B; display:flex; align-items:center; gap:6px;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
               Advance Hiring Pipeline &amp; Public Candidate Remarks
             </div>
             <?php if (!empty($cand['updated_by'])): ?>
-              <span style="font-size:11.5px; color:#047857;">Last updated by <em><?php echo htmlspecialchars($cand['updated_by']); ?></em></span>
+              <span style="font-size:11.5px; color:#006039;">Last updated by <em><?php echo htmlspecialchars($cand['updated_by']); ?></em></span>
             <?php endif; ?>
           </div>
 
@@ -1217,7 +1217,7 @@ require __DIR__ . '/includes/header.php';
 
             <div class="row" style="margin-bottom:10px;">
               <div>
-                <label style="margin-top:0; font-size:12px; color:#065F46;">Hiring Pipeline Step *</label>
+                <label style="margin-top:0; font-size:12px; color:#00482B;">Hiring Pipeline Step *</label>
                 <select name="step" id="step-<?php echo htmlspecialchars($candId); ?>">
                   <option value="1" <?php echo ($stepNum === 1 && !$isArchived) ? 'selected' : ''; ?>>Step 1: Profile Screening (Initial Review)</option>
                   <option value="2" <?php echo ($stepNum === 2 && !$isArchived) ? 'selected' : ''; ?>>Step 2: Technical Assessment (Written / Evaluation)</option>
@@ -1228,14 +1228,14 @@ require __DIR__ . '/includes/header.php';
               </div>
 
               <div>
-                <label style="margin-top:0; font-size:12px; color:#065F46;">Status Headline (Visible to Candidate on Live Tracker)</label>
+                <label style="margin-top:0; font-size:12px; color:#00482B;">Status Headline (Visible to Candidate on Live Tracker)</label>
                 <input type="text" name="status_label" id="label-<?php echo htmlspecialchars($candId); ?>" value="<?php echo htmlspecialchars($cand['statusLabel'] ?? ''); ?>" placeholder="e.g. Technical Assessment in Progress, Offer Released...">
               </div>
             </div>
 
             <!-- Quick Remark Presets for 1-Click Convenience -->
             <div style="margin-bottom:10px;">
-              <span style="font-size:11.5px; font-weight:700; color:#065F46; margin-right:6px;">1-Click Remark Presets:</span>
+              <span style="font-size:11.5px; font-weight:700; color:#00482B; margin-right:6px;">1-Click Remark Presets:</span>
               <button type="button" class="preset-chip" onclick="applyPreset('<?php echo htmlspecialchars($candId); ?>', 2, 'Technical Evaluation In Progress', 'Profile approved by Talent Acquisition. Technical evaluation case study is currently under technical review by Principal Scientist.')">
                 🧪 Shortlist for Tech Round
               </button>
@@ -1252,7 +1252,7 @@ require __DIR__ . '/includes/header.php';
 
             <div class="row" style="margin-bottom:10px;">
               <div>
-                <label style="margin-top:0; font-size:12px; color:#065F46;">Reviewer Remarks &amp; Feedback (Visible to Candidate on Live Tracker)</label>
+                <label style="margin-top:0; font-size:12px; color:#00482B;">Reviewer Remarks &amp; Feedback (Visible to Candidate on Live Tracker)</label>
                 <textarea name="reviewer_note" id="note-<?php echo htmlspecialchars($candId); ?>" rows="2" style="min-height:56px; background:#FFFFFF;" placeholder="Type specific notes, interview dates, assessment scores, or instructions..."><?php echo htmlspecialchars($cand['reviewerNote'] ?? ''); ?></textarea>
               </div>
 
@@ -1264,13 +1264,13 @@ require __DIR__ . '/includes/header.php';
 
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:8px;">
               <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-                <label style="margin:0; font-weight:500; font-size:12.5px; color:#065F46; display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                <label style="margin:0; font-weight:500; font-size:12.5px; color:#00482B; display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
                   <input type="checkbox" name="notify_candidate" value="1" style="width:auto; margin:0;" checked>
                   Dispatch instant email alert to candidate (<code><?php echo htmlspecialchars($cand['email'] ?? ''); ?></code>)
                 </label>
 
                 <div style="display:inline-flex; align-items:center; gap:4px;">
-                  <span style="font-size:12px; color:#065F46; font-weight:600;">Fit Rating:</span>
+                  <span style="font-size:12px; color:#00482B; font-weight:600;">Fit Rating:</span>
                   <select name="rating" style="padding:4px 8px; font-size:12px; width:auto;">
                     <option value="0" <?php echo $rating === 0 ? 'selected' : ''; ?>>Unrated</option>
                     <option value="5" <?php echo $rating === 5 ? 'selected' : ''; ?>>★★★★★ Outstanding</option>
@@ -1283,7 +1283,7 @@ require __DIR__ . '/includes/header.php';
               </div>
 
               <div style="display:flex; gap:8px;">
-                <button type="submit" class="btn btn-primary" style="background:#0E8F6C; font-size:13px;">
+                <button type="submit" class="btn btn-primary" style="background:#006039; font-size:13px;">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                   Save Status Update
                 </button>

@@ -269,7 +269,7 @@ a.unit-location-chip:hover {
 }
 
 .badge-who {
-  background: #059669;
+  background: #006039;
   color: #ffffff;
 }
 
@@ -355,7 +355,7 @@ a.unit-location-chip:hover {
   font-size: 11px;
   font-weight: 500;
   background: #ecfdf5;
-  color: #065f46;
+  color: #00482B;
   padding: 3px 8px;
   border-radius: 4px;
   border: 1px solid #a7f3d0;
@@ -561,7 +561,7 @@ a.unit-location-chip:hover {
   border-radius: 9999px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #065f46;
+  color: #00482B;
   white-space: nowrap;
 }
 
@@ -732,7 +732,7 @@ a.unit-location-chip:hover {
 
 /* Data Integrity & Compliance Pillars */
 .mfg-compliance-banner {
-  background: linear-gradient(135deg, #064E3B 0%, #0E8F6C 45%, #1DB88A 100%);
+  background: linear-gradient(135deg, #00482B 0%, #006039 45%, #10B981 100%);
   color: #ffffff;
   border-radius: 16px;
   padding: 36px 32px;

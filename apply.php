@@ -218,14 +218,14 @@ $htmlBody = '<!DOCTYPE html>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #f8fafc; margin: 0; padding: 24px; color: #0f172a; }
     .card { max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; padding: 28px 24px; box-shadow: 0 4px 18px rgba(0,0,0,0.06); }
-    .header { border-bottom: 2px solid #0E8F6C; padding-bottom: 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
-    .title { font-size: 18px; font-weight: 800; color: #096B51; }
-    .badge { background: #ECFDF5; color: #0E8F6C; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 13px; font-family: monospace; }
+    .header { border-bottom: 2px solid #006039; padding-bottom: 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .title { font-size: 18px; font-weight: 800; color: #00482B; }
+    .badge { background: #ECFDF5; color: #006039; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 13px; font-family: monospace; }
     .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
     .meta-table td { padding: 8px 10px; font-size: 13px; border-bottom: 1px solid #f1f5f9; }
     .meta-table td.label { font-weight: 600; color: #64748b; width: 35%; }
     .meta-table td.val { color: #0f172a; }
-    .msg-box { background: #f8fafc; border-left: 4px solid #0E8F6C; border-radius: 6px; padding: 14px; font-size: 13.5px; line-height: 1.6; color: #1e293b; white-space: pre-wrap; margin: 16px 0; }
+    .msg-box { background: #f8fafc; border-left: 4px solid #006039; border-radius: 6px; padding: 14px; font-size: 13.5px; line-height: 1.6; color: #1e293b; white-space: pre-wrap; margin: 16px 0; }
     .footer { font-size: 12px; color: #94a3b8; text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
   </style>
 </head>
@@ -237,16 +237,16 @@ $htmlBody = '<!DOCTYPE html>
     </div>
     <table class="meta-table">
       <tr><td class="label">Candidate Name:</td><td class="val"><strong>' . htmlspecialchars($name) . '</strong></td></tr>
-      <tr><td class="label">Email:</td><td class="val"><a href="mailto:' . htmlspecialchars($email) . '" style="color:#0E8F6C; font-weight:600;">' . htmlspecialchars($email) . '</a></td></tr>
+      <tr><td class="label">Email:</td><td class="val"><a href="mailto:' . htmlspecialchars($email) . '" style="color:#006039; font-weight:600;">' . htmlspecialchars($email) . '</a></td></tr>
       <tr><td class="label">Mobile:</td><td class="val">' . htmlspecialchars($phone ?: 'Not provided') . '</td></tr>
-      <tr><td class="label">Position:</td><td class="val"><strong style="color:#096B51;">' . htmlspecialchars($job) . '</strong></td></tr>
+      <tr><td class="label">Position:</td><td class="val"><strong style="color:#00482B;">' . htmlspecialchars($job) . '</strong></td></tr>
       <tr><td class="label">Qualification:</td><td class="val">' . htmlspecialchars($degree ?: 'Not specified') . '</td></tr>
       <tr><td class="label">Experience:</td><td class="val">' . htmlspecialchars($experience ? ($experience . ' Years') : 'Not specified') . '</td></tr>
       <tr><td class="label">Current Location:</td><td class="val">' . htmlspecialchars($loc ?: 'India') . '</td></tr>
       <tr><td class="label">Preferred Plant:</td><td class="val">' . htmlspecialchars(ucfirst($prefPlant ?: 'Open')) . '</td></tr>';
 
 if ($resumeUrl) {
-    $htmlBody .= '<tr><td class="label">Attached CV:</td><td class="val"><a href="' . htmlspecialchars($resumeUrl) . '" target="_blank" style="color:#2563EB; font-weight:700; text-decoration:underline;">Download Resume (CV) &rarr;</a></td></tr>';
+    $htmlBody .= '<tr><td class="label">Attached CV:</td><td class="val"><a href="' . htmlspecialchars($resumeUrl) . '" target="_blank" style="color:#0088AA; font-weight:700; text-decoration:underline;">Download Resume (CV) &rarr;</a></td></tr>';
 }
 
 $htmlBody .= '<tr><td class="label">Applied Date:</td><td class="val">' . htmlspecialchars($appRecord['date']) . '</td></tr>
@@ -258,7 +258,7 @@ if ($note) {
 }
 
 $htmlBody .= '<div style="text-align: center; margin: 24px 0;">
-      <a href="' . htmlspecialchars($staffPortalUrl) . '" style="background: #0E8F6C; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 13px; display: inline-block;">
+      <a href="' . htmlspecialchars($staffPortalUrl) . '" style="background: #006039; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 13px; display: inline-block;">
         Open Candidate Desk in Staff Portal &rarr;
       </a>
     </div>
@@ -297,13 +297,13 @@ if ($email) {
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #f4fbf7; margin: 0; padding: 24px; color: #0f172a; }
     .card { max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; padding: 32px 28px; box-shadow: 0 4px 18px rgba(0,0,0,0.06); }
-    .header { border-bottom: 2px solid #0E8F6C; padding-bottom: 16px; margin-bottom: 22px; text-align: center; }
-    .company { font-size: 20px; font-weight: 800; color: #096B51; letter-spacing: 0.5px; }
-    .subhead { font-size: 12px; color: #0E8F6C; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
-    .id-box { background: #ECFDF5; border: 2px dashed #059669; border-radius: 10px; padding: 18px 20px; text-align: center; margin: 24px 0; }
-    .id-label { font-size: 11px; font-weight: 700; color: #065F46; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
-    .id-value { font-size: 26px; font-weight: 800; color: #096B51; font-family: monospace; letter-spacing: 2px; }
-    .btn { display: inline-block; background: #0E8F6C; color: #ffffff !important; text-decoration: none; font-weight: 700; font-size: 14px; padding: 12px 28px; border-radius: 8px; box-shadow: 0 4px 12px rgba(14,143,108,0.2); }
+    .header { border-bottom: 2px solid #006039; padding-bottom: 16px; margin-bottom: 22px; text-align: center; }
+    .company { font-size: 20px; font-weight: 800; color: #00482B; letter-spacing: 0.5px; }
+    .subhead { font-size: 12px; color: #006039; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+    .id-box { background: #ECFDF5; border: 2px dashed #006039; border-radius: 10px; padding: 18px 20px; text-align: center; margin: 24px 0; }
+    .id-label { font-size: 11px; font-weight: 700; color: #00482B; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+    .id-value { font-size: 26px; font-weight: 800; color: #00482B; font-family: monospace; letter-spacing: 2px; }
+    .btn { display: inline-block; background: #006039; color: #ffffff !important; text-decoration: none; font-weight: 700; font-size: 14px; padding: 12px 28px; border-radius: 8px; box-shadow: 0 4px 12px rgba(14,143,108,0.2); }
     .steps-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 14px 18px; margin: 20px 0; font-size: 13px; line-height: 1.6; color: #334155; }
     .footer { font-size: 12px; color: #94a3b8; text-align: center; margin-top: 28px; padding-top: 18px; border-top: 1px solid #e2e8f0; }
   </style>
@@ -317,13 +317,13 @@ if ($email) {
 
     <p style="font-size: 15px;">Dear <strong>' . htmlspecialchars($name) . '</strong>,</p>
     <p style="font-size: 14px; line-height: 1.6; color: #334155;">
-      Thank you for your interest in building your career with Vasudha Pharma Chem Limited. We have successfully received your application for the position of <strong style="color:#096B51;">' . htmlspecialchars($job) . '</strong>.
+      Thank you for your interest in building your career with Vasudha Pharma Chem Limited. We have successfully received your application for the position of <strong style="color:#00482B;">' . htmlspecialchars($job) . '</strong>.
     </p>
 
     <div class="id-box">
       <div class="id-label">Your Application Reference ID</div>
       <div class="id-value">' . htmlspecialchars($genId) . '</div>
-      <div style="font-size: 12px; color: #047857; margin-top: 6px;">Please save this Reference ID for all future recruitment correspondence.</div>
+      <div style="font-size: 12px; color: #006039; margin-top: 6px;">Please save this Reference ID for all future recruitment correspondence.</div>
     </div>
 
     <div style="text-align: center; margin: 24px 0;">
@@ -339,7 +339,7 @@ if ($email) {
     </div>
 
     <p style="font-size: 13px; color: #64748B; line-height: 1.5;">
-      If you have questions or need to submit updated certifications, you may reply directly to our HR team at <a href="mailto:wisdom@vasudhapharma.com" style="color:#0E8F6C; font-weight:600;">wisdom@vasudhapharma.com</a> citing your Reference ID.
+      If you have questions or need to submit updated certifications, you may reply directly to our HR team at <a href="mailto:wisdom@vasudhapharma.com" style="color:#006039; font-weight:600;">wisdom@vasudhapharma.com</a> citing your Reference ID.
     </p>
 
     <div class="footer">

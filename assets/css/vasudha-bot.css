@@ -4,15 +4,15 @@
    ========================================================================== */
 
 :root {
-  --vp-bot-primary: #064E3B;
-  --vp-bot-primary-hover: #047857;
-  --vp-bot-accent: #0E8F6C;
-  --vp-bot-accent-hover: #096B51;
+  --vp-bot-primary: #00482B;
+  --vp-bot-primary-hover: #006039;
+  --vp-bot-accent: #006039;
+  --vp-bot-accent-hover: #00482B;
   --vp-bot-accent-light: #ECFDF5;
   --vp-bot-highlight: #10B981;
   --vp-bot-tint: #F0FDF4;
-  --vp-bot-gradient: linear-gradient(135deg, #064E3B 0%, #065F46 45%, #0E8F6C 100%);
-  --vp-bot-user-gradient: linear-gradient(135deg, #064E3B 0%, #0E8F6C 100%);
+  --vp-bot-gradient: linear-gradient(135deg, #00482B 0%, #00482B 45%, #006039 100%);
+  --vp-bot-user-gradient: linear-gradient(135deg, #00482B 0%, #006039 100%);
   --vp-bot-bg: #F8FAFC;
   --vp-bot-card-bg: #FFFFFF;
   --vp-bot-text: #0F172A;
@@ -1281,7 +1281,7 @@ body.overlay-open #vp-bot-teaser,
   border-radius: 50% !important;
   background: #ffffff !important;
   border: 1px solid #cbd5e1 !important;
-  color: #0E8F6C !important;
+  color: #006039 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1293,8 +1293,8 @@ body.overlay-open #vp-bot-teaser,
 }
 
 .vp-qf-scroll-btn:hover {
-  background: #0E8F6C !important;
-  border-color: #0E8F6C !important;
+  background: #006039 !important;
+  border-color: #006039 !important;
   color: #ffffff !important;
   transform: scale(1.1) !important;
   box-shadow: 0 2px 6px rgba(14, 143, 108, 0.3) !important;

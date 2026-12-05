@@ -507,7 +507,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #1DB88A 0%, #38ef7d 100%);
+  background: linear-gradient(90deg, #10B981 0%, #38ef7d 100%);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -545,7 +545,7 @@
 }
 
 .vp-globe-kpi-card:hover .vp-globe-kpi-icon {
-  background: linear-gradient(135deg, #1DB88A 0%, #0E8F6C 100%) !important;
+  background: linear-gradient(135deg, #10B981 0%, #006039 100%) !important;
   color: #ffffff !important;
   transform: scale(1.08) !important;
   box-shadow: 0 6px 16px rgba(29, 184, 138, 0.35) !important;
@@ -633,7 +633,7 @@
 
 .vp-countries-roster-title i {
   font-size: 1.6rem;
-  color: #1DB88A;
+  color: #10B981;
   background: rgba(29, 184, 138, 0.12);
   border: 1px solid rgba(29, 184, 138, 0.25);
   padding: 0.65rem;
@@ -667,7 +667,7 @@
   left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  color: #1DB88A;
+  color: #10B981;
   font-size: 0.85rem;
   pointer-events: none;
 }
@@ -686,7 +686,7 @@
 }
 
 .vp-countries-search-box input:focus {
-  border-color: #1DB88A;
+  border-color: #10B981;
   background: #ffffff;
   box-shadow: 0 0 0 3px rgba(29, 184, 138, 0.15);
 }
@@ -737,14 +737,14 @@
 
 .vp-country-tab:hover {
   background: rgba(29, 184, 138, 0.15);
-  color: #0e8f6c;
+  color: #006039;
   border-color: rgba(29, 184, 138, 0.3);
 }
 
 .vp-country-tab.active {
-  background: linear-gradient(135deg, #1DB88A 0%, #0E8F6C 100%);
+  background: linear-gradient(135deg, #10B981 0%, #006039 100%);
   color: #ffffff;
-  border-color: #1DB88A;
+  border-color: #10B981;
   box-shadow: 0 4px 14px rgba(29, 184, 138, 0.3);
 }
 
@@ -777,8 +777,8 @@
 }
 
 .vp-countries-scroll-btn:hover {
-  background: #1DB88A !important;
-  border-color: #1DB88A !important;
+  background: #10B981 !important;
+  border-color: #10B981 !important;
   color: #ffffff !important;
   transform: scale(1.08) !important;
   box-shadow: 0 4px 12px rgba(29, 184, 138, 0.3) !important;
@@ -799,7 +799,7 @@
   scroll-behavior: smooth !important;
   -webkit-overflow-scrolling: touch !important;
   scrollbar-width: thin !important;
-  scrollbar-color: #1DB88A rgba(0, 0, 0, 0.08) !important;
+  scrollbar-color: #10B981 rgba(0, 0, 0, 0.08) !important;
 }
 
 .vp-countries-pills-wrap::-webkit-scrollbar {
@@ -813,12 +813,12 @@
 }
 
 .vp-countries-pills-wrap::-webkit-scrollbar-thumb {
-  background: #1DB88A !important;
+  background: #10B981 !important;
   border-radius: 4px !important;
 }
 
 .vp-countries-pills-wrap::-webkit-scrollbar-thumb:hover {
-  background: #0e8f6c !important;
+  background: #006039 !important;
 }
 
 
@@ -841,14 +841,14 @@
 
 .vp-country-pill:hover {
   background: rgba(29, 184, 138, 0.15);
-  border-color: #1DB88A;
-  color: #0e8f6c;
+  border-color: #10B981;
+  color: #006039;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(29, 184, 138, 0.20);
 }
 
 .vp-country-pill.active {
-  background: linear-gradient(135deg, #1DB88A 0%, #0E8F6C 100%);
+  background: linear-gradient(135deg, #10B981 0%, #006039 100%);
   border-color: #38ef7d;
   color: #ffffff;
   box-shadow: 0 4px 14px rgba(29, 184, 138, 0.5);
@@ -993,7 +993,7 @@
 }
 
 .vp-events-nav-btn:hover {
-  background: #1DB88A !important;
+  background: #10B981 !important;
   border-color: #38ef7d !important;
   color: #ffffff !important;
   transform: scale(1.08) !important;
@@ -1019,7 +1019,7 @@
 }
 
 .vp-events-view-all-btn:hover {
-  background: linear-gradient(135deg, #0E8F6C 0%, #1DB88A 100%) !important;
+  background: linear-gradient(135deg, #006039 0%, #10B981 100%) !important;
   border-color: rgba(29, 184, 138, 0.8) !important;
   box-shadow: 0 8px 24px rgba(29, 184, 138, 0.45) !important;
   transform: translateY(-2px) !important;
@@ -1206,7 +1206,7 @@
 }
 
 .vp-glass-book-btn:hover {
-  background: #1DB88A !important;
+  background: #10B981 !important;
   border-color: #38ef7d !important;
   color: #ffffff !important;
   transform: translateX(2px) !important;
@@ -1372,14 +1372,14 @@ nav a.nav-link .nav-home-fill {
 }
 
 .vpx-hero .btn-primary {
-  background: linear-gradient(135deg, #1DB88A 0%, #0E8F6C 100%) !important;
+  background: linear-gradient(135deg, #10B981 0%, #006039 100%) !important;
   color: #ffffff !important;
-  border: 1px solid #1DB88A !important;
+  border: 1px solid #10B981 !important;
   box-shadow: 0 6px 20px rgba(29, 184, 138, 0.45) !important;
 }
 
 .vpx-hero .btn-primary:hover {
-  background: linear-gradient(135deg, #38ef7d 0%, #1DB88A 100%) !important;
+  background: linear-gradient(135deg, #38ef7d 0%, #10B981 100%) !important;
   color: #062820 !important;
   border-color: #38ef7d !important;
   transform: translateY(-2px) !important;

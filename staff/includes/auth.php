@@ -893,11 +893,11 @@ function staff_send_reset_otp($identifier, $dept = '') {
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #f4fbf7; margin: 0; padding: 24px; color: #0f172a; }
     .card { max-width: 520px; margin: 0 auto; background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; padding: 32px 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
     .header { text-align: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 24px; }
-    .logo { font-size: 19px; font-weight: 800; color: #096b51; letter-spacing: 0.5px; text-transform: uppercase; }
-    .sub { font-size: 12px; color: #0e8f6c; margin-top: 4px; font-style: italic; }
-    .code-box { background: #ecfdf5; border: 1.5px dashed #0e8f6c; border-radius: 10px; padding: 20px; text-align: center; margin: 24px 0; }
-    .otp-code { font-size: 36px; font-weight: 800; color: #096b51; letter-spacing: 8px; font-family: monospace; }
-    .expiry { font-size: 12px; color: #047857; margin-top: 8px; font-weight: 600; }
+    .logo { font-size: 19px; font-weight: 800; color: #00482B; letter-spacing: 0.5px; text-transform: uppercase; }
+    .sub { font-size: 12px; color: #006039; margin-top: 4px; font-style: italic; }
+    .code-box { background: #ecfdf5; border: 1.5px dashed #006039; border-radius: 10px; padding: 20px; text-align: center; margin: 24px 0; }
+    .otp-code { font-size: 36px; font-weight: 800; color: #00482B; letter-spacing: 8px; font-family: monospace; }
+    .expiry { font-size: 12px; color: #006039; margin-top: 8px; font-weight: 600; }
     .footer { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e2e8f0; font-size: 11.5px; color: #64748b; line-height: 1.5; text-align: center; }
   </style>
 </head>
@@ -1055,7 +1055,7 @@ function staff_complete_password_reset($userKey, $otp, $newPassword) {
   $timeStr = date('d M Y, H:i:s T');
   $notifBody = '<!DOCTYPE html><html><body style="font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;background:#f4fbf7;margin:0;padding:24px;color:#0f172a;">
     <div style="max-width:520px;margin:0 auto;background:#fff;border-radius:14px;padding:32px 28px;border:1px solid #e2e8f0;box-shadow:0 4px 18px rgba(0,0,0,0.06);">
-      <h3 style="color:#096b51;margin-top:0;font-size:18px;">Password Successfully Changed</h3>
+      <h3 style="color:#00482B;margin-top:0;font-size:18px;">Password Successfully Changed</h3>
       <p style="font-size:14px;line-height:1.5;color:#334155;">The password for the staff account <strong>' . htmlspecialchars($record['name'] ?? 'Staff') . '</strong> (' . htmlspecialchars($record['email']) . ' &bull; ' . htmlspecialchars(ucfirst($record['dept'] ?? 'Operations')) . ') was successfully changed.</p>
       <table style="width:100%;font-size:13px;border-top:1px solid #f1f5f9;margin:16px 0;">
         <tr><td style="color:#64748b;padding:8px 0;width:30%;">Timestamp:</td><td style="color:#0f172a;font-weight:600;">' . htmlspecialchars($timeStr) . '</td></tr>

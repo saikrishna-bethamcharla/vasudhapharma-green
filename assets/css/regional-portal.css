@@ -4,10 +4,10 @@
    ========================================================================== */
 
 :root {
-  --brand-primary: #1DB88A;
-  --brand-primary-dark: #0E8F6C;
+  --brand-primary: #10B981;
+  --brand-primary-dark: #006039;
   --brand-primary-light: rgba(29, 184, 138, 0.08);
-  --brand-red: #EC3237;
+  --brand-red: #006039;
   --brand-cyan: #0088AA;
   --text-main: #1e293b;
   --text-muted: #64748b;
@@ -629,7 +629,7 @@ body {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   scrollbar-width: thin;
-  scrollbar-color: #1DB88A #f1f5f9;
+  scrollbar-color: #10B981 #f1f5f9;
 }
 .rp-mol-table th {
   position: sticky;
@@ -645,11 +645,11 @@ body {
   border-radius: 0 8px 8px 0;
 }
 .rp-table-wrap::-webkit-scrollbar-thumb {
-  background: #1DB88A;
+  background: #10B981;
   border-radius: 4px;
 }
 .rp-table-wrap::-webkit-scrollbar-thumb:hover {
-  background: #0E8F6C;
+  background: #006039;
 }
 .rp-table {
   width: 100%;
@@ -661,7 +661,7 @@ body {
   text-align: right;
 }
 .rp-table th {
-  background: linear-gradient(90deg, #0E8F6C 0%, #1DB88A 55%, #2F7DE1 100%) !important;
+  background: linear-gradient(90deg, #006039 0%, #10B981 55%, #0088AA 100%) !important;
   color: #ffffff !important;
   padding: 14px 18px;
   font-size: 12px;

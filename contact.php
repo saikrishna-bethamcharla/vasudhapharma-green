@@ -105,14 +105,14 @@ $htmlBody = '<!DOCTYPE html>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #f8fafc; margin: 0; padding: 24px; color: #0f172a; }
     .card { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; padding: 28px 24px; box-shadow: 0 4px 18px rgba(0,0,0,0.06); }
-    .header { border-bottom: 2px solid #0E8F6C; padding-bottom: 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
-    .title { font-size: 18px; font-weight: 800; color: #096B51; }
-    .badge { background: #ECFDF5; color: #0E8F6C; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+    .header { border-bottom: 2px solid #006039; padding-bottom: 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .title { font-size: 18px; font-weight: 800; color: #00482B; }
+    .badge { background: #ECFDF5; color: #006039; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 12px; }
     .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
     .meta-table td { padding: 8px 10px; font-size: 13px; border-bottom: 1px solid #f1f5f9; }
     .meta-table td.label { font-weight: 600; color: #64748b; width: 35%; }
     .meta-table td.val { color: #0f172a; }
-    .msg-box { background: #f8fafc; border-left: 4px solid #0E8F6C; border-radius: 6px; padding: 16px; font-size: 14px; line-height: 1.6; color: #1e293b; white-space: pre-wrap; margin: 16px 0; }
+    .msg-box { background: #f8fafc; border-left: 4px solid #006039; border-radius: 6px; padding: 16px; font-size: 14px; line-height: 1.6; color: #1e293b; white-space: pre-wrap; margin: 16px 0; }
     .footer { font-size: 12px; color: #94a3b8; text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
   </style>
 </head>
@@ -125,12 +125,12 @@ $htmlBody = '<!DOCTYPE html>
 
     <table class="meta-table">
       <tr><td class="label">Contact Name:</td><td class="val"><strong>' . htmlspecialchars($name) . '</strong></td></tr>
-      <tr><td class="label">Email Address:</td><td class="val"><a href="mailto:' . htmlspecialchars($email) . '" style="color:#0E8F6C; font-weight:600;">' . htmlspecialchars($email) . '</a></td></tr>
+      <tr><td class="label">Email Address:</td><td class="val"><a href="mailto:' . htmlspecialchars($email) . '" style="color:#006039; font-weight:600;">' . htmlspecialchars($email) . '</a></td></tr>
       <tr><td class="label">Phone:</td><td class="val">' . htmlspecialchars($phone ?: 'Not provided') . '</td></tr>
       <tr><td class="label">Organisation:</td><td class="val">' . htmlspecialchars($company ?: 'Not provided') . '</td></tr>
       <tr><td class="label">Designation:</td><td class="val">' . htmlspecialchars($designation ?: 'Not provided') . '</td></tr>
       <tr><td class="label">Country:</td><td class="val">' . htmlspecialchars($country) . '</td></tr>
-      <tr><td class="label">Target Department:</td><td class="val"><strong style="color:#096B51;">' . htmlspecialchars($department) . '</strong></td></tr>';
+      <tr><td class="label">Target Department:</td><td class="val"><strong style="color:#00482B;">' . htmlspecialchars($department) . '</strong></td></tr>';
 
 if ($category) {
     $htmlBody .= '<tr><td class="label">Product Category:</td><td class="val">' . htmlspecialchars($category) . '</td></tr>';

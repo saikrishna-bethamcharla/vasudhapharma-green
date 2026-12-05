@@ -159,11 +159,11 @@ require __DIR__ . '/includes/header.php';
       <div class="card" style="margin-bottom:24px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid #E2E8F0; padding-bottom:12px;">
           <div style="display:flex; align-items:center; gap:10px;">
-            <span style="background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; font-size:12px; font-weight:700; padding:2px 10px; border-radius:12px;">
+            <span style="background:#ECFDF5; color:#00482B; border:1px solid #A7F3D0; font-size:12px; font-weight:700; padding:2px 10px; border-radius:12px;">
               Menu: <?php echo htmlspecialchars($sec['label']); ?>
             </span>
           </div>
-          <span style="font-size:12px; font-weight:600; color:#0E8F6C;">
+          <span style="font-size:12px; font-weight:600; color:#006039;">
             <?php echo count($sec['feature_cards']); ?> Featured Cards
           </span>
         </div>

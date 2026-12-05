@@ -5,8 +5,8 @@
  */
 
 :root {
-  --esg-primary: #0E8F6C;
-  --esg-primary-hover: #09634B;
+  --esg-primary: #006039;
+  --esg-primary-hover: #00482B;
   --esg-primary-light: #ecfdf5;
   --esg-accent-green: #10b981;
   --esg-accent-green-bg: #ecfdf5;
@@ -36,7 +36,7 @@
   padding: 6px 16px;
   border-radius: 9999px;
   background: var(--esg-accent-green-bg);
-  color: #065f46;
+  color: #00482B;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -197,7 +197,7 @@
   height: 42px;
   border-radius: 10px;
   background: var(--esg-accent-green-bg);
-  color: #065f46;
+  color: #00482B;
   display: flex;
   align-items: center;
   justify-content: center;

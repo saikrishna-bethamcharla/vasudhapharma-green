@@ -237,7 +237,7 @@
 
       resultContainer.innerHTML = `
         <div style="text-align:center; padding:36px 20px; color:#64748b;">
-          <div class="cat-spinner" style="width:24px; height:24px; border-width:3px; border-top-color:#0E8F6C;"></div>
+          <div class="cat-spinner" style="width:24px; height:24px; border-width:3px; border-top-color:#006039;"></div>
           <p style="margin-top:12px; font-size:14px; font-weight:600;">Querying Vasudha Talent Acquisition Records...</p>
         </div>
       `;
@@ -374,8 +374,8 @@
           <p style="margin:0 auto 16px; max-width:480px; font-size:13.5px; color:#64748b; line-height:1.5;">
             We could not find active records for <code>${queryId}</code>. Please double-check your Reference ID received upon application submission or via email.
           </p>
-          <div style="font-size:13px; color:#0E8F6C;">
-            Need help? Contact Talent Acquisition at <a href="mailto:wisdom@vasudhapharma.com" style="color:#0E8F6C; font-weight:700;">wisdom@vasudhapharma.com</a>
+          <div style="font-size:13px; color:#006039;">
+            Need help? Contact Talent Acquisition at <a href="mailto:wisdom@vasudhapharma.com" style="color:#006039; font-weight:700;">wisdom@vasudhapharma.com</a>
           </div>
         </div>
       `;
@@ -488,21 +488,21 @@
           successBox.innerHTML = `
             <div style="background:#ecfdf5; border:1.5px solid #a7f3d0; border-radius:16px; padding:36px 28px; text-align:center; max-width:640px; margin:0 auto;">
               <div style="width:64px; height:64px; border-radius:50%; background:#10b981; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:32px; margin-bottom:16px;">✓</div>
-              <h3 style="font-size:24px; font-weight:800; color:#065f46; margin:0 0 8px;">Application Successfully Received!</h3>
-              <p style="font-size:15px; color:#047857; line-height:1.6; margin:0 0 20px;">
+              <h3 style="font-size:24px; font-weight:800; color:#00482B; margin:0 0 8px;">Application Successfully Received!</h3>
+              <p style="font-size:15px; color:#006039; line-height:1.6; margin:0 0 20px;">
                 Thank you for applying to Vasudha Pharma Chem Limited. Your application credentials have been registered in our Talent Acquisition system.
               </p>
               <div style="margin-bottom:24px;">
-                <span style="font-size:12px; font-weight:700; text-transform:uppercase; color:#065f46; display:block; margin-bottom:6px; letter-spacing:0.06em;">Your Official Application Reference ID:</span>
-                <div style="display:inline-block; background:#ffffff; border:2px dashed #059669; padding:10px 24px; border-radius:10px; font-size:22px; font-weight:800; color:#065f46; letter-spacing:1px; font-family:monospace;">
+                <span style="font-size:12px; font-weight:700; text-transform:uppercase; color:#00482B; display:block; margin-bottom:6px; letter-spacing:0.06em;">Your Official Application Reference ID:</span>
+                <div style="display:inline-block; background:#ffffff; border:2px dashed #006039; padding:10px 24px; border-radius:10px; font-size:22px; font-weight:800; color:#00482B; letter-spacing:1px; font-family:monospace;">
                   ${data.id}
                 </div>
               </div>
               <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-                <button type="button" id="btnTrackNow" style="background:#0E8F6C; color:#ffffff; border:none; padding:12px 26px; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer; box-shadow:0 4px 12px rgba(14,143,108,0.25);">
+                <button type="button" id="btnTrackNow" style="background:#006039; color:#ffffff; border:none; padding:12px 26px; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer; box-shadow:0 4px 12px rgba(14,143,108,0.25);">
                   Track Application Status Now &rarr;
                 </button>
-                <a href="careers.html" style="background:#ffffff; color:#065f46; border:1px solid #a7f3d0; padding:12px 20px; border-radius:8px; font-size:14px; font-weight:600; text-decoration:none;">
+                <a href="careers.html" style="background:#ffffff; color:#00482B; border:1px solid #a7f3d0; padding:12px 20px; border-radius:8px; font-size:14px; font-weight:600; text-decoration:none;">
                   Back to Careers
                 </a>
               </div>

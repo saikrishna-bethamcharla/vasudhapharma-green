@@ -17,7 +17,7 @@ $SEVA_PROGRAMS = [
     'sub'    => 'Shelter, Sustenance & Dignified Senior Care',
     'badge'  => '20+ Old Age Homes & Shelters Supported',
     'icon'   => 'home',
-    'color'  => '#0E8F6C'
+    'color'  => '#006039'
   ],
   'aadarana' => [
     'name'   => 'Aadarana',
@@ -539,7 +539,7 @@ foreach ($gal['seva'] as $k => $arr) {
 <!-- ======================================================== -->
 <!-- SECTION 1: SEVA INITIATIVES SEPARATE CONTROLS (6 TABS)    -->
 <!-- ======================================================== -->
-<div class="card" id="sevaSection" style="border-top: 4px solid #0E8F6C;">
+<div class="card" id="sevaSection" style="border-top: 4px solid #006039;">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
     <div>
       <div style="font-size:11.5px; font-weight:700; color:var(--sp-primary-dark); text-transform:uppercase; letter-spacing:0.05em;">
@@ -592,7 +592,7 @@ foreach ($gal['seva'] as $k => $arr) {
         <div style="display:flex; align-items:center; gap:8px;">
           <h3 style="margin:0; font-size:18px; color:var(--sp-primary-dark);">
             <?php echo htmlspecialchars($currSeva['name']); ?>
-            <span style="font-size:14px; font-weight:600; color:#0E8F6C;">(<?php echo htmlspecialchars($currSeva['telugu']); ?>)</span>
+            <span style="font-size:14px; font-weight:600; color:#006039;">(<?php echo htmlspecialchars($currSeva['telugu']); ?>)</span>
           </h3>
           <span class="badge-open" style="font-size:11px;"><?php echo count($currPhotos); ?> Photos Live</span>
         </div>
@@ -608,10 +608,10 @@ foreach ($gal['seva'] as $k => $arr) {
     <!-- Drag & Drop Order Helper Banner -->
     <div style="display:flex; justify-content:space-between; align-items:center; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:9px 14px; margin-bottom:14px; font-size:12px; color:#475569; flex-wrap:wrap; gap:8px;">
       <div style="display:flex; align-items:center; gap:8px;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E8F6C" stroke-width="2.5"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 4v12m0 0l4-4m-4 4l-4-4"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#006039" stroke-width="2.5"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 4v12m0 0l4-4m-4 4l-4-4"/></svg>
         <span><strong>Live Reordering Enabled:</strong> Drag &amp; drop any card to reorder, or click ◄ ► arrows. Slot #1 automatically becomes the lead featured photo on the public site!</span>
       </div>
-      <span style="font-size:11px; color:#0E8F6C; font-weight:700; background:#ECFDF5; padding:2px 8px; border-radius:12px; border:1px solid #A7F3D0;">Auto-saves &amp; syncs live</span>
+      <span style="font-size:11px; color:#006039; font-weight:700; background:#ECFDF5; padding:2px 8px; border-radius:12px; border:1px solid #A7F3D0;">Auto-saves &amp; syncs live</span>
     </div>
 
     <!-- Photo Collage Gallery Grid -->
@@ -718,17 +718,17 @@ foreach ($gal['seva'] as $k => $arr) {
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
         <h2 style="margin:0; font-size:18px;">
           <?php echo htmlspecialchars($title); ?> 
-          <span style="font-size:13px; font-weight:600; color:#0E8F6C;">(<?php echo $count; ?> images)</span>
+          <span style="font-size:13px; font-weight:600; color:#006039;">(<?php echo $count; ?> images)</span>
         </h2>
       </div>
 
       <!-- Drag & Drop Order Helper Banner -->
       <div style="display:flex; justify-content:space-between; align-items:center; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:8px 12px; margin-bottom:14px; font-size:12px; color:#475569; flex-wrap:wrap; gap:8px;">
         <div style="display:flex; align-items:center; gap:8px;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E8F6C" stroke-width="2.5"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 4v12m0 0l4-4m-4 4l-4-4"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#006039" stroke-width="2.5"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 4v12m0 0l4-4m-4 4l-4-4"/></svg>
           <span><strong>Drag &amp; Drop Reorder:</strong> Drag cards or click ◄ ► arrows to customize the scroll sequence in this continuous marquee stream.</span>
         </div>
-        <span style="font-size:11px; color:#0E8F6C; font-weight:700; background:#ECFDF5; padding:2px 8px; border-radius:12px; border:1px solid #A7F3D0;">Auto-syncs live</span>
+        <span style="font-size:11px; color:#006039; font-weight:700; background:#ECFDF5; padding:2px 8px; border-radius:12px; border:1px solid #A7F3D0;">Auto-syncs live</span>
       </div>
 
       <?php if ($which === 'moments'): ?>
@@ -736,8 +736,8 @@ foreach ($gal['seva'] as $k => $arr) {
         <div style="display:flex; align-items:center; gap:12px;">
           <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; background:#10B981; color:#fff; border-radius:50%; font-size:16px; font-weight:bold;">★</span>
           <div>
-            <strong style="color:#065F46; font-size:13.5px; display:block;">Powers Homepage Bottom Foundation Marquee &amp; Founder Page</strong>
-            <span style="font-size:12px; color:#047857;">Images in this stream form the continuous infinite marquee at the bottom of the Vasudha Homepage (<code>index.html#foundation-moments</code>) and the Moments stream on <code>founder.html</code>. Adding, updating, deleting, or reordering images here updates both pages immediately.</span>
+            <strong style="color:#00482B; font-size:13.5px; display:block;">Powers Homepage Bottom Foundation Marquee &amp; Founder Page</strong>
+            <span style="font-size:12px; color:#006039;">Images in this stream form the continuous infinite marquee at the bottom of the Vasudha Homepage (<code>index.html#foundation-moments</code>) and the Moments stream on <code>founder.html</code>. Adding, updating, deleting, or reordering images here updates both pages immediately.</span>
           </div>
         </div>
         <a href="../index.html#foundation-moments" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:12px; font-weight:700; padding:6px 14px; text-decoration:none;">
@@ -840,7 +840,7 @@ foreach ($gal['seva'] as $k => $arr) {
   opacity: 0.45;
   transform: scale(0.97);
   box-shadow: 0 8px 20px rgba(0,0,0,0.15) !important;
-  border-color: #0E8F6C !important;
+  border-color: #006039 !important;
 }
 .card-reorder-bar {
   display: flex;
@@ -873,7 +873,7 @@ foreach ($gal['seva'] as $k => $arr) {
 }
 .order-seq-badge.is-lead {
   background: #D1FAE5;
-  color: #065F46;
+  color: #00482B;
   border: 1px solid #A7F3D0;
 }
 .btn-order-move {
@@ -892,9 +892,9 @@ foreach ($gal['seva'] as $k => $arr) {
   transition: all 0.12s ease;
 }
 .btn-order-move:hover {
-  background: #0E8F6C;
+  background: #006039;
   color: #FFFFFF;
-  border-color: #0E8F6C;
+  border-color: #006039;
 }
 .btn-order-move:active {
   transform: scale(0.92);
@@ -905,7 +905,7 @@ foreach ($gal['seva'] as $k => $arr) {
   position: fixed;
   bottom: 28px;
   right: 28px;
-  background: #064E3B;
+  background: #00482B;
   border-left: 4px solid #10B981;
   color: #FFFFFF;
   padding: 12px 18px;

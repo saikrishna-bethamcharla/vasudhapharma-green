@@ -290,7 +290,7 @@ header.is-sticky .header-inner {
     letter-spacing: 0.025em !important;
     font-weight: 800 !important;
     line-height: 1.15 !important;
-    color: #EC3237 !important;
+    color: #006039 !important;
     white-space: nowrap !important;
     text-transform: uppercase !important;
     display: block !important;
@@ -547,7 +547,7 @@ header .anniv-ring,
   inset: 2px !important;
   border-radius: 50% !important;
   border: 2.5px solid transparent !important;
-  border-top-color: #EC3237 !important;
+  border-top-color: #006039 !important;
   border-right-color: rgba(236, 50, 55, 0.35) !important;
   border-bottom-color: rgba(184, 134, 11, 0.75) !important;
   border-left-color: rgba(236, 50, 55, 0.2) !important;
@@ -563,7 +563,7 @@ header .anniv-ring--2,
   border-radius: 50% !important;
   border: 2.5px solid transparent !important;
   border-top-color: rgba(184, 134, 11, 0.9) !important;
-  border-right-color: #EC3237 !important;
+  border-right-color: #006039 !important;
   border-bottom-color: transparent !important;
   border-left-color: rgba(184, 134, 11, 0.45) !important;
   box-shadow: none !important;
@@ -596,7 +596,7 @@ header .anniv-num,
   font-size: 21px !important;
   font-weight: 800 !important;
   line-height: 1 !important;
-  color: #EC3237 !important;
+  color: #006039 !important;
   letter-spacing: -0.5px !important;
   display: block !important;
   text-align: center !important;
@@ -610,7 +610,7 @@ header .anniv-lbl,
   font-size: 8px !important;
   font-weight: 700 !important;
   letter-spacing: 0.12em !important;
-  color: #EC3237 !important;
+  color: #006039 !important;
   margin-top: 2px !important;
   display: block !important;
   text-align: center !important;
@@ -626,7 +626,7 @@ header .header-right .anniv-badge-wrap .anniv-since {
   font-style: italic !important;
   font-weight: 700 !important;
   font-size: 19px !important;
-  color: #0E8F6C !important;
+  color: #006039 !important;
   letter-spacing: 0.06em !important;
   margin-top: 3px !important;
   white-space: nowrap !important;
@@ -837,7 +837,7 @@ header #mainNav .nav-item, nav .nav-item, .nav-item { position: static !importan
   font-weight: 700 !important;
   letter-spacing: 1px !important;
   text-transform: uppercase !important;
-  color: #0E8F6C !important;
+  color: #006039 !important;
   margin-bottom: 14px !important;
   padding-bottom: 8px !important;
   border-bottom: 2px solid rgba(14, 143, 108, 0.2) !important;
@@ -871,7 +871,7 @@ header #mainNav .nav-item, nav .nav-item, .nav-item { position: static !importan
 }
 
 .mega-menu-col a:hover .mm-label {
-  color: #0E8F6C !important;
+  color: #006039 !important;
 }
 
 .mega-menu-col a .mm-sub {
@@ -951,9 +951,9 @@ header #mainNav .nav-item, nav .nav-item, .nav-item { position: static !importan
 
 .news-close:hover,
 #newsOverlay #newsClose:hover {
-  background: #EC3237 !important;
+  background: #006039 !important;
   color: #ffffff !important;
-  border-color: #EC3237 !important;
+  border-color: #006039 !important;
   transform: rotate(90deg) scale(1.05) !important;
   box-shadow: 0 4px 14px rgba(236, 50, 55, 0.35) !important;
 }
@@ -966,7 +966,7 @@ header #mainNav .nav-item, nav .nav-item, .nav-item { position: static !importan
 }
 
 .news-overlay .section-eyebrow {
-  color: #0E8F6C !important;
+  color: #006039 !important;
   font-size: 13px !important;
   font-weight: 800 !important;
   text-transform: uppercase !important;
@@ -992,8 +992,8 @@ header #mainNav .nav-item, nav .nav-item, .nav-item { position: static !importan
 }
 
 .news-overlay .section-title span {
-  color: #0E8F6C !important;
-  -webkit-text-fill-color: #0E8F6C !important;
+  color: #006039 !important;
+  -webkit-text-fill-color: #006039 !important;
   background: none !important;
 }
 
@@ -1040,8 +1040,8 @@ header #mainNav .nav-item, nav .nav-item, .nav-item { position: static !importan
 }
 
 .news-filter-btn.is-active {
-  background: #0E8F6C !important;
-  border-color: #0E8F6C !important;
+  background: #006039 !important;
+  border-color: #006039 !important;
   color: #ffffff !important;
   box-shadow: 0 4px 14px rgba(14, 143, 108, 0.28) !important;
 }
@@ -1115,7 +1115,7 @@ header #mainNav .nav-item, nav .nav-item, .nav-item { position: static !importan
   font-weight: 700 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.08em !important;
-  color: #0E8F6C !important;
+  color: #006039 !important;
   background: rgba(14, 143, 108, 0.1) !important;
   padding: 3px 10px !important;
   border-radius: 6px !important;
@@ -1148,7 +1148,7 @@ header #mainNav .nav-item, nav .nav-item, .nav-item { position: static !importan
   display: inline-block !important;
   font-weight: 700 !important;
   font-size: 13px !important;
-  color: #0E8F6C !important;
+  color: #006039 !important;
   background: #f0fdf4 !important;
   padding: 4px 10px !important;
   border-radius: 6px !important;
@@ -1174,7 +1174,7 @@ header #mainNav .nav-item, nav .nav-item, .nav-item { position: static !importan
   align-items: center !important;
   justify-content: center !important;
   padding: 8px 18px !important;
-  background: #0E8F6C !important;
+  background: #006039 !important;
   color: #ffffff !important;
   border-radius: 999px !important;
   font-weight: 700 !important;
@@ -1184,7 +1184,7 @@ header #mainNav .nav-item, nav .nav-item, .nav-item { position: static !importan
 }
 
 .news-overlay .vp-event-foot a:hover {
-  background: #1DB88A !important;
+  background: #10B981 !important;
   box-shadow: 0 4px 12px rgba(14, 143, 108, 0.3) !important;
 }
 
@@ -1234,7 +1234,7 @@ header #mainNav .nav-item, nav .nav-item, .nav-item { position: static !importan
   position: absolute !important;
   bottom: 12px !important;
   left: 14px !important;
-  background: #0E8F6C !important;
+  background: #006039 !important;
   color: #ffffff !important;
   font-size: 11px !important;
   font-weight: 700 !important;
@@ -1274,8 +1274,8 @@ header #mainNav .nav-item, nav .nav-item, .nav-item { position: static !importan
 }
 
 .news-overlay .news-card:hover h3 {
-  color: #0E8F6C !important;
-  -webkit-text-fill-color: #0E8F6C !important;
+  color: #006039 !important;
+  -webkit-text-fill-color: #006039 !important;
 }
 
 .news-overlay .news-card p {
@@ -1287,7 +1287,7 @@ header #mainNav .nav-item, nav .nav-item, .nav-item { position: static !importan
 }
 
 .news-overlay .news-card a {
-  color: #0E8F6C !important;
+  color: #006039 !important;
   font-weight: 700 !important;
   font-size: 14px !important;
   text-decoration: none !important;
@@ -1299,7 +1299,7 @@ header #mainNav .nav-item, nav .nav-item, .nav-item { position: static !importan
 }
 
 .news-overlay .news-card a:hover {
-  color: #1DB88A !important;
+  color: #10B981 !important;
   gap: 10px !important;
 }
 
@@ -1625,7 +1625,7 @@ footer::after {
   letter-spacing: 0.025em !important;
   font-weight: 800 !important;
   line-height: 1.15 !important;
-  color: #EC3237 !important;
+  color: #006039 !important;
   white-space: nowrap !important;
   text-transform: uppercase !important;
   display: block !important;
@@ -1929,7 +1929,7 @@ footer::after {
 .top-bar-dropdown .top-bar-dd-sub.is-open > .top-bar-dd-sub-toggle,
 .top-bar-dropdown .top-bar-dd-menu > a.top-bar-dd-item:focus,
 .top-bar-dropdown .top-bar-dd-menu button.top-bar-dd-sub-toggle:hover {
-  background: #1DB88A !important;
+  background: #10B981 !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
@@ -2026,7 +2026,7 @@ footer::after {
 #secretarialDropdown .top-bar-dd-submenu a:hover,
 .top-bar-dropdown .top-bar-dd-submenu .top-bar-dd-item:hover,
 .top-bar-dropdown .top-bar-dd-submenu a:hover {
-  background: #1DB88A !important;
+  background: #10B981 !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
@@ -2074,14 +2074,14 @@ footer::after {
 .news-filter-btn.active,
 .vp-tab.active,
 .cat-tab.active {
-  background: linear-gradient(90deg, #0E8F6C 0%, #1DB88A 55%, #2F7DE1 100%) !important;
+  background: linear-gradient(90deg, #006039 0%, #10B981 55%, #0088AA 100%) !important;
   color: #ffffff !important;
   border-color: transparent !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
 }
 
 .vp-glass-book-btn {
-  background: linear-gradient(90deg, #0A7356 0%, #0E8F6C 55%, #1D64C9 100%) !important;
+  background: linear-gradient(90deg, #0A7356 0%, #006039 55%, #006680 100%) !important;
   color: #ffffff !important;
 }
 

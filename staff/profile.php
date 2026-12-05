@@ -179,7 +179,7 @@ require __DIR__ . '/includes/header.php';
       </p>
     </div>
     <?php if ($has2FA): ?>
-      <span style="display:inline-flex; align-items:center; gap:6px; background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; padding:6px 14px; border-radius:20px; font-size:12.5px; font-weight:700;">
+      <span style="display:inline-flex; align-items:center; gap:6px; background:#ECFDF5; color:#00482B; border:1px solid #A7F3D0; padding:6px 14px; border-radius:20px; font-size:12.5px; font-weight:700;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
         2FA Active
       </span>

@@ -32,7 +32,7 @@ $desks = staff_desks();
       --sp-text-muted: #475569;
       --sp-text-subtle: #64748B;
       --sp-success-bg: #ECFDF5;
-      --sp-success-text: #065F46;
+      --sp-success-text: #00482B;
       --sp-success-border: #A7F3D0;
       --sp-danger-bg: #FEF2F2;
       --sp-danger-text: #991B1B;
@@ -312,7 +312,7 @@ $desks = staff_desks();
       box-shadow: none !important;
       cursor: pointer !important;
       vertical-align: middle !important;
-      accent-color: #0E8F6C !important;
+      accent-color: #006039 !important;
       flex-shrink: 0 !important;
     }
     label.inline-checkbox, .checkbox-label, label:has(input[type="checkbox"]), label:has(input[type="radio"]) {
@@ -501,7 +501,7 @@ $desks = staff_desks();
       font-size: 11.5px;
       font-weight: 600;
       background: #ECFDF5;
-      color: #065F46;
+      color: #00482B;
       border: 1px solid #A7F3D0;
     }
     .badge-closed, .closed {

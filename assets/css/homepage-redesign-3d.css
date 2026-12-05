@@ -1,6 +1,6 @@
 /* ==========================================================================
    Vasudha Pharma — Modern 3D WebGL Simulation & Interactive Physics Engine
-   Emerald Green Edition (#1DB88A / #0E8F6C)
+   Emerald Green Edition (#10B981 / #006039)
    Ultra-Clean Glassmorphism Architecture:
    - All opaque white layers, backgrounds, videos & scrims REMOVED
    - Retains all cards, names, logos & content as floating frosted glass panels
@@ -21,7 +21,7 @@ html, body {
 }
 
 ::selection {
-  background-color: #1DB88A !important;
+  background-color: #10B981 !important;
   color: #000000 !important;
 }
 
@@ -49,7 +49,7 @@ html, body {
   left: 0;
   height: 3.5px;
   width: 0%;
-  background: linear-gradient(90deg, #0E8F6C 0%, #1DB88A 45%, #2FC79A 80%, #00d2ff 100%);
+  background: linear-gradient(90deg, #006039 0%, #10B981 45%, #10B981 80%, #00d2ff 100%);
   box-shadow: 0 0 12px rgba(29, 184, 138, 0.75), 0 0 4px rgba(255, 255, 255, 0.9);
   z-index: 100000;
   pointer-events: none;
@@ -309,7 +309,7 @@ header {
   background: rgba(4, 18, 14, 0.92) !important;
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
-  border: 1px solid #1DB88A !important;
+  border: 1px solid #10B981 !important;
   border-radius: 12px !important;
   padding: 12px 18px !important;
   color: #ffffff !important;
@@ -359,7 +359,7 @@ header {
 }
 .vp-globe-kpi-card:hover {
   background: rgba(12, 36, 28, 0.85) !important;
-  border-color: #1DB88A !important;
+  border-color: #10B981 !important;
   box-shadow: 0 14px 40px rgba(29, 184, 138, 0.22) !important;
   transform: translateY(-4px) !important;
 }
@@ -375,7 +375,7 @@ header {
   font-weight: 800 !important;
 }
 .vp-globe-kpi-link {
-  color: #1DB88A !important;
+  color: #10B981 !important;
 }
 
 @media (max-width: 991px) {
@@ -499,7 +499,7 @@ header {
 }
 .vp-event-card:hover {
   background: rgba(14, 36, 29, 0.82) !important;
-  border-color: #1DB88A !important;
+  border-color: #10B981 !important;
   transform: translateY(-4px) !important;
 }
 .vp-event-city {
@@ -663,7 +663,7 @@ footer::after {
 
 .vp-foot-col-card:hover {
   background: rgba(12, 36, 28, 0.85) !important;
-  border-color: #1DB88A !important;
+  border-color: #10B981 !important;
   box-shadow: 0 14px 40px rgba(29, 184, 138, 0.2) !important;
   transform: translateY(-4px) !important;
 }
@@ -788,8 +788,8 @@ footer.vp-foot h4, footer.vp-foot .vp-foot-col-title, .vp-foot .vp-foot-col-titl
 
 .vp-foot-social a:hover,
 .vp-foot .vp-foot-social a:hover {
-  background: #1DB88A !important;
-  border-color: #1DB88A !important;
+  background: #10B981 !important;
+  border-color: #10B981 !important;
   color: #040d09 !important;
   transform: translateY(-2px) !important;
   box-shadow: 0 4px 14px rgba(29, 184, 138, 0.4) !important;
@@ -831,7 +831,7 @@ footer.vp-foot h4, footer.vp-foot .vp-foot-col-title, .vp-foot .vp-foot-col-titl
 }
 
 .vp-foot-bottom strong {
-  color: #EC3237 !important;
+  color: #006039 !important;
 }
 
 .vp-powered,
@@ -959,14 +959,14 @@ header.header {
 
 
 /* ==========================================================================
-   KPI CARDS: METRICS IN BRAND RED (#EC3237), TITLES NORMAL DARK CHARCOAL
+   KPI CARDS: METRICS IN BRAND RED (#006039), TITLES NORMAL DARK CHARCOAL
    ========================================================================== */
 #globalReach .vp-globe-kpi-metric,
 .vp-globe-kpi-grid .vp-globe-kpi-metric,
 .vp-globe-kpi-card .vp-globe-kpi-metric,
 .vp-globe-kpi-metric {
-  color: #EC3237 !important;
-  -webkit-text-fill-color: #EC3237 !important;
+  color: #006039 !important;
+  -webkit-text-fill-color: #006039 !important;
 }
 
 #globalReach .vp-globe-kpi-title,
@@ -980,7 +980,7 @@ header.header {
 
 
 /* ==========================================================================
-   RESTORE EMERALD THEME: ONLY CARD NAMES/TITLES ARE RED (#EC3237)
+   RESTORE EMERALD THEME: ONLY CARD NAMES/TITLES ARE RED (#006039)
    BUTTONS, BADGES, BOOTH NUMBERS, AND ACCENTS RETURN TO EMERALD / NEUTRAL
    ========================================================================== */
 
@@ -988,7 +988,7 @@ header.header {
 .vp-glass-book-btn,
 .vp-event-card a,
 .news-card a.vp-glass-book-btn {
-  background: #0E8F6C !important;
+  background: #006039 !important;
   color: #ffffff !important;
   border: none !important;
   border-radius: 999px !important;
@@ -1003,7 +1003,7 @@ header.header {
 .vp-glass-book-btn:hover,
 .vp-event-card a:hover,
 .news-card a.vp-glass-book-btn:hover {
-  background: #1DB88A !important;
+  background: #10B981 !important;
   color: #ffffff !important;
   box-shadow: 0 6px 18px rgba(29, 184, 138, 0.45) !important;
   transform: translateY(-1px) !important;
@@ -1022,7 +1022,7 @@ header.header {
 .prod-card .prod-total,
 .prod-total {
   background: #ecfdf5 !important;
-  color: #065f46 !important;
+  color: #00482B !important;
   border: 1px solid #a7f3d0 !important;
   font-family: 'Inter', -apple-system, sans-serif !important;
   font-size: 11.5px !important;
@@ -1034,7 +1034,7 @@ header.header {
 #products .prod-more,
 .prod-card .prod-more,
 .prod-more {
-  color: #0E8F6C !important;
+  color: #006039 !important;
   font-family: 'Montserrat', 'Inter', -apple-system, sans-serif !important;
   font-size: 13px !important;
   font-weight: 700 !important;
@@ -1046,7 +1046,7 @@ header.header {
 
 #products .prod-card:hover .prod-more,
 .prod-card:hover .prod-more {
-  color: #1DB88A !important;
+  color: #10B981 !important;
   transform: translateX(3px) !important;
 }
 
@@ -1063,7 +1063,7 @@ header.header {
 
 #globalReach .vp-globe-kpi-card::before,
 .vp-globe-kpi-card::before {
-  background: #1DB88A !important;
+  background: #10B981 !important;
 }
 
 #globalReach .vp-globe-kpi-card:hover,
@@ -1071,31 +1071,31 @@ header.header {
   border-color: rgba(29, 184, 138, 0.5) !important;
 }
 
-/* 5. ONLY NAMES / TITLES IN RED (#EC3237) */
+/* 5. ONLY NAMES / TITLES IN RED (#006039) */
 /* Product Card Names */
 #products .prod-card h3,
 #products .prod-head h3,
 .prod-card h3,
 .prod-head h3,
 .prod-body h3 {
-  color: #EC3237 !important;
-  -webkit-text-fill-color: #EC3237 !important;
+  color: #006039 !important;
+  -webkit-text-fill-color: #006039 !important;
 }
 
 /* Event Names */
 .vp-glass-event-title,
 .vp-event-title,
 .vp-glass-event-card h3 {
-  color: #EC3237 !important;
-  -webkit-text-fill-color: #EC3237 !important;
+  color: #006039 !important;
+  -webkit-text-fill-color: #006039 !important;
 }
 
 /* News Article Names */
 .news-card h3,
 .news-card-title,
 .vp-news-card h3 {
-  color: #EC3237 !important;
-  -webkit-text-fill-color: #EC3237 !important;
+  color: #006039 !important;
+  -webkit-text-fill-color: #006039 !important;
 }
 
 
@@ -1215,7 +1215,7 @@ footer {
 }
 
 .footer-links a:hover {
-  color: #0E8F6C !important;
+  color: #006039 !important;
 }
 
 .footer-social-links {
@@ -1239,7 +1239,7 @@ footer {
 }
 
 .footer-social-links a:hover {
-  background: #0E8F6C !important;
+  background: #006039 !important;
   color: #ffffff !important;
   transform: translateY(-2px) !important;
 }
@@ -1412,8 +1412,8 @@ footer {
 .prod-head h3,
 .prod-card h3,
 .prod-body h3 {
-  color: #EC3237 !important;
-  -webkit-text-fill-color: #EC3237 !important;
+  color: #006039 !important;
+  -webkit-text-fill-color: #006039 !important;
   font-size: 16px !important;
   font-weight: 700 !important;
   margin: 0 !important;
@@ -1470,7 +1470,7 @@ footer {
 
 #products .prod-card:hover .prod-more,
 .prod-card:hover .prod-more {
-  color: #047857 !important;
+  color: #006039 !important;
   transform: translateX(4px) !important;
 }
 
@@ -1518,8 +1518,8 @@ footer {
   font-family: 'Montserrat', 'Inter', -apple-system, sans-serif !important;
   font-size: 18px !important;
   font-weight: 800 !important;
-  color: #EC3237 !important;
-  -webkit-text-fill-color: #EC3237 !important;
+  color: #006039 !important;
+  -webkit-text-fill-color: #006039 !important;
   background: none !important;
   margin: 6px 0 !important;
 }
@@ -1548,7 +1548,7 @@ footer {
 
 .vp-glass-book-btn,
 .news-card a.vp-glass-book-btn {
-  background: #0E8F6C !important;
+  background: #006039 !important;
   color: #ffffff !important;
   border: none !important;
   border-radius: 999px !important;
@@ -1560,7 +1560,7 @@ footer {
 
 .vp-glass-book-btn:hover,
 .news-card a.vp-glass-book-btn:hover {
-  background: #1DB88A !important;
+  background: #10B981 !important;
   color: #ffffff !important;
   box-shadow: 0 6px 18px rgba(29, 184, 138, 0.45) !important;
   transform: translateY(-1px) !important;
@@ -1747,11 +1747,11 @@ footer {
 }
 
 /* ==========================================================================
-   METRICS COUNTER: BIGGER TEXT IN BRAND RED (#EC3237)
+   METRICS COUNTER: BIGGER TEXT IN BRAND RED (#006039)
    ========================================================================== */
 .vp-counters-inner .vp-counter strong,
 .vp-counter strong {
-  color: #EC3237 !important;
+  color: #006039 !important;
   text-shadow: 0 2px 16px rgba(236, 50, 55, 0.35) !important;
 }
 
@@ -1838,7 +1838,7 @@ footer.site-footer,
   bottom: 0 !important;
   width: 32px !important;
   height: 2.5px !important;
-  background: #EC3237 !important;
+  background: #006039 !important;
   border-radius: 2px !important;
 }
 
@@ -1876,12 +1876,12 @@ footer.site-footer,
 }
 
 .footer-links-list a:hover {
-  color: #EC3237 !important;
+  color: #006039 !important;
   transform: translateX(3px) !important;
 }
 
 .footer-links-list a:hover i {
-  color: #EC3237 !important;
+  color: #006039 !important;
 }
 
 /* Col 3: Corporate Office */
@@ -1909,7 +1909,7 @@ footer.site-footer,
 
 .footer-office-icon {
   font-size: 14px !important;
-  color: #EC3237 !important;
+  color: #006039 !important;
   flex-shrink: 0 !important;
   margin-top: 3px !important;
   width: 16px !important;
@@ -1923,7 +1923,7 @@ footer.site-footer,
 }
 
 .footer-office-item a:hover {
-  color: #EC3237 !important;
+  color: #006039 !important;
 }
 
 /* Social Wrapper */
@@ -1963,9 +1963,9 @@ footer.site-footer,
 }
 
 .footer-social-icon:hover {
-  background: #EC3237 !important;
+  background: #006039 !important;
   color: #ffffff !important;
-  border-color: #EC3237 !important;
+  border-color: #006039 !important;
   transform: translateY(-2px) !important;
   box-shadow: 0 4px 12px rgba(236, 50, 55, 0.25) !important;
 }
@@ -2006,7 +2006,7 @@ footer.site-footer,
 }
 
 .footer-bottom .powered-by a:hover {
-  color: #EC3237 !important;
+  color: #006039 !important;
 }
 
 .footer-bottom .powered-by img {
@@ -2234,7 +2234,7 @@ footer::after {
 }
 
 .footer-links-col li a:hover {
-  color: #EC3237 !important;
+  color: #006039 !important;
 }
 
 .footer-social-row {
@@ -2261,8 +2261,8 @@ footer::after {
 }
 
 .footer-circle-btn:hover {
-  border-color: #EC3237 !important;
-  color: #EC3237 !important;
+  border-color: #006039 !important;
+  color: #006039 !important;
   transform: translateY(-2px) !important;
 }
 
@@ -2442,8 +2442,8 @@ footer::after {
 .prod-head h3,
 .prod-card h3,
 .prod-body h3 {
-  color: #EC3237 !important;
-  -webkit-text-fill-color: #EC3237 !important;
+  color: #006039 !important;
+  -webkit-text-fill-color: #006039 !important;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   font-size: 17px !important;
   font-weight: 700 !important;
@@ -2743,7 +2743,7 @@ footer::after {
 
 .cta-banner .btn:hover,
 .cta-banner .btn-white:hover {
-  background: linear-gradient(135deg, #059669 0%, #0891b2 100%) !important;
+  background: linear-gradient(135deg, #006039 0%, #0891b2 100%) !important;
   transform: translateY(-2px) scale(1.02) !important;
   box-shadow: 
     0 18px 40px rgba(16, 185, 129, 0.55),
@@ -2873,7 +2873,7 @@ footer::after {
   letter-spacing: 0.025em !important;
   font-weight: 800 !important;
   line-height: 1.15 !important;
-  color: #EC3237 !important;
+  color: #006039 !important;
   white-space: nowrap !important;
   text-transform: uppercase !important;
   display: block !important;
@@ -3282,8 +3282,8 @@ footer::after {
     line-height: 1.1 !important;
     margin-bottom: clamp(3px, 0.6vh, 6px) !important;
     font-weight: 800 !important;
-    color: #EC3237 !important;
-    -webkit-text-fill-color: #EC3237 !important;
+    color: #006039 !important;
+    -webkit-text-fill-color: #006039 !important;
   }
 
   #globalReach .vp-globe-kpi-title {
@@ -3356,7 +3356,7 @@ footer::after {
     margin-bottom: clamp(2px, 0.4vh, 4px) !important;
     line-height: 1.1 !important;
     font-weight: 800 !important;
-    color: #EC3237 !important;
+    color: #006039 !important;
     text-shadow: 0 0 14px rgba(236, 50, 55, 0.40) !important;
   }
 

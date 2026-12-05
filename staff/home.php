@@ -93,7 +93,7 @@ require __DIR__ . '/includes/header.php';
       <h2 style="margin:0; font-size:18px;">Executive Department Workspaces</h2>
       <p style="margin:4px 0 0; font-size:13px; color:var(--sp-text-muted);">Direct administrative access across all operational departments.</p>
     </div>
-    <span style="font-size:12px; color:#065F46; background:#ECFDF5; border:1px solid #A7F3D0; padding:4px 10px; border-radius:20px; font-weight:600;">
+    <span style="font-size:12px; color:#00482B; background:#ECFDF5; border:1px solid #A7F3D0; padding:4px 10px; border-radius:20px; font-weight:600;">
       All Desks Unrestricted
     </span>
   </div>
@@ -222,7 +222,7 @@ require __DIR__ . '/includes/header.php';
       <h2 style="margin:0; font-size:17px;">System Data Storage &amp; Integrity Health</h2>
       <p style="margin:3px 0 0; font-size:12.5px; color:var(--sp-text-muted);">Real-time monitoring of all file-based JSON persistence stores.</p>
     </div>
-    <span style="font-size:11.5px; font-weight:600; color:#065F46; background:#ECFDF5; border:1px solid #A7F3D0; padding:3px 10px; border-radius:20px;">
+    <span style="font-size:11.5px; font-weight:600; color:#00482B; background:#ECFDF5; border:1px solid #A7F3D0; padding:3px 10px; border-radius:20px;">
       Storage Encrypted &amp; Writable
     </span>
   </div>

@@ -24,7 +24,7 @@
   padding: 5px 14px !important;
   border-radius: 9999px !important;
   background: #ECFDF5 !important;
-  color: #0E8F6C !important;
+  color: #006039 !important;
   font-size: 12px !important;
   font-weight: 700 !important;
   text-transform: uppercase !important;
@@ -71,7 +71,7 @@
 .vp-mol-search-icon {
   position: absolute;
   left: 16px;
-  color: #0E8F6C;
+  color: #006039;
   pointer-events: none;
   flex-shrink: 0;
   transition: color 0.2s ease;
@@ -91,7 +91,7 @@
 }
 
 .vp-mol-search-input:focus {
-  border-color: #0E8F6C;
+  border-color: #006039;
   box-shadow: 0 0 0 4px rgba(14, 143, 108, 0.12), 0 4px 12px rgba(14, 143, 108, 0.08);
   outline: none;
 }
@@ -121,7 +121,7 @@
 }
 
 .vp-mol-search-clear:hover {
-  background: #0E8F6C;
+  background: #006039;
   color: #FFFFFF;
   transform: scale(1.05);
 }
@@ -137,7 +137,7 @@
 }
 
 .vp-mol-count strong {
-  color: #0E8F6C;
+  color: #006039;
 }
 
 .vp-mol-empty-msg {
@@ -153,7 +153,7 @@
 .vp-mol-reset-link {
   background: transparent;
   border: none;
-  color: #0E8F6C;
+  color: #006039;
   font-weight: 700;
   text-decoration: underline;
   cursor: pointer;
@@ -162,7 +162,7 @@
 }
 
 .vp-mol-reset-link:hover {
-  color: #09634B;
+  color: #00482B;
 }
 
 .vp-mol-pills {
@@ -186,13 +186,13 @@
   box-shadow: 0 2px 4px rgba(15, 23, 42, 0.03);
 }
 .vp-mol-pill:hover {
-  border-color: #0E8F6C;
-  color: #0E8F6C;
+  border-color: #006039;
+  color: #006039;
   transform: translateY(-1px);
 }
 .vp-mol-pill.active {
-  background: #0E8F6C;
-  border-color: #0E8F6C;
+  background: #006039;
+  border-color: #006039;
   color: #FFFFFF;
   box-shadow: 0 4px 12px rgba(14, 143, 108, 0.25);
 }
@@ -258,13 +258,13 @@
 }
 .vp-mol-btn:hover {
   background: #FFFFFF;
-  border-color: #0E8F6C;
-  color: #0E8F6C;
+  border-color: #006039;
+  color: #006039;
 }
 .vp-mol-btn.active {
-  background: #0E8F6C;
+  background: #006039;
   color: #FFFFFF;
-  border-color: #0E8F6C;
+  border-color: #006039;
 }
 .vp-mol-legend {
   position: absolute;
@@ -307,7 +307,7 @@
 .vp-mol-info-title {
   font-size: 22px;
   font-weight: 800;
-  color: #0E8F6C;
+  color: #006039;
   margin: 0 0 4px;
 }
 .vp-mol-info-iupac {
@@ -352,11 +352,11 @@
 .vp-mol-action-box p {
   margin: 0;
   font-size: 12.5px;
-  color: #065F46;
+  color: #00482B;
   line-height: 1.5;
 }
 .vp-mol-rfq-btn {
-  background: #0E8F6C;
+  background: #006039;
   color: #FFFFFF;
   border: 0;
   border-radius: 8px;
@@ -371,7 +371,7 @@
   transition: all 0.2s ease;
 }
 .vp-mol-rfq-btn:hover {
-  background: #09634B;
+  background: #00482B;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(14, 143, 108, 0.3);
 }
@@ -381,7 +381,7 @@
   width: 100%;
 }
 #vpMolSearch:focus {
-  border-color: #0E8F6C !important;
+  border-color: #006039 !important;
   box-shadow: 0 0 0 3px rgba(14, 143, 108, 0.12) !important;
 }
 
@@ -400,7 +400,7 @@
   border-radius: 50%;
   border: 1px solid #CBD5E1;
   background: #FFFFFF;
-  color: #0E8F6C;
+  color: #006039;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -415,9 +415,9 @@
   padding: 0;
 }
 .vp-mol-scroll-btn:hover {
-  background: #0E8F6C;
+  background: #006039;
   color: #FFFFFF;
-  border-color: #0E8F6C;
+  border-color: #006039;
   transform: scale(1.08);
 }
 .vp-mol-scroll-btn:active {
@@ -439,7 +439,7 @@
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: #0E8F6C #E2E8F0;
+  scrollbar-color: #006039 #E2E8F0;
 }
 #vpMolGrid::-webkit-scrollbar {
   height: 6px;
@@ -449,11 +449,11 @@
   border-radius: 4px;
 }
 #vpMolGrid::-webkit-scrollbar-thumb {
-  background: #0E8F6C;
+  background: #006039;
   border-radius: 4px;
 }
 #vpMolGrid::-webkit-scrollbar-thumb:hover {
-  background: #09634B;
+  background: #00482B;
 }
 
 #vpMolGrid .vp-mol-pill {
@@ -472,14 +472,14 @@
   transition: all 0.15s ease;
 }
 #vpMolGrid .vp-mol-pill:hover {
-  border-color: #0E8F6C;
-  color: #0E8F6C;
+  border-color: #006039;
+  color: #006039;
   transform: translateY(-1px);
 }
 #vpMolGrid .vp-mol-pill.active {
-  background: #0E8F6C;
+  background: #006039;
   color: #FFFFFF;
-  border-color: #0E8F6C;
+  border-color: #006039;
   box-shadow: 0 2px 8px rgba(14, 143, 108, 0.25);
 }
 
@@ -516,11 +516,11 @@
   white-space: nowrap;
 }
 .vp-mol-cat-btn:hover {
-  border-color: #0E8F6C;
-  color: #0E8F6C;
+  border-color: #006039;
+  color: #006039;
 }
 .vp-mol-cat-btn.active {
-  background: #0E8F6C !important;
+  background: #006039 !important;
   color: #FFFFFF !important;
-  border-color: #0E8F6C !important;
+  border-color: #006039 !important;
 }

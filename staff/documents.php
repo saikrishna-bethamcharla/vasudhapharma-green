@@ -48,7 +48,7 @@ function staff_sync_statutory_page($docs, $siteRoot) {
 ";
       $gridHtml .= '              <svg viewBox="0 0 48 56" width="44" height="52" xmlns="http://www.w3.org/2000/svg">' . "
 ";
-      $gridHtml .= '                <path fill="#1DB88A" d="M8 0h24l16 16v36a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/>' . "
+      $gridHtml .= '                <path fill="#10B981" d="M8 0h24l16 16v36a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/>' . "
 ";
       $gridHtml .= '                <path fill="#fff" fill-opacity=".9" d="M32 0v12a4 4 0 0 0 4 4h12L32 0z"/>' . "
 ";
@@ -819,17 +819,17 @@ foreach ($docsData['documents'] as $d) {
   .doc-table tr:hover { background: #F8FAFC; }
 
   .badge-category { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-  .badge-cat-annual_return, .badge-cat-annual_report { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
-  .badge-cat-sustainability { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+  .badge-cat-annual_return, .badge-cat-annual_report { background: #E0F2FE; color: #005F77; border: 1px solid #BAE6FD; }
+  .badge-cat-sustainability { background: #ECFDF5; color: #006039; border: 1px solid #A7F3D0; }
   .badge-cat-policy { background: #F3E8FF; color: #7E22CE; border: 1px solid #E9D5FF; }
   .badge-cat-statutory { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
   .badge-cat-general { background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; }
 
   .filter-btn { background: #FFFFFF; border: 1px solid var(--sp-border); color: #475569; padding: 7px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
-  .filter-btn:hover { border-color: #0E8F6C; color: #0E8F6C; }
-  .filter-btn.active { background: #0E8F6C !important; color: #FFFFFF !important; border-color: #0E8F6C !important; }
+  .filter-btn:hover { border-color: #006039; color: #006039; }
+  .filter-btn.active { background: #006039 !important; color: #FFFFFF !important; border-color: #006039 !important; }
 
-  .preset-add-btn { background: #FFFFFF; border: 1px dashed #0E8F6C; color: #065F46; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+  .preset-add-btn { background: #FFFFFF; border: 1px dashed #006039; color: #00482B; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
   .preset-add-btn:hover { background: #ECFDF5; }
 
   .vp-rte-wrap { border: 1px solid #CBD5E1; border-radius: 10px; background: #FFFFFF; overflow: hidden; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
@@ -894,28 +894,28 @@ foreach ($docsData['documents'] as $d) {
   <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:20px;">
     <div style="flex: 1; min-width: 280px;">
       <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-        <span style="background:#D1FAE5; color:#065F46; padding:3px 9px; border-radius:6px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
+        <span style="background:#D1FAE5; color:#00482B; padding:3px 9px; border-radius:6px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
           Live Corporate Sustainability Publication
         </span>
-        <span style="font-size:12px; color:#047857; font-weight:600;">Linked to website button</span>
+        <span style="font-size:12px; color:#006039; font-weight:600;">Linked to website button</span>
       </div>
-      <h2 style="margin:4px 0 6px; font-size:19px; color:#064E3B; font-weight:700;">
+      <h2 style="margin:4px 0 6px; font-size:19px; color:#00482B; font-weight:700;">
         <?php echo htmlspecialchars($primarySustain['title'] ?? 'Vasudha Sustainability & ESG Report 2024-25'); ?>
       </h2>
-      <p style="margin:0 0 12px; font-size:13px; color:#065F46; line-height:1.5;">
+      <p style="margin:0 0 12px; font-size:13px; color:#00482B; line-height:1.5;">
         The website navigation button always displays <strong>Sustainability Report</strong> in the header and <strong>Sustainability</strong> in the footer. Uploading a new PDF document here immediately updates the file linked to that button across the entire website.
       </p>
       <?php
         $sustainFile = trim($primarySustain['file'] ?? '');
         $sustainHasRealFile = ($sustainFile !== '' && $sustainFile[0] !== '#' && is_file(dirname(__DIR__) . '/' . ltrim($sustainFile, '/')));
       ?>
-      <div style="background:#FFFFFF; border:1px solid #A7F3D0; border-radius:8px; padding:10px 14px; display:inline-flex; flex-direction:column; gap:4px; font-size:12px; color:#065F46;">
+      <div style="background:#FFFFFF; border:1px solid #A7F3D0; border-radius:8px; padding:10px 14px; display:inline-flex; flex-direction:column; gap:4px; font-size:12px; color:#00482B;">
         <?php if ($sustainHasRealFile): ?>
           <div><strong>Current Document:</strong> <code><?php echo htmlspecialchars($sustainFile); ?></code></div>
         <?php else: ?>
           <div><strong>Current Delivery:</strong> Request-Gated Website Modal (<code>cro@vasudhapharma.com</code>)</div>
         <?php endif; ?>
-        <div style="display:flex; gap:12px; color:#047857; font-size:11.5px;">
+        <div style="display:flex; gap:12px; color:#006039; font-size:11.5px;">
           <span>Size: <strong><?php echo htmlspecialchars($primarySustain['file_size_formatted'] ?? '7.67 MB'); ?></strong></span>
           <span>&bull;</span>
           <span>Period: <strong><?php echo htmlspecialchars($primarySustain['year'] ?? '2024-25'); ?></strong></span>
@@ -928,18 +928,18 @@ foreach ($docsData['documents'] as $d) {
       <form method="post" enctype="multipart/form-data">
         <?php echo staff_csrf_field(); ?>
         <input type="hidden" name="action" value="quick_replace_sustainability">
-        <div style="font-size:13.5px; font-weight:700; color:#064E3B; margin-bottom:4px;">
+        <div style="font-size:13.5px; font-weight:700; color:#00482B; margin-bottom:4px;">
           Update Linked Document (PDF)
         </div>
         <p style="margin:0 0 12px; font-size:12px; color:#64748B; line-height:1.4;">
           Select the new Sustainability Report document. Its publication period and details are automatically recorded, and the website's button will immediately open this updated file.
         </p>
 
-        <label style="margin-top:0; font-size:12px; font-weight:600; color:#064E3B;">Choose Report PDF File</label>
+        <label style="margin-top:0; font-size:12px; font-weight:600; color:#00482B;">Choose Report PDF File</label>
         <input type="file" name="sustainability_pdf" accept="application/pdf,.pdf" required style="font-size:12px; padding:8px 10px; margin-bottom:12px; border:1px dashed #10B981; background:#F0FDF4; border-radius:6px; width:100%;">
 
         <div style="display:flex; gap:8px;">
-          <button type="submit" class="btn btn-primary" style="font-size:12.5px; flex:1; justify-content:center; background:#0E8F6C;">
+          <button type="submit" class="btn btn-primary" style="font-size:12.5px; flex:1; justify-content:center; background:#006039;">
             ⚡ Upload &amp; Update Document
           </button>
           <?php if ($sustainHasRealFile): ?>
@@ -964,9 +964,9 @@ foreach ($docsData['documents'] as $d) {
     <div class="stat-num"><?php echo $counts['all']; ?></div>
     <div class="stat-sub">Active regulatory registry</div>
   </div>
-  <div class="stat-card" onclick="filterDocs('annual_return')" style="cursor:pointer; border-left:4px solid #1D4ED8;">
+  <div class="stat-card" onclick="filterDocs('annual_return')" style="cursor:pointer; border-left:4px solid #005F77;">
     <div class="stat-label">Annual Returns &amp; Reports</div>
-    <div class="stat-num" style="color:#1D4ED8;"><?php echo $counts['annual_return']; ?></div>
+    <div class="stat-num" style="color:#005F77;"><?php echo $counts['annual_return']; ?></div>
     <div class="stat-sub">Annual Reports &amp; Returns in dropdown</div>
   </div>
   <div class="stat-card" onclick="filterDocs('policy')" style="cursor:pointer; border-left:4px solid #7E22CE;">
@@ -1008,7 +1008,7 @@ foreach ($docsData['documents'] as $d) {
         Editing the title or menu name updates the display label on the website navigation menus. You can also delete older years or add new ones anytime.
       </div>
     </div>
-    <a href="#uploadDocForm" class="btn btn-primary" style="font-size:12.5px; background:#0E8F6C;">
+    <a href="#uploadDocForm" class="btn btn-primary" style="font-size:12.5px; background:#006039;">
       + Add New Report, Policy or Filing
     </a>
   </div>
@@ -1047,7 +1047,7 @@ foreach ($docsData['documents'] as $d) {
             </div>
             <div style="margin-top:3px; display:inline-flex; align-items:center; gap:5px; background:#F1F5F9; padding:2px 8px; border-radius:4px; font-size:11.5px; color:#334155;">
               <span style="color:#64748B; font-weight:600;">Menu Name:</span>
-              <strong style="color:#0E8F6C;"><?php echo htmlspecialchars($menuLabel); ?></strong>
+              <strong style="color:#006039;"><?php echo htmlspecialchars($menuLabel); ?></strong>
             </div>
             <?php if (!empty($d['description'])): ?>
               <div style="font-size:11.5px; color:#64748B; margin-top:4px; max-width:440px; line-height:1.4;">
@@ -1071,7 +1071,7 @@ foreach ($docsData['documents'] as $d) {
           <td style="max-width:210px; word-break:break-word;">
             <?php $isHashTarget = strpos(trim($d['file'] ?? ''), '#') === 0; ?>
             <?php if ($isHashTarget): ?>
-              <div style="font-size:11.5px; font-weight:700; color:#047857;">
+              <div style="font-size:11.5px; font-weight:700; color:#006039;">
                 Request-Gated Modal
               </div>
               <div style="font-size:11px; color:#64748B; margin-top:2px;">
@@ -1097,7 +1097,7 @@ foreach ($docsData['documents'] as $d) {
           </td>
           <td style="text-align:right; white-space:nowrap;">
             <?php if ($d['id'] === 'DOC-SUSTAINABILITY'): ?>
-              <a href="#quickSustain" class="btn btn-ghost" style="padding:5px 9px; font-size:12px; color:#0E8F6C; font-weight:700; border:1px solid #A7F3D0; background:#F0FDF4;" title="Update linked PDF file for website button">
+              <a href="#quickSustain" class="btn btn-ghost" style="padding:5px 9px; font-size:12px; color:#006039; font-weight:700; border:1px solid #A7F3D0; background:#F0FDF4;" title="Update linked PDF file for website button">
                 ⚡ Update PDF
               </a>
               <?php
@@ -1177,7 +1177,7 @@ foreach ($docsData['documents'] as $d) {
     <input type="hidden" name="id" value="<?php echo htmlspecialchars($editPolicyDoc['id']); ?>">
 
     <?php if (basename($editPolicyDoc['file'] ?? '') === 'statutory-regulations.html'): ?>
-      <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:12.5px; color:#065F46;">
+      <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:12.5px; color:#00482B;">
         <strong>Tip:</strong> The Unit-wise Statutory PDF cards on this page are automatically synced from the <strong>Unit Statutory Filings</strong> in the table above. You can edit headings or text below visually without writing any code.
       </div>
     <?php endif; ?>
@@ -1247,10 +1247,10 @@ foreach ($docsData['documents'] as $d) {
 
 <!-- Edit Document Form (When edit button is clicked) -->
 <?php if ($editDoc): ?>
-<div class="card" id="editDocForm" style="border: 2px solid #0E8F6C; background:#F8FAFC; margin-top:24px;">
+<div class="card" id="editDocForm" style="border: 2px solid #006039; background:#F8FAFC; margin-top:24px;">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
     <div>
-      <span style="font-size:11.5px; font-weight:700; color:#0E8F6C; text-transform:uppercase;">Website Field &amp; Document Editor</span>
+      <span style="font-size:11.5px; font-weight:700; color:#006039; text-transform:uppercase;">Website Field &amp; Document Editor</span>
       <h2 style="margin:2px 0 0; font-size:18px;">Edit: <?php echo htmlspecialchars($editDoc['title']); ?> (<?php echo htmlspecialchars($editDoc['id']); ?>)</h2>
     </div>
     <a class="btn btn-ghost" href="documents.php" style="font-size:12px;">Cancel Edit</a>
@@ -1309,7 +1309,7 @@ foreach ($docsData['documents'] as $d) {
     </div>
 
     <p style="margin-top:20px; display:flex; gap:10px; align-items:center;">
-      <button class="btn btn-primary" type="submit" style="background:#0E8F6C;">
+      <button class="btn btn-primary" type="submit" style="background:#006039;">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
         Save Website Field Name &amp; Updates
       </button>
@@ -1396,7 +1396,7 @@ foreach ($docsData['documents'] as $d) {
     </div>
 
     <p style="margin-top:22px;">
-      <button class="btn btn-primary" type="submit" style="background:#0E8F6C;">
+      <button class="btn btn-primary" type="submit" style="background:#006039;">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         Upload &amp; Publish New Financial Year Document
       </button>

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Vasudha Pharma — Modern 3D Smooth Scrolling & Interactive Physics Engine
-   Emerald Green Edition (#1DB88A / #0E8F6C)
+   Emerald Green Edition (#10B981 / #006039)
    ========================================================================== */
 
 :root {
@@ -16,7 +16,7 @@
   left: 0;
   height: 3.5px;
   width: 0%;
-  background: linear-gradient(90deg, #0E8F6C 0%, #1DB88A 45%, #2FC79A 80%, #00d2ff 100%);
+  background: linear-gradient(90deg, #006039 0%, #10B981 45%, #10B981 80%, #00d2ff 100%);
   box-shadow: 0 0 12px rgba(29, 184, 138, 0.75), 0 0 4px rgba(255, 255, 255, 0.9);
   z-index: 100000;
   pointer-events: none;

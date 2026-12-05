@@ -51,14 +51,14 @@
       background: #fff;
       border: none;
       overflow: hidden;
-      box-shadow: 0 0 0 3px #EC3237;
+      box-shadow: 0 0 0 3px #006039;
     }
     .loader-hex::before {
       content: '';
       position: absolute;
       left: 0; right: 0; bottom: 0;
       height: 0%;
-      background: linear-gradient(180deg, #e83a52 0%, #EC3237 55%, #9e0c24 100%);
+      background: linear-gradient(180deg, #e83a52 0%, #006039 55%, #9e0c24 100%);
       animation: liquidRise 1.55s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
       z-index: 1;
     }
@@ -124,7 +124,7 @@
       font-weight: 700;
       letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: #EC3237;
+      color: #006039;
       line-height: 1.3;
     }
     .loader-brand .loader-tagline {
@@ -341,7 +341,7 @@
       -webkit-backdrop-filter: blur(8px) !important;
     }
     .vp-events-nav-btn:hover {
-      background: #1DB88A !important;
+      background: #10B981 !important;
       border-color: #38ef7d !important;
       color: #ffffff !important;
       transform: scale(1.08) !important;
@@ -365,7 +365,7 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
     }
     .vp-events-view-all-btn:hover {
-      background: linear-gradient(135deg, #0E8F6C 0%, #1DB88A 100%) !important;
+      background: linear-gradient(135deg, #006039 0%, #10B981 100%) !important;
       border-color: rgba(29, 184, 138, 0.8) !important;
       box-shadow: 0 8px 24px rgba(29, 184, 138, 0.45) !important;
       transform: translateY(-2px) !important;
@@ -471,7 +471,7 @@
       font-family: 'Montserrat', 'Poppins', sans-serif !important;
       font-size: 19px !important;
       font-weight: 700 !important;
-      color: #EC3237 !important; -webkit-text-fill-color: #EC3237 !important;
+      color: #006039 !important; -webkit-text-fill-color: #006039 !important;
       margin: 0 0 6px !important;
       line-height: 1.3 !important;
     }
@@ -522,7 +522,7 @@
       border-radius: 8px !important;
     }
     .vp-glass-book-btn:hover {
-      background: #1DB88A !important;
+      background: #10B981 !important;
       border-color: #38ef7d !important;
       color: #ffffff !important;
       transform: translateX(2px) !important;
@@ -908,7 +908,7 @@
             </span>
           </a>
           <div class="mega-menu-col">
-            <h5><span style="background: rgba(14, 143, 108, 0.12); color: #0E8F6C; padding: 2px 7px; border-radius: 4px; font-weight: 800; font-size: 11px; margin-right: 5px;">QA</span> Quality Assurance</h5>
+            <h5><span style="background: rgba(14, 143, 108, 0.12); color: #006039; padding: 2px 7px; border-radius: 4px; font-weight: 800; font-size: 11px; margin-right: 5px;">QA</span> Quality Assurance</h5>
             <a href="manufacturing.html#quality-control"><span class="mm-label">Quality Assurance (QA)</span><span class="mm-sub">cGMP compliance &amp; batch release</span></a>
             <a href="manufacturing.html#quality-control"><span class="mm-label">Global Accreditations</span><span class="mm-sub">USFDA, EDQM, WHO-GMP, PMDA</span></a>
             <a href="manufacturing.html#quality-control"><span class="mm-label">Audit Readiness</span><span class="mm-sub">100% regulatory audit track record</span></a>
@@ -921,7 +921,7 @@
             </span>
           </a>
           <div class="mega-menu-col">
-            <h5><span style="background: rgba(14, 143, 108, 0.12); color: #0E8F6C; padding: 2px 7px; border-radius: 4px; font-weight: 800; font-size: 11px; margin-right: 5px;">QC</span> Quality Control</h5>
+            <h5><span style="background: rgba(14, 143, 108, 0.12); color: #006039; padding: 2px 7px; border-radius: 4px; font-weight: 800; font-size: 11px; margin-right: 5px;">QC</span> Quality Control</h5>
             <a href="manufacturing.html#quality-control"><span class="mm-label">Quality Control (QC)</span><span class="mm-sub">In-process &amp; finished API release</span></a>
             <a href="manufacturing.html#quality-control"><span class="mm-label">Instrumentation &amp; Testing</span><span class="mm-sub">HPLC, GC-MS, XRD &amp; spectroscopy</span></a>
             <a href="manufacturing.html#quality-control"><span class="mm-label">Stability Studies</span><span class="mm-sub">ICH climatic zones stability testing</span></a>
@@ -1206,36 +1206,35 @@
         inset 0 1px 1px rgba(255, 255, 255, 0.24) !important;
     }
 
-    /* 1. Products Section (Curved Atmospheric Black -> Emerald/Cobalt Glow -> Pure White Horizon) */
+    /* 1. Products Section (Clean #f8fafc with Single Seamless Curved SVG Transition Bridge) */
     #products {
       position: relative !important;
       z-index: 5 !important;
-      background:
-        radial-gradient(150% 390px at 50% 390px,
-          #ffffff 0%,
-          #f8fafc 22%,
-          #d1fae5 42%,
-          #1db88a 58%,
-          #0e8f6c 68%,
-          rgba(47, 125, 225, 0.42) 79%,
-          rgba(6, 78, 59, 0.22) 88%,
-          rgba(0, 0, 0, 0) 97%
-        ),
-        linear-gradient(
-          180deg,
-          #000000 0px,
-          #020a07 140px,
-          #041812 240px,
-          #ffffff 390px,
-          #f8fafc 100%
-        ) !important;
-      background-repeat: no-repeat !important;
+      background: #f8fafc !important;
       border-top: none !important;
       margin-top: -1px !important;
-      padding: 360px 0 90px !important;
+      padding: 255px 0 90px !important;
       overflow: visible !important;
     }
+    .vp-hero-curve-bridge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 230px;
+      background: #000000;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .vp-hero-curve-bridge svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
     #products .container {
+      position: relative;
+      z-index: 2;
       max-width: 1120px !important;
       overflow: visible !important;
     }
@@ -1289,27 +1288,25 @@
       margin: 32px auto 0 !important;
       padding-bottom: 36px !important;
       position: relative !important;
-      counter-reset: vp-prod-num;
     }
     #products .prod-grid .prod-card {
-      counter-increment: vp-prod-num;
       position: sticky !important;
-      top: calc(104px + var(--vp-stack-i, 0) * 18px) !important;
+      top: calc(92px + var(--vp-stack-i, 0) * 52px) !important;
       z-index: calc(10 + var(--vp-stack-i, 0)) !important;
       width: 100% !important;
       max-width: 1080px !important;
       height: auto !important;
-      min-height: 296px !important;
-      padding: 28px 34px !important;
+      min-height: 276px !important;
+      padding: 14px 34px 24px !important;
       box-sizing: border-box !important;
       display: grid !important;
       grid-template-columns: 1fr 390px !important;
       gap: 36px !important;
-      align-items: center !important;
-      border-radius: 26px !important;
+      align-items: start !important;
+      border-radius: 24px !important;
       overflow: hidden !important;
       text-decoration: none !important;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.90) 0%, rgba(248, 250, 252, 0.78) 100%) !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.86) 100%) !important;
       backdrop-filter: blur(32px) saturate(190%) !important;
       -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
       border: 1px solid rgba(255, 255, 255, 0.85) !important;
@@ -1327,7 +1324,7 @@
       transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1) !important;
     }
     #products .prod-grid .prod-card:hover {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.86) 100%) !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.90) 100%) !important;
       border-color: rgba(13, 148, 136, 0.45) !important;
       border-top-color: rgba(255, 255, 255, 1) !important;
       box-shadow:
@@ -1338,23 +1335,16 @@
     #products .prod-grid .prod-card .prod-body {
       order: 1 !important;
       background: transparent !important;
-      padding: 4px 0 !important;
+      padding: 0 !important;
       display: flex !important;
       flex-direction: column !important;
-      justify-content: space-between !important;
+      justify-content: flex-start !important;
       align-self: stretch !important;
       min-width: 0 !important;
     }
     #products .prod-grid .prod-card .prod-body::before {
-      content: "0" counter(vp-prod-num) "  ·  PRODUCT PORTFOLIO";
-      display: inline-block;
-      font-family: 'Inter', -apple-system, sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #0d9488;
-      margin-bottom: 10px;
+      content: none !important;
+      display: none !important;
     }
     #products .prod-grid .prod-card .prod-head {
       display: flex !important;
@@ -1366,7 +1356,7 @@
     }
     #products .prod-grid .prod-card .prod-head h3 {
       font-family: 'Montserrat', 'Inter', -apple-system, sans-serif !important;
-      font-size: clamp(22px, 2.1vw, 28px) !important;
+      font-size: clamp(18px, 1.65vw, 22px) !important;
       font-weight: 800 !important;
       color: #0f172a !important;
       -webkit-text-fill-color: #0f172a !important;
@@ -1596,21 +1586,91 @@
       box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08) !important;
     }
 
-    /* 5. Bottom CTA Banner (White Section with Deep Teal Executive Card Bookend) */
+    /* 5. Bottom CTA Banner (iOS Light Liquid Glass) */
     .cta-banner {
       position: relative !important;
       z-index: 5 !important;
-      background: #ffffff !important;
-      border-top: 1px solid #e2e8f0 !important;
+      background:
+        radial-gradient(circle at 24% 50%, rgba(20, 184, 166, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 76% 50%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+        #ffffff !important;
+      border-top: 1px solid rgba(226, 232, 240, 0.8) !important;
       padding: 72px 0 84px !important;
     }
     .cta-banner::before {
       display: none !important;
     }
     .cta-banner .container {
-      background: linear-gradient(135deg, #0b3b32 0%, #0f172a 100%) !important;
-      border: 1px solid rgba(13, 148, 136, 0.35) !important;
-      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.16) !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 252, 0.66) 100%) !important;
+      backdrop-filter: blur(30px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(30px) saturate(190%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.88) !important;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+      border-left: 1.5px solid rgba(255, 255, 255, 0.90) !important;
+      border-radius: 28px !important;
+      box-shadow:
+        0 22px 50px rgba(15, 23, 42, 0.08),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.96) !important;
+    }
+    .cta-banner h2 {
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+      text-shadow: none !important;
+      filter: none !important;
+    }
+    .cta-banner h2 span {
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      background-clip: text !important;
+      text-shadow: none !important;
+      filter: none !important;
+    }
+    .cta-banner p {
+      color: #475569 !important;
+      text-shadow: none !important;
+    }
+
+    /* 6. Footer Top Card (iOS Light Liquid Glass) */
+    footer.vp-main-website-footer {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.09) 0%, transparent 45%),
+        #f8fafc !important;
+      padding: 48px 0 0 !important;
+    }
+    footer.vp-main-website-footer .footer-top-section {
+      max-width: 1240px !important;
+      margin: 0 auto 28px !important;
+      border-radius: 26px !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 252, 0.66) 100%) !important;
+      backdrop-filter: blur(28px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+      border: 1px solid rgba(226, 232, 240, 0.88) !important;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+      box-shadow:
+        0 18px 44px rgba(15, 23, 42, 0.07),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95) !important;
+    }
+    footer.vp-main-website-footer .footer-heading {
+      color: #0f172a !important;
+      text-shadow: none !important;
+    }
+    footer.vp-main-website-footer .footer-links-col a {
+      color: #475569 !important;
+    }
+    footer.vp-main-website-footer .footer-links-col a:hover {
+      color: #0f766e !important;
+    }
+    footer.vp-main-website-footer .footer-circle-btn {
+      background: rgba(255, 255, 255, 0.85) !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    footer.vp-main-website-footer .footer-circle-btn:hover {
+      background: #0f766e !important;
+      border-color: #0f766e !important;
+      color: #ffffff !important;
     }
 
     @media (max-width: 960px) {
@@ -1631,16 +1691,11 @@
         display: none;
       }
       #products {
-        background: linear-gradient(
-          180deg,
-          #000000 0px,
-          #18181b 40px,
-          #52525b 84px,
-          #a1a1aa 122px,
-          #e4e4e7 150px,
-          #ffffff 170px
-        ) !important;
-        padding: 185px 0 64px !important;
+        background: #f8fafc !important;
+        padding: 165px 0 64px !important;
+      }
+      .vp-hero-curve-bridge {
+        height: 145px;
       }
       #products .prod-grid {
         gap: 24px !important;
@@ -1679,6 +1734,20 @@
   </style>
 
   <section class="focus-areas page-section" id="products" data-section="products">
+    <div class="vp-hero-curve-bridge" aria-hidden="true">
+      <svg viewBox="0 0 1440 230" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="vpCurveGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+            <stop offset="28%" stop-color="#042f2e" stop-opacity="0.85"/>
+            <stop offset="56%" stop-color="#0f766e" stop-opacity="0.95"/>
+            <stop offset="80%" stop-color="#99f6e4" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#f8fafc" stop-opacity="1"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,230 L0,115 Q720,0 1440,115 L1440,230 Z" fill="url(#vpCurveGrad)"/>
+      </svg>
+    </div>
     <div class="container">
       <div class="section-header">
         <h2 class="section-title section-title-powder"><span class="title-powder"></span><span class="title-label">Products</span></h2>
@@ -2034,8 +2103,8 @@
             <div class="vp-event-head">
               <span class="vp-event-tag">Upcoming Exhibition</span>
               <h3>DCAT Week 2027</h3>
-              <p><i class="fas fa-map-marker-alt" style="color:#0E8F6C; margin-right:4px;"></i> New York City, USA</p>
-              <p><i class="far fa-calendar-alt" style="color:#0E8F6C; margin-right:4px;"></i> 22 &ndash; 25 March, 2027</p>
+              <p><i class="fas fa-map-marker-alt" style="color:#006039; margin-right:4px;"></i> New York City, USA</p>
+              <p><i class="far fa-calendar-alt" style="color:#006039; margin-right:4px;"></i> 22 &ndash; 25 March, 2027</p>
               <p class="vp-event-booth">Member Suite: Floor 4</p>
             </div>
             <div class="vp-event-foot">
@@ -2048,8 +2117,8 @@
             <div class="vp-event-head">
               <span class="vp-event-tag">Upcoming Exhibition</span>
               <h3>CPHI Japan 2027</h3>
-              <p><i class="fas fa-map-marker-alt" style="color:#0E8F6C; margin-right:4px;"></i> Tokyo, Japan</p>
-              <p><i class="far fa-calendar-alt" style="color:#0E8F6C; margin-right:4px;"></i> 21 &ndash; 23 April, 2027</p>
+              <p><i class="fas fa-map-marker-alt" style="color:#006039; margin-right:4px;"></i> Tokyo, Japan</p>
+              <p><i class="far fa-calendar-alt" style="color:#006039; margin-right:4px;"></i> 21 &ndash; 23 April, 2027</p>
               <p class="vp-event-booth">Booth: 2C-45</p>
             </div>
             <div class="vp-event-foot">
@@ -2062,8 +2131,8 @@
             <div class="vp-event-head">
               <span class="vp-event-tag">Upcoming Exhibition</span>
               <h3>iPHEX 2027</h3>
-              <p><i class="fas fa-map-marker-alt" style="color:#0E8F6C; margin-right:4px;"></i> New Delhi, India</p>
-              <p><i class="far fa-calendar-alt" style="color:#0E8F6C; margin-right:4px;"></i> 19 &ndash; 21 August, 2027</p>
+              <p><i class="fas fa-map-marker-alt" style="color:#006039; margin-right:4px;"></i> New Delhi, India</p>
+              <p><i class="far fa-calendar-alt" style="color:#006039; margin-right:4px;"></i> 19 &ndash; 21 August, 2027</p>
               <p class="vp-event-booth">Booth: 2C-28</p>
             </div>
             <div class="vp-event-foot">
@@ -2076,8 +2145,8 @@
             <div class="vp-event-head">
               <span class="vp-event-tag">Upcoming Exhibition</span>
               <h3>CPHI Frankfurt 2027</h3>
-              <p><i class="fas fa-map-marker-alt" style="color:#0E8F6C; margin-right:4px;"></i> Frankfurt, Germany</p>
-              <p><i class="far fa-calendar-alt" style="color:#0E8F6C; margin-right:4px;"></i> 9 &ndash; 11 November, 2027</p>
+              <p><i class="fas fa-map-marker-alt" style="color:#006039; margin-right:4px;"></i> Frankfurt, Germany</p>
+              <p><i class="far fa-calendar-alt" style="color:#006039; margin-right:4px;"></i> 9 &ndash; 11 November, 2027</p>
               <p class="vp-event-booth">Booth: 42H63</p>
             </div>
             <div class="vp-event-foot">
@@ -2090,8 +2159,8 @@
             <div class="vp-event-head">
               <span class="vp-event-tag">Upcoming Exhibition</span>
               <h3>CPHI India 2027</h3>
-              <p><i class="fas fa-map-marker-alt" style="color:#0E8F6C; margin-right:4px;"></i> New Delhi, India</p>
-              <p><i class="far fa-calendar-alt" style="color:#0E8F6C; margin-right:4px;"></i> 22 &ndash; 24 November, 2027</p>
+              <p><i class="fas fa-map-marker-alt" style="color:#006039; margin-right:4px;"></i> New Delhi, India</p>
+              <p><i class="far fa-calendar-alt" style="color:#006039; margin-right:4px;"></i> 22 &ndash; 24 November, 2027</p>
               <p class="vp-event-booth">Booth: 1G-44</p>
             </div>
             <div class="vp-event-foot">
@@ -3550,8 +3619,8 @@
           '<div class="vp-event-head">' +
             '<span class="' + tagClass + '">' + esc(tagLabel) + '</span>' +
             '<h3>' + esc(e.title) + '</h3>' +
-            '<p><i class="fas fa-map-marker-alt" style="color:#0E8F6C; margin-right:5px;"></i> ' + esc(e.place) + '</p>' +
-            '<p><i class="far fa-calendar-alt" style="color:#0E8F6C; margin-right:5px;"></i> ' + esc(e.dates) + '</p>' +
+            '<p><i class="fas fa-map-marker-alt" style="color:#006039; margin-right:5px;"></i> ' + esc(e.place) + '</p>' +
+            '<p><i class="far fa-calendar-alt" style="color:#006039; margin-right:5px;"></i> ' + esc(e.dates) + '</p>' +
             '<p class="vp-event-booth">' + esc(e.booth) + '</p>' +
           '</div>' +
           '<div class="vp-event-foot">' +
@@ -4067,7 +4136,7 @@ let loopWidth = 0;
           btn.className = 'vp-prod-jump-btn' + (idx === 0 ? ' is-active' : '');
           btn.textContent = label;
           btn.addEventListener('click', function() {
-            var targetTop = getNaturalCardTop(idx) - (104 + idx * 18) + 2;
+            var targetTop = getNaturalCardTop(idx) - (92 + idx * 52) + 2;
             window.scrollTo({
               top: Math.max(0, targetTop),
               behavior: reduceMotion.matches ? 'auto' : 'smooth'
@@ -4102,19 +4171,19 @@ let loopWidth = 0;
         var activeIdx = 0;
         for (var i = 0; i < cards.length; i++) {
           var rect = cards[i].getBoundingClientRect();
-          var stickyTop = 104 + i * 18;
+          var stickyTop = 92 + i * 52;
           if (rect.top <= stickyTop + 40) {
             activeIdx = i;
           }
 
           if (i < cards.length - 1) {
             var nextRect = cards[i + 1].getBoundingClientRect();
-            var nextStickyTop = 104 + (i + 1) * 18;
+            var nextStickyTop = 92 + (i + 1) * 52;
             var cardH = Math.max(220, cards[i].offsetHeight);
             var dist = nextRect.top - nextStickyTop;
             var progress = 1 - Math.min(1, Math.max(0, dist / cardH));
-            var scale = 1 - progress * 0.075;
-            var opacity = 1 - progress * 0.38;
+            var scale = 1 - progress * 0.032;
+            var opacity = 1 - progress * 0.08;
             cards[i].style.setProperty('--vp-card-scale', scale.toFixed(4));
             cards[i].style.setProperty('--vp-card-opacity', opacity.toFixed(3));
           } else {

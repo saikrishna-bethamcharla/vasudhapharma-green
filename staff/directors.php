@@ -915,7 +915,7 @@ require __DIR__ . '/includes/header.php';
 
 <!-- Alert Feedback -->
 <?php if ($msg): ?>
-  <div class="card" style="display:flex; align-items:center; gap:10px; background:#ECFDF5; border:1px solid #10B981; color:#065F46; padding:14px 18px; border-radius:10px; margin-bottom:20px;">
+  <div class="card" style="display:flex; align-items:center; gap:10px; background:#ECFDF5; border:1px solid #10B981; color:#00482B; padding:14px 18px; border-radius:10px; margin-bottom:20px;">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
     <div style="font-weight:600; font-size:13.5px;"><?php echo htmlspecialchars($msg); ?></div>
   </div>
@@ -967,11 +967,11 @@ require __DIR__ . '/includes/header.php';
 
 <!-- Desk Navigation Tabs -->
 <div style="display:flex; gap:8px; margin-bottom:20px; border-bottom:2px solid #E2E8F0; padding-bottom:8px;">
-  <a href="?tab=directors" class="btn" style="border-radius:8px 8px 0 0; padding:10px 20px; font-size:13.5px; font-weight:700; display:inline-flex; align-items:center; gap:8px; <?php echo $currentTab === 'directors' ? 'background:#0E8F6C; color:#FFFFFF;' : 'background:#F1F5F9; color:#475569; border:1px solid #CBD5E1; border-bottom:0;'; ?>">
+  <a href="?tab=directors" class="btn" style="border-radius:8px 8px 0 0; padding:10px 20px; font-size:13.5px; font-weight:700; display:inline-flex; align-items:center; gap:8px; <?php echo $currentTab === 'directors' ? 'background:#006039; color:#FFFFFF;' : 'background:#F1F5F9; color:#475569; border:1px solid #CBD5E1; border-bottom:0;'; ?>">
     <span>🏛️ Board of Directors</span>
     <span style="background:<?php echo $currentTab === 'directors' ? 'rgba(255,255,255,0.25)' : '#E2E8F0'; ?>; color:<?php echo $currentTab === 'directors' ? '#FFFFFF' : '#0F172A'; ?>; padding:2px 8px; border-radius:12px; font-size:11.5px; font-weight:800;"><?php echo $countTotal; ?></span>
   </a>
-  <a href="?tab=management" class="btn" style="border-radius:8px 8px 0 0; padding:10px 20px; font-size:13.5px; font-weight:700; display:inline-flex; align-items:center; gap:8px; <?php echo $currentTab === 'management' ? 'background:#0E8F6C; color:#FFFFFF;' : 'background:#F1F5F9; color:#475569; border:1px solid #CBD5E1; border-bottom:0;'; ?>">
+  <a href="?tab=management" class="btn" style="border-radius:8px 8px 0 0; padding:10px 20px; font-size:13.5px; font-weight:700; display:inline-flex; align-items:center; gap:8px; <?php echo $currentTab === 'management' ? 'background:#006039; color:#FFFFFF;' : 'background:#F1F5F9; color:#475569; border:1px solid #CBD5E1; border-bottom:0;'; ?>">
     <span>💼 Senior Management Team</span>
     <span style="background:<?php echo $currentTab === 'management' ? 'rgba(255,255,255,0.25)' : '#E2E8F0'; ?>; color:<?php echo $currentTab === 'management' ? '#FFFFFF' : '#0F172A'; ?>; padding:2px 8px; border-radius:12px; font-size:11.5px; font-weight:800;"><?php echo $countMgmtTotal; ?></span>
   </a>
@@ -988,7 +988,7 @@ require __DIR__ . '/includes/header.php';
     </div>
     <div class="stat-card">
       <div class="stat-label">Live on Website</div>
-      <div class="stat-num" style="color:#0E8F6C;"><?php echo $countActive; ?></div>
+      <div class="stat-num" style="color:#006039;"><?php echo $countActive; ?></div>
       <div class="stat-sub">✓ Published across 4 pages</div>
     </div>
     <div class="stat-card">
@@ -1106,7 +1106,7 @@ require __DIR__ . '/includes/header.php';
                   </span>
                 <?php endif; ?>
               </div>
-              <div style="font-weight:600; font-size:13px; color:#0E8F6C; margin:3px 0 6px;">
+              <div style="font-weight:600; font-size:13px; color:#006039; margin:3px 0 6px;">
                 <?php echo $des; ?>
               </div>
               <div style="font-size:12.5px; color:#475569; line-height:1.5; max-width:820px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
@@ -1201,12 +1201,12 @@ require __DIR__ . '/includes/header.php';
   <div class="row-4" style="margin-bottom:22px;">
     <div class="stat-card">
       <div class="stat-label">Senior Executives</div>
-      <div class="stat-num" style="color:#0E8F6C;"><?php echo $countMgmtTotal; ?></div>
+      <div class="stat-num" style="color:#006039;"><?php echo $countMgmtTotal; ?></div>
       <div class="stat-sub"><?php echo $countMgmtPhotos; ?> with portrait photos</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Live on Website</div>
-      <div class="stat-num" style="color:#0E8F6C;"><?php echo $countMgmtActive; ?></div>
+      <div class="stat-num" style="color:#006039;"><?php echo $countMgmtActive; ?></div>
       <div class="stat-sub">✓ Published on about-us &amp; posh-policy</div>
     </div>
     <div class="stat-card">
@@ -1293,11 +1293,11 @@ require __DIR__ . '/includes/header.php';
                     ⚠️ Pending Sync
                   </span>
                 <?php endif; ?>
-                <span class="badge" style="background:#ECFDF5; color:#065F46; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600;">
+                <span class="badge" style="background:#ECFDF5; color:#00482B; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600;">
                   Senior Management
                 </span>
               </div>
-              <div style="font-weight:600; font-size:13px; color:#0E8F6C; margin:3px 0 6px;">
+              <div style="font-weight:600; font-size:13px; color:#006039; margin:3px 0 6px;">
                 <?php echo $des; ?>
               </div>
               <div style="font-size:12.5px; color:#475569; line-height:1.5; max-width:820px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
@@ -1471,7 +1471,7 @@ require __DIR__ . '/includes/header.php';
 <div id="editDirectorModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.6); z-index:9999; align-items:center; justify-content:center; padding:20px; overflow-y:auto;">
   <div style="background:#FFFFFF; border-radius:14px; width:100%; max-width:680px; box-shadow:0 20px 40px rgba(0,0,0,0.25); max-height:90vh; overflow-y:auto; padding:28px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid #E2E8F0; padding-bottom:12px;">
-      <h3 style="margin:0; font-size:18px; color:#0F172A;">Edit Director &bull; <span id="edit_modal_id" style="color:#0E8F6C;"></span></h3>
+      <h3 style="margin:0; font-size:18px; color:#0F172A;">Edit Director &bull; <span id="edit_modal_id" style="color:#006039;"></span></h3>
       <button type="button" onclick="document.getElementById('editDirectorModal').style.display='none';" class="btn btn-ghost" style="font-size:18px; padding:4px 8px;">✕</button>
     </div>
 
@@ -1692,7 +1692,7 @@ require __DIR__ . '/includes/header.php';
 <div id="editMgmtModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.6); z-index:9999; align-items:center; justify-content:center; padding:20px; overflow-y:auto;">
   <div style="background:#FFFFFF; border-radius:14px; width:100%; max-width:640px; box-shadow:0 20px 40px rgba(0,0,0,0.25); max-height:90vh; overflow-y:auto; padding:28px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid #E2E8F0; padding-bottom:12px;">
-      <h3 style="margin:0; font-size:18px; color:#0F172A;">Edit Executive &bull; <span id="edit_mgmt_modal_id" style="color:#0E8F6C;"></span></h3>
+      <h3 style="margin:0; font-size:18px; color:#0F172A;">Edit Executive &bull; <span id="edit_mgmt_modal_id" style="color:#006039;"></span></h3>
       <button type="button" onclick="document.getElementById('editMgmtModal').style.display='none';" class="btn btn-ghost" style="font-size:18px; padding:4px 8px;">✕</button>
     </div>
 
@@ -1958,7 +1958,7 @@ function handlePhotoFileSelected(input, prefix) {
         btn.style.borderColor = '#FCA5A5';
       }
       if (btnNow) btnNow.style.display = 'none';
-      if (hint) hint.innerHTML = '<span style="color:#0E8F6C; font-weight:700;">✓ New photo chosen.</span> Save to update and re-sync website.';
+      if (hint) hint.innerHTML = '<span style="color:#006039; font-weight:700;">✓ New photo chosen.</span> Save to update and re-sync website.';
     };
     reader.readAsDataURL(input.files[0]);
   }
@@ -2131,9 +2131,9 @@ function confirmDeleteMgmt(id, name) {
 
 <style>
 .filter-pill-status.active, .filter-pill-cat.active, .filter-pill-mgmt-status.active {
-  background: #0E8F6C !important;
+  background: #006039 !important;
   color: #FFFFFF !important;
-  border-color: #0E8F6C !important;
+  border-color: #006039 !important;
   font-weight: 700 !important;
 }
 .director-row:hover, .mgmt-row:hover {

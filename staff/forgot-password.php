@@ -264,7 +264,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     .info-alert {
       background: #ECFDF5;
       border: 1px solid #A7F3D0;
-      color: #065F46;
+      color: #00482B;
       border-radius: 10px;
       padding: 12px 14px;
       font-size: 13px;
@@ -396,7 +396,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       height: 60px;
       border-radius: 50%;
       background: #ECFDF5;
-      color: #059669;
+      color: #006039;
       border: 2px solid #A7F3D0;
       display: flex;
       align-items: center;

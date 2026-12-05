@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * VASUDHA PHARMA CHEM LIMITED | Official 3D WebGL Simulation & Scroll Engine
- * Adapted from Reference 3D Choreography into Vasudha Brand Theme (#1DB88A / Emerald)
+ * Adapted from Reference 3D Choreography into Vasudha Brand Theme (#10B981 / Emerald)
  * Features:
  * - Big 3D Interactive World Globe on the RIGHT with 90+ Elevated Partner Nations
  * - 3D Extruded Topography & Bevel Walls for Export Partner Countries & India HQ

@@ -304,11 +304,11 @@
       rankings.sort(function (a, b) { return b.score - a.score; });
 
       // Render top matches
-      var html = '<div class="vp-matcher-card" style="background:#FFFFFF; border:1.5px solid #0E8F6C; border-radius:16px; padding:26px; box-shadow:0 8px 30px rgba(14,143,108,0.08); margin-top:20px;">';
+      var html = '<div class="vp-matcher-card" style="background:#FFFFFF; border:1.5px solid #006039; border-radius:16px; padding:26px; box-shadow:0 8px 30px rgba(14,143,108,0.08); margin-top:20px;">';
       html += '  <div class="vp-matcher-header" style="border-bottom:1px solid #E2E8F0; padding-bottom:16px; margin-bottom:18px;">';
       html += '    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">';
-      html += '      <span style="background:#ECFDF5; color:#0E8F6C; font-weight:700; font-size:12px; padding:4px 12px; border-radius:20px; letter-spacing:0.04em; text-transform:uppercase;">AI ATS Fit Complete</span>';
-      html += '      <span style="font-size:12px; color:#64748B;"><i class="fas fa-check-circle" style="color:#0E8F6C;"></i> Matched against ' + activeJobs.length + ' active plant requisitions</span>';
+      html += '      <span style="background:#ECFDF5; color:#006039; font-weight:700; font-size:12px; padding:4px 12px; border-radius:20px; letter-spacing:0.04em; text-transform:uppercase;">AI ATS Fit Complete</span>';
+      html += '      <span style="font-size:12px; color:#64748B;"><i class="fas fa-check-circle" style="color:#006039;"></i> Matched against ' + activeJobs.length + ' active plant requisitions</span>';
       html += '    </div>';
       html += '    <h3 style="margin:10px 0 4px; font-size:20px; color:#0F172A; font-weight:800;">Identified ' + candidateSkills.length + ' Verified Technical Competencies</h3>';
       html += '    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;">';
@@ -320,7 +320,7 @@
 
       html += '  <div class="vp-matcher-jobs-list" style="display:flex; flex-direction:column; gap:16px;">';
       rankings.slice(0, 3).forEach(function (r) {
-        var color = r.score >= 80 ? '#059669' : (r.score >= 60 ? '#254696' : '#D97706');
+        var color = r.score >= 80 ? '#006039' : (r.score >= 60 ? '#254696' : '#D97706');
         var bg = r.score >= 80 ? '#ECFDF5' : (r.score >= 60 ? '#EEF2FF' : '#FFFBEB');
         var border = r.score >= 80 ? '#A7F3D0' : (r.score >= 60 ? '#C7D2FE' : '#FDE68A');
 
@@ -329,7 +329,7 @@
         html += '    <div>';
         html += '      <span style="font-size:11.5px; font-weight:700; color:#64748B; text-transform:uppercase;">' + (r.job.department || 'Operations') + ' &bull; ' + r.job.id + '</span>';
         html += '      <h4 style="margin:2px 0 4px; font-size:17px; font-weight:700; color:#0F172A;">' + r.job.title + '</h4>';
-        html += '      <div style="font-size:13px; color:#64748B;"><i class="fas fa-map-marker-alt" style="color:#0E8F6C;"></i> ' + (r.job.location || 'Hyderabad') + '</div>';
+        html += '      <div style="font-size:13px; color:#64748B;"><i class="fas fa-map-marker-alt" style="color:#006039;"></i> ' + (r.job.location || 'Hyderabad') + '</div>';
         html += '    </div>';
         html += '    <div style="text-align:center; min-width:76px; background:' + bg + '; border:1.5px solid ' + border + '; padding:8px 12px; border-radius:10px;">';
         html += '      <span style="display:block; font-size:20px; font-weight:800; color:' + color + '; line-height:1;">' + r.score + '%</span>';
@@ -354,7 +354,7 @@
           '&skills=' + encodeURIComponent(candidateSkills.join(','));
 
         html += '  <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">';
-        html += '    <span style="font-size:12px; color:#64748B;">Requisition Status: <strong style="color:#0E8F6C;">Actively Interviewing</strong></span>';
+        html += '    <span style="font-size:12px; color:#64748B;">Requisition Status: <strong style="color:#006039;">Actively Interviewing</strong></span>';
         html += '    <a href="' + applyUrl + '" class="cp-btn-primary" style="padding:8px 20px; font-size:13px; text-decoration:none;">Apply with this Profile &rarr;</a>';
         html += '  </div>';
         html += '</div>';

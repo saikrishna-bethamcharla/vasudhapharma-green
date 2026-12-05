@@ -21,7 +21,7 @@
   padding: 5px 14px;
   border-radius: 9999px;
   background: #ECFDF5;
-  color: #0E8F6C;
+  color: #006039;
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -75,7 +75,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #0E8F6C;
+  background: #006039;
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
@@ -104,19 +104,19 @@
   font-weight: 500;
 }
 .vp-cdmo-radio-label:hover {
-  border-color: #0E8F6C;
+  border-color: #006039;
   background: #F0FDF4;
-  color: #0E8F6C;
+  color: #006039;
 }
 .vp-cdmo-radio-label:has(input[type="radio"]:checked) {
-  border-color: #0E8F6C;
+  border-color: #006039;
   background: #ECFDF5;
-  color: #065F46;
+  color: #00482B;
   font-weight: 600;
-  box-shadow: 0 0 0 1px #0E8F6C;
+  box-shadow: 0 0 0 1px #006039;
 }
 .vp-cdmo-radio-label input[type="radio"] {
-  accent-color: #0E8F6C;
+  accent-color: #006039;
   width: 17px;
   height: 17px;
   margin: 0;
@@ -124,7 +124,7 @@
 }
 .vp-cdmo-dossier-card {
   background: #FFFFFF;
-  border: 2px solid #0E8F6C;
+  border: 2px solid #006039;
   border-radius: 18px;
   padding: 28px;
   box-shadow: 0 20px 45px -12px rgba(14, 143, 108, 0.15);
@@ -191,12 +191,12 @@
 }
 .vp-dossier-form input:focus, .vp-dossier-form textarea:focus {
   outline: none;
-  border-color: #0E8F6C;
+  border-color: #006039;
   box-shadow: 0 0 0 3px rgba(14, 143, 108, 0.12);
 }
 .vp-dossier-submit-btn {
   width: 100%;
-  background: #0E8F6C;
+  background: #006039;
   color: #FFFFFF;
   border: 0;
   border-radius: 8px;
@@ -211,7 +211,7 @@
   gap: 8px;
 }
 .vp-dossier-submit-btn:hover {
-  background: #09634B;
+  background: #00482B;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(14, 143, 108, 0.25);
 }

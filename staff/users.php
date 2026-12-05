@@ -218,12 +218,12 @@ require __DIR__ . '/includes/header.php';
 <!-- Tab Switcher Bar -->
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:12px;">
   <div style="display:inline-flex; background:#E2E8F0; padding:4px; border-radius:10px; gap:4px;">
-    <a href="users.php?tab=audit" style="display:inline-flex; align-items:center; gap:8px; padding:8px 18px; border-radius:8px; font-size:13.5px; font-weight:600; text-decoration:none; transition:all 0.15s; <?php echo ($tab === 'audit') ? 'background:#0E8F6C; color:#FFFFFF; box-shadow:0 2px 6px rgba(14,143,108,0.25);' : 'color:#475569; background:transparent;'; ?>">
+    <a href="users.php?tab=audit" style="display:inline-flex; align-items:center; gap:8px; padding:8px 18px; border-radius:8px; font-size:13.5px; font-weight:600; text-decoration:none; transition:all 0.15s; <?php echo ($tab === 'audit') ? 'background:#006039; color:#FFFFFF; box-shadow:0 2px 6px rgba(14,143,108,0.25);' : 'color:#475569; background:transparent;'; ?>">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="3"/></svg>
       <span>Activity &amp; Security Audit Trail</span>
       <span style="font-size:11px; padding:2px 7px; border-radius:999px; <?php echo ($tab === 'audit') ? 'background:rgba(255,255,255,0.25); color:#fff;' : 'background:#CBD5E1; color:#334155;'; ?>"><?php echo count($auditLogs); ?></span>
     </a>
-    <a href="users.php?tab=users" style="display:inline-flex; align-items:center; gap:8px; padding:8px 18px; border-radius:8px; font-size:13.5px; font-weight:600; text-decoration:none; transition:all 0.15s; <?php echo ($tab === 'users') ? 'background:#0E8F6C; color:#FFFFFF; box-shadow:0 2px 6px rgba(14,143,108,0.25);' : 'color:#475569; background:transparent;'; ?>">
+    <a href="users.php?tab=users" style="display:inline-flex; align-items:center; gap:8px; padding:8px 18px; border-radius:8px; font-size:13.5px; font-weight:600; text-decoration:none; transition:all 0.15s; <?php echo ($tab === 'users') ? 'background:#006039; color:#FFFFFF; box-shadow:0 2px 6px rgba(14,143,108,0.25);' : 'color:#475569; background:transparent;'; ?>">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       <span>Staff Accounts &amp; Roles</span>
       <span style="font-size:11px; padding:2px 7px; border-radius:999px; <?php echo ($tab === 'users') ? 'background:rgba(255,255,255,0.25); color:#fff;' : 'background:#CBD5E1; color:#334155;'; ?>"><?php echo count($list); ?></span>
@@ -232,7 +232,7 @@ require __DIR__ . '/includes/header.php';
 
   <?php if ($tab === 'audit'): ?>
     <div style="display:flex; gap:8px;">
-      <a href="users.php?tab=audit&export=audit_csv" class="btn" style="background:#0E8F6C; color:#FFFFFF; font-weight:600; font-size:12.5px; display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:8px; box-shadow:0 2px 8px rgba(14,143,108,0.2); text-decoration:none;">
+      <a href="users.php?tab=audit&export=audit_csv" class="btn" style="background:#006039; color:#FFFFFF; font-weight:600; font-size:12.5px; display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:8px; box-shadow:0 2px 8px rgba(14,143,108,0.2); text-decoration:none;">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span>Export Audit Log (CSV)</span>
       </a>
@@ -251,7 +251,7 @@ require __DIR__ . '/includes/header.php';
 </div>
 
 <?php if ($msg): ?>
-  <div class="alert alert-success" style="background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; padding:12px 16px; border-radius:8px; margin-bottom:18px; display:flex; align-items:center; gap:10px;">
+  <div class="alert alert-success" style="background:#ECFDF5; border:1px solid #A7F3D0; color:#00482B; padding:12px 16px; border-radius:8px; margin-bottom:18px; display:flex; align-items:center; gap:10px;">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
     <span><?php echo htmlspecialchars($msg); ?></span>
   </div>
@@ -277,15 +277,15 @@ require __DIR__ . '/includes/header.php';
 
   <!-- Metric Summary Cards -->
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin-bottom:20px;">
-    <div class="card" style="margin:0; padding:18px; border-left:4px solid #0E8F6C;">
+    <div class="card" style="margin:0; padding:18px; border-left:4px solid #006039;">
       <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:#64748B; letter-spacing:0.04em;">Total Logged Events</div>
       <div style="font-size:26px; font-weight:800; color:#0F172A; margin:6px 0 2px;"><?php echo $totalEvents; ?></div>
-      <div style="font-size:12px; color:#0E8F6C; font-weight:500;">Immutable system log</div>
+      <div style="font-size:12px; color:#006039; font-weight:500;">Immutable system log</div>
     </div>
-    <div class="card" style="margin:0; padding:18px; border-left:4px solid #2563EB;">
+    <div class="card" style="margin:0; padding:18px; border-left:4px solid #0088AA;">
       <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:#64748B; letter-spacing:0.04em;">Careers &amp; Candidate Actions</div>
       <div style="font-size:26px; font-weight:800; color:#0F172A; margin:6px 0 2px;"><?php echo $hrCount; ?></div>
-      <div style="font-size:12px; color:#2563EB; font-weight:500;">Status moves &amp; talent bench</div>
+      <div style="font-size:12px; color:#0088AA; font-weight:500;">Status moves &amp; talent bench</div>
     </div>
     <div class="card" style="margin:0; padding:18px; border-left:4px solid #7C3AED;">
       <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:#64748B; letter-spacing:0.04em;">Corporate Governance</div>
@@ -311,7 +311,7 @@ require __DIR__ . '/includes/header.php';
         <input type="text" id="auditSearchInput" placeholder="Filter by actor, keyword, event ID, details, or IP..." style="padding-left:36px; background:#FFFFFF; margin:0;" oninput="filterAuditTable()">
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-ghost audit-cat-pill active" onclick="setAuditCat('ALL', this)" style="font-size:12px; padding:6px 12px; border-radius:999px; background:#0E8F6C; color:#fff; font-weight:600;">All Events</button>
+        <button type="button" class="btn btn-ghost audit-cat-pill active" onclick="setAuditCat('ALL', this)" style="font-size:12px; padding:6px 12px; border-radius:999px; background:#006039; color:#fff; font-weight:600;">All Events</button>
         <button type="button" class="btn btn-ghost audit-cat-pill" onclick="setAuditCat('Candidate ATS', this)" style="font-size:12px; padding:6px 12px; border-radius:999px;">Candidate ATS</button>
         <button type="button" class="btn btn-ghost audit-cat-pill" onclick="setAuditCat('Talent Community', this)" style="font-size:12px; padding:6px 12px; border-radius:999px;">Talent Pool</button>
         <button type="button" class="btn btn-ghost audit-cat-pill" onclick="setAuditCat('Careers & Requisitions', this)" style="font-size:12px; padding:6px 12px; border-radius:999px;">Job Requisitions</button>
@@ -354,8 +354,8 @@ require __DIR__ . '/includes/header.php';
             // Category color
             $catBg = '#F1F5F9';
             $catColor = '#475569';
-            if ($cat === 'Candidate ATS') { $catBg = '#EFF6FF'; $catColor = '#1D4ED8'; }
-            elseif ($cat === 'Talent Community') { $catBg = '#ECFDF5'; $catColor = '#047857'; }
+            if ($cat === 'Candidate ATS') { $catBg = '#E0F2FE'; $catColor = '#005F77'; }
+            elseif ($cat === 'Talent Community') { $catBg = '#ECFDF5'; $catColor = '#006039'; }
             elseif ($cat === 'Corporate Governance' || $cat === 'Governance') { $catBg = '#F5F3FF'; $catColor = '#6D28D9'; }
             elseif ($cat === 'Vasudha Foundation') { $catBg = '#FEF3C7'; $catColor = '#92400E'; }
             elseif ($cat === 'Careers & Requisitions') { $catBg = '#E0E7FF'; $catColor = '#3730A3'; }
@@ -369,7 +369,7 @@ require __DIR__ . '/includes/header.php';
             $actColor = '#334155';
             if (strpos($act, 'export') !== false) { $actBg = '#F3E8FF'; $actColor = '#7E22CE'; }
             elseif (strpos($act, 'upload') !== false || strpos($act, 'created') !== false || strpos($act, 'published') !== false) { $actBg = '#DCFCE7'; $actColor = '#15803D'; }
-            elseif (strpos($act, 'status') !== false || strpos($act, 'modified') !== false || strpos($act, 'updated') !== false || strpos($act, 'reorder') !== false) { $actBg = '#DBEAFE'; $actColor = '#1E40AF'; }
+            elseif (strpos($act, 'status') !== false || strpos($act, 'modified') !== false || strpos($act, 'updated') !== false || strpos($act, 'reorder') !== false) { $actBg = '#E0F2FE'; $actColor = '#1E40AF'; }
             elseif (strpos($act, 'delete') !== false || strpos($act, 'failed') !== false) { $actBg = '#FEE2E2'; $actColor = '#991B1B'; }
           ?>
             <tr class="audit-row" data-cat="<?php echo htmlspecialchars($cat); ?>">
@@ -406,7 +406,7 @@ require __DIR__ . '/includes/header.php';
                 <?php if (!empty($log['target'])): ?>
                   <div style="margin-top:3px;">
                     <span style="font-size:11px; color:#64748B;">Target: </span>
-                    <span style="font-family:monospace; font-size:11px; font-weight:600; color:#0E8F6C; background:#ECFDF5; padding:1px 5px; border-radius:3px;">
+                    <span style="font-family:monospace; font-size:11px; font-weight:600; color:#006039; background:#ECFDF5; padding:1px 5px; border-radius:3px;">
                       <?php echo htmlspecialchars($log['target']); ?>
                     </span>
                   </div>
@@ -414,7 +414,7 @@ require __DIR__ . '/includes/header.php';
               </td>
               <td style="text-align:right;">
                 <div>
-                  <span style="font-size:10.5px; font-weight:700; text-transform:uppercase; padding:2px 6px; border-radius:4px; <?php echo ($status === 'warning') ? 'background:#FEF2F2; color:#B91C1C;' : (($status === 'info') ? 'background:#EFF6FF; color:#1D4ED8;' : 'background:#DCFCE7; color:#15803D;'); ?>">
+                  <span style="font-size:10.5px; font-weight:700; text-transform:uppercase; padding:2px 6px; border-radius:4px; <?php echo ($status === 'warning') ? 'background:#FEF2F2; color:#B91C1C;' : (($status === 'info') ? 'background:#E0F2FE; color:#005F77;' : 'background:#DCFCE7; color:#15803D;'); ?>">
                     <?php echo htmlspecialchars($status); ?>
                   </span>
                 </div>
@@ -439,7 +439,7 @@ require __DIR__ . '/includes/header.php';
         b.style.color = '#475569';
         b.style.fontWeight = '500';
       });
-      btn.style.background = '#0E8F6C';
+      btn.style.background = '#006039';
       btn.style.color = '#FFFFFF';
       btn.style.fontWeight = '600';
       filterAuditTable();
