@@ -1094,18 +1094,14 @@ foreach ($gal['seva'] as $k => $arr) {
       <div style="text-align:center; margin-bottom:16px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px;">
         <div style="font-size:11.5px; color:#64748B; margin-bottom:6px; font-weight:600;">Current Photo in Marquee:</div>
         <img id="updatePreviewImg" src="" alt="" style="max-height:110px; max-width:100%; border-radius:6px; object-fit:contain; border:1px solid #CBD5E1;">
-        <div id="updateSrcLabel" style="font-size:11px; color:#006039; font-weight:600; margin-top:6px; font-family:'JetBrains Mono', monospace; word-break:break-all;"></div>
-      </div>
-
-      <div style="margin-bottom:14px;">
-        <label style="font-weight:700; font-size:12.5px; color:#1E293B; margin-bottom:4px; display:block;">Option 1: Upload New Photo File</label>
-        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" style="width:100%;">
-        <span style="font-size:11px; color:#64748B; display:block; margin-top:2px;">Supports JPG, PNG, WEBP, GIF (Max 6MB). Automatically saved to website assets.</span>
+        <div id="updateSrcLabel" style="display:none;"></div>
       </div>
 
       <div style="margin-bottom:18px;">
-        <label style="font-weight:700; font-size:12.5px; color:#1E293B; margin-bottom:4px; display:block;">Option 2: Or Specify Existing Asset Path</label>
-        <input type="text" name="new_src" id="updateNewSrc" placeholder="e.g. assets/founder-gallery/slide-1.jpg" style="width:100%;">
+        <label style="font-weight:700; font-size:12.5px; color:#1E293B; margin-bottom:4px; display:block;">Upload Replacement Photo File</label>
+        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" style="width:100%;">
+        <span style="font-size:11px; color:#64748B; display:block; margin-top:2px;">Supports JPG, PNG, WEBP, GIF (Max 6MB). Automatically saved to website assets.</span>
+        <input type="hidden" name="new_src" id="updateNewSrc" value="">
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid #E2E8F0; padding-top:14px;">
