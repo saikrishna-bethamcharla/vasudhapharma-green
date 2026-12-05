@@ -105,10 +105,10 @@ if (!function_exists('staff_sync_foundation_marquees_to_html')) {
         $vasudha = $data['vasudha'] ?? [];
         $vHtml = '';
         foreach ($vasudha as $src) {
-          $vHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="Vasudha Foundation program" loading="lazy"></div>' . "\n";
+          $vHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="Vasudha Foundation program" loading="eager"></div>' . "\n";
         }
         foreach ($vasudha as $src) {
-          $vHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="" loading="lazy" aria-hidden="true"></div>' . "\n";
+          $vHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="" loading="eager" aria-hidden="true"></div>' . "\n";
         }
         $html = preg_replace('/(<div class="vf-track" id="vfTrackVasudha">)[\s\S]*?(<\/div>\s*<\/div>\s*<div id="vrrv-family")/i', '$1' . "\n" . $vHtml . '        $2', $html);
 
@@ -116,10 +116,10 @@ if (!function_exists('staff_sync_foundation_marquees_to_html')) {
         $vrrv = $data['vrrv'] ?? [];
         $vrrvHtml = '';
         foreach ($vrrv as $src) {
-          $vrrvHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="VRRV Family Vasudha Foundation event" loading="lazy"></div>' . "\n";
+          $vrrvHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="VRRV Family Vasudha Foundation event" loading="eager"></div>' . "\n";
         }
         foreach ($vrrv as $src) {
-          $vrrvHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="" loading="lazy" aria-hidden="true"></div>' . "\n";
+          $vrrvHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="" loading="eager" aria-hidden="true"></div>' . "\n";
         }
         $html = preg_replace('/(<div class="vf-track" id="vfTrackVrrv">)[\s\S]*?(<\/div>\s*<\/div>\s*<\/div>\s*<\/section>)/i', '$1' . "\n" . $vrrvHtml . '        $2', $html);
 
@@ -131,7 +131,7 @@ if (!function_exists('staff_sync_foundation_marquees_to_html')) {
           $mHtml .= '          <div class="' . $cls . '"><img src="' . htmlspecialchars($src) . '" alt="Vasudha Foundation moment ' . ($idx + 1) . '"></div>' . "\n";
         }
         foreach ($moments as $src) {
-          $mHtml .= '          <div class="fg-slide" aria-hidden="true"><img src="' . htmlspecialchars($src) . '" alt="" loading="lazy"></div>' . "\n";
+          $mHtml .= '          <div class="fg-slide" aria-hidden="true"><img src="' . htmlspecialchars($src) . '" alt="" loading="eager"></div>' . "\n";
         }
         $html = preg_replace('/(<div class="fg-track" id="fgTrackMoments">)[\s\S]*?(<\/div>\s*<button type="button" class="fg-nav fg-prev")/i', '$1' . "\n" . $mHtml . '        $2', $html);
 
@@ -151,7 +151,7 @@ if (!function_exists('staff_sync_foundation_marquees_to_html')) {
           $mHtmlIndex .= '          <div class="' . $cls . '"><img src="' . htmlspecialchars($src) . '" alt="Vasudha Foundation moment ' . ($idx + 1) . '"></div>' . "\n";
         }
         foreach ($moments as $src) {
-          $mHtmlIndex .= '          <div class="fg-slide" aria-hidden="true"><img src="' . htmlspecialchars($src) . '" alt="" loading="lazy"></div>' . "\n";
+          $mHtmlIndex .= '          <div class="fg-slide" aria-hidden="true"><img src="' . htmlspecialchars($src) . '" alt="" loading="eager"></div>' . "\n";
         }
         $indexHtml = preg_replace('/(<div class="fg-track" id="fgTrackMoments">)[\s\S]*?(<\/div>\s*<\/div>\s*<\/div>\s*<\/section>\s*<!-- CTA Banner)/i', '$1' . "\n" . $mHtmlIndex . '        </div>' . "\n" . '      </div>' . "\n" . '    </div>' . "\n" . '  </section>' . "\n\n  <!-- CTA Banner', $indexHtml);
         file_put_contents($indexPath, $indexHtml);

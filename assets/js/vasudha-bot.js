@@ -392,7 +392,7 @@
   }
 
   const BASE_PREFIX = getBasePrefix();
-  const LOGO_SRC = BASE_PREFIX + 'assets/vasudha-logo.jpg';
+  const LOGO_SRC = BASE_PREFIX + 'assets/vasudha-logo.webp';
 
   // Levenshtein Distance for Typo-Tolerant Fuzzy Search
   function levenshteinDistance(s1, s2) {
@@ -500,7 +500,7 @@
     teaserEl.innerHTML = `
       <div class="vp-teaser-inner">
         <div class="vp-teaser-avatar">
-          <img src="${LOGO_SRC}" alt="Vasudha Assistant" onerror="this.src='${BASE_PREFIX}assets/vasudha-logo.jpg'">
+          <img src="${LOGO_SRC}" alt="Vasudha Assistant" onerror="this.src='${BASE_PREFIX}assets/vasudha-logo.webp'">
         </div>
         <div class="vp-teaser-content">
           <div class="vp-teaser-title">Need pricing, DMFs, or technical specs?</div>
@@ -540,7 +540,7 @@
       <div class="vp-header">
         <div class="vp-header-left">
           <div class="vp-avatar-wrap vp-header-avatar">
-            <img src="${LOGO_SRC}" alt="Vasudha Bot" class="vp-avatar" onerror="this.src='${BASE_PREFIX}assets/vasudha-logo.jpg'">
+            <img src="${LOGO_SRC}" alt="Vasudha Bot" class="vp-avatar" onerror="this.src='${BASE_PREFIX}assets/vasudha-logo.webp'">
             <span class="vp-status-dot"></span>
           </div>
           <div class="vp-header-info">

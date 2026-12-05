@@ -46,14 +46,14 @@
       "feature_cards": [
         {
           "id": "about_card_1",
-          "image": "assets/company-aerial.jpg",
+          "image": "assets/company-aerial.webp",
           "title": "Company Profile",
           "sub": "Our story since 1994",
           "url": "about-us.html#company-profile"
         },
         {
           "id": "about_card_2",
-          "image": "assets/board-directors-full-bleed.jpg",
+          "image": "assets/board-directors-full-bleed.webp",
           "title": "Board of Directors",
           "sub": "Leadership & management",
           "url": "about-us.html#board-of-directors"
@@ -105,14 +105,14 @@
       "feature_cards": [
         {
           "id": "prod_card_1",
-          "image": "assets/products-banner.jpg",
+          "image": "assets/products-banner.webp",
           "title": "APIs, Intermediates & Pellets",
           "sub": "The full portfolio",
           "url": "products.html#products"
         },
         {
           "id": "prod_card_2",
-          "image": "assets/pellets-full-bleed.jpg",
+          "image": "assets/pellets-full-bleed.webp",
           "title": "Product categories",
           "sub": "API, intermediates, pellets & more",
           "url": "products.html#product-categories"
@@ -176,7 +176,7 @@
         },
         {
           "id": "mfg_card_2",
-          "image": "assets/cleanroom-corridor.jpg",
+          "image": "assets/cleanroom-corridor.webp",
           "title": "Quality Control",
           "sub": "cGMP labs & stability studies",
           "url": "manufacturing.html#quality-control"
@@ -223,14 +223,14 @@
       "feature_cards": [
         {
           "id": "qa_card_1",
-          "image": "assets/cleanroom-corridor.jpg",
+          "image": "assets/cleanroom-corridor.webp",
           "title": "Quality Assurance (QA)",
           "sub": "cGMP compliance & global audits",
           "url": "manufacturing.html#quality-control"
         },
         {
           "id": "qa_card_2",
-          "image": "assets/technician-at-work-1.jpg",
+          "image": "assets/technician-at-work-1.webp",
           "title": "Quality Control (QC)",
           "sub": "24/7 analytical laboratories",
           "url": "manufacturing.html#quality-control"
@@ -294,7 +294,7 @@
         },
         {
           "id": "ehs_card_2",
-          "image": "assets/cleanroom-corridor.jpg",
+          "image": "assets/cleanroom-corridor.webp",
           "title": "EHS & safety practices",
           "sub": "Inside our facilities",
           "url": "ehs.html#ehs"
@@ -348,7 +348,7 @@
         },
         {
           "id": "rnd_card_2",
-          "image": "assets/equipment-fluidbed-coater.jpg",
+          "image": "assets/equipment-fluidbed-coater.webp",
           "title": "Lab to commercial scale",
           "sub": "Technology transfer",
           "url": "rnd.html#rnd"
@@ -385,7 +385,7 @@
       "feature_cards": [
         {
           "id": "fnd_card_1",
-          "image": "assets/founder-card-full-bleed.jpg",
+          "image": "assets/founder-card-full-bleed.webp",
           "title": "A legacy of quality science",
           "sub": "The founder’s vision",
           "url": "founder.html#founder"

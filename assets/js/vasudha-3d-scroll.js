@@ -206,29 +206,13 @@
   });
 
   /* ==========================================================================
-     4. Scroll-Triggered 3D Reveal
+     4. Immediate Card Visibility (No Scroll-Reveal Delay)
      ========================================================================== */
-  if ('IntersectionObserver' in window) {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('vp-3d-visible');
-        }
-      });
-    }, {
-      rootMargin: '0px 0px -60px 0px',
-      threshold: 0.12
-    });
-
-    var revealTargets = document.querySelectorAll('.feature-card, .product-card, .stat-item, .vp-event-card, .section-header, .vp-unit-card, .timeline-item');
-    revealTargets.forEach(function (el, index) {
-      el.classList.add('vp-3d-reveal');
-      // Stagger nearby items
-      var delayClass = 'vp-3d-delay-' + ((index % 4) + 1);
-      el.classList.add(delayClass);
-      revealObserver.observe(el);
-    });
-  }
+  var revealTargets = document.querySelectorAll('.feature-card, .product-card, .stat-item, .vp-event-card, .section-header, .vp-unit-card, .timeline-item');
+  revealTargets.forEach(function (el) {
+    el.classList.remove('vp-3d-reveal');
+    el.classList.add('vp-3d-visible');
+  });
 
   /* ==========================================================================
      5. Smooth Momentum / Lerp Inertia Scroll

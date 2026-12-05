@@ -218,7 +218,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           'desc' => $desc,
           'link' => $link ?: 'products.html',
           'btn_text' => $btnText ?: 'View &rarr;',
-          'image' => $imagePath ?: 'assets/products/api_motion.jpg',
+          'image' => $imagePath ?: 'assets/products/api_motion.webp',
           'video' => $videoPath
         ];
       }

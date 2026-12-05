@@ -7,7 +7,7 @@
       "place": "New York City, USA",
       "dates": "22 – 25 March, 2027",
       "booth": "Member Suite: Floor 4",
-      "image": "assets/events/new-york.png",
+      "image": "assets/events/new-york.webp",
       "tag": "Partnering at"
     },
     {
@@ -17,7 +17,7 @@
       "place": "Tokyo, Japan",
       "dates": "21 – 23 April, 2027",
       "booth": "Booth: 2C-45",
-      "image": "assets/events/tokyo.jpg",
+      "image": "assets/events/tokyo.webp",
       "tag": "Meet us at"
     },
     {
@@ -27,7 +27,7 @@
       "place": "New Delhi, India",
       "dates": "19 – 21 August, 2027",
       "booth": "Booth: 2C-28",
-      "image": "assets/events/new-delhi-indiagate.jpg",
+      "image": "assets/events/new-delhi-indiagate.webp",
       "tag": "Meet us at"
     },
     {
@@ -37,7 +37,7 @@
       "place": "Frankfurt, Germany",
       "dates": "9 – 11 November, 2027",
       "booth": "Booth: 42H63",
-      "image": "assets/events/frankfurt.jpg",
+      "image": "assets/events/frankfurt.webp",
       "tag": "Meet us at"
     },
     {
@@ -47,7 +47,7 @@
       "place": "New Delhi, India",
       "dates": "22 – 24 November, 2027",
       "booth": "Booth: 1G-44",
-      "image": "assets/events/new-delhi-redfort.png",
+      "image": "assets/events/new-delhi-redfort.webp",
       "tag": "Meet us at"
     }
   ],
@@ -59,7 +59,7 @@
       "date": "April 2026",
       "title": "Strong Credit Rating (IND A+ / Stable / IND A1+) Affirmed",
       "summary": "India Ratings & Research (Fitch Group) reaffirmed Vasudha Pharma's investment grade rating, highlighting robust operating cash flows, low debt leverage, and global export growth.",
-      "image": "assets/news-credit-rating.jpg",
+      "image": "assets/news-credit-rating.webp",
       "link": "https://www.indiaratings.co.in/pressrelease/54124"
     },
     {
@@ -69,7 +69,7 @@
       "date": "September 2026",
       "title": "AI Governance & Data Integrity at GPACTS 2026",
       "summary": "Chief Quality Officer Dr. Deep Upadhyay presented on modern AI-driven cGMP compliance, automated data integrity frameworks, and regulatory governance at the global summit in Hyderabad.",
-      "image": "assets/gpacts-2026.jpg",
+      "image": "assets/gpacts-2026.webp",
       "link": "https://www.gpacts.com"
     },
     {
@@ -79,7 +79,7 @@
       "date": "Market Milestone",
       "title": "World's Largest Manufacturer of Piperidone Derivatives",
       "summary": "Vasudha Pharma leads worldwide capacity in specialized Piperidone and Piperidine chemistry, serving as a primary global supply partner across 90+ regulated countries.",
-      "image": "assets/news-piperidone-leader.jpg",
+      "image": "assets/news-piperidone-leader.webp",
       "link": "https://www.pharmacompass.com/manufacturers-suppliers-exporters/vasudha-pharma-chem-limited"
     },
     {
@@ -89,7 +89,7 @@
       "date": "May 2026",
       "title": "Best Management Award by Govt. of Andhra Pradesh",
       "summary": "VPCL Unit-2 (Visakhapatnam / JN Pharma City) received the prestigious Best Management Award from the Government of Andhra Pradesh for excellence in worker safety and statutory compliance.",
-      "image": "assets/news-ap-award.jpg",
+      "image": "assets/news-ap-award.webp",
       "link": "manufacturing.html#production-facilities"
     },
     {
@@ -99,7 +99,7 @@
       "date": "EHS Leadership",
       "title": "EcoVadis Rating & Zero Liquid Discharge Excellence",
       "summary": "Continued commitment to sustainable green chemistry with comprehensive Zero Liquid Discharge (ZLD) infrastructure, solvent recovery, and low-risk EHS audit ratings.",
-      "image": "assets/ehs-zero-liquid-discharge.jpg",
+      "image": "assets/ehs-zero-liquid-discharge.webp",
       "link": "ehs.html"
     },
     {
@@ -109,7 +109,7 @@
       "date": "Social Impact",
       "title": "Vasudha Foundation: Akshara & Aarogya Initiatives",
       "summary": "Our social service organization continues to extend physical and financial support, providing higher education scholarships for doctors and engineers alongside rural medical camps.",
-      "image": "assets/news-foundation.jpg",
+      "image": "assets/news-foundation.webp",
       "link": "founder.html"
     }
   ]

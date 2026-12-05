@@ -943,7 +943,7 @@
       position: relative;
       background:
         linear-gradient(105deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.82) 40%, rgba(255,255,255,0.35) 68%, rgba(255,255,255,0.15) 100%),
-        url('../assets/hero-bg.jpg') center right / cover no-repeat;
+        url('../assets/hero-bg.webp') center right / cover no-repeat;
       color: var(--dark);
       padding: 100px 0 120px;
       overflow: hidden;
@@ -1192,7 +1192,7 @@
     }
 
     .about-visual {
-      background-image: linear-gradient(145deg, rgba(29, 184, 138,0.55) 0%, rgba(14, 143, 108,0.72) 100%), url('../assets/plant-aerial-1.jpg');
+      background-image: linear-gradient(145deg, rgba(29, 184, 138,0.55) 0%, rgba(14, 143, 108,0.72) 100%), url('../assets/plant-aerial-1.webp');
       background-size: cover, cover;
       background-position: center, center;
       border-radius: 12px;
@@ -1512,7 +1512,7 @@
     }
 
     .vp-event-head {
-      background-image: linear-gradient(145deg, rgba(29, 184, 138,0.86) 0%, rgba(14, 143, 108,0.92) 100%), url('../assets/equipment-reactor.jpg');
+      background-image: linear-gradient(145deg, rgba(29, 184, 138,0.86) 0%, rgba(14, 143, 108,0.92) 100%), url('../assets/equipment-reactor.webp');
       background-size: cover, cover;
       background-position: center, center;
       color: var(--white);
@@ -1700,7 +1700,7 @@
 
     .news-card-img {
       height: 180px;
-      background-image: url('../assets/plant-aerial-1.jpg');
+      background-image: url('../assets/plant-aerial-1.webp');
       background-size: cover;
       background-position: center;
       display: flex;
@@ -1781,7 +1781,7 @@
     .vp-event-photo:not(.has-photo) .vp-event-country { color: rgba(255,255,255,0.75); }
     /* ========== CTA BANNER ========== */
     .cta-banner {
-      background-image: linear-gradient(90deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.45) 55%, rgba(255,255,255,0.10) 100%), url('../assets/cta-bg.jpg');
+      background-image: linear-gradient(90deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.45) 55%, rgba(255,255,255,0.10) 100%), url('../assets/cta-bg.webp');
       background-size: cover, cover;
       background-position: center, center right;
       background-repeat: no-repeat, no-repeat;
@@ -2822,7 +2822,7 @@
 
     /* Fallback when no image */
     .mm-feature-card.no-img {
-      background-image: linear-gradient(135deg, rgba(29, 184, 138,0.55) 0%, rgba(14, 143, 108,0.70) 100%), url('../assets/plant-aerial-1.jpg');
+      background-image: linear-gradient(135deg, rgba(29, 184, 138,0.55) 0%, rgba(14, 143, 108,0.70) 100%), url('../assets/plant-aerial-1.webp');
       background-size: cover, cover;
       background-position: center, center;
       min-height: 100px;

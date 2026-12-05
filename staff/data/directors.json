@@ -4,7 +4,7 @@
   "updated_by": "System Initializer",
   "directors": [
     {
-      "photo": "assets/directors/rama-raju.png?v=6",
+      "photo": "assets/directors/rama-raju.webp?v=6",
       "id": "DIR-001",
       "name": "Sri M V Rama Raju",
       "designation": "CMD, VPCL",
@@ -18,7 +18,7 @@
       "status": "active"
     },
     {
-      "photo": "assets/directors/ashok-srinivas-raju.png?v=6",
+      "photo": "assets/directors/ashok-srinivas-raju.webp?v=6",
       "id": "DIR-002",
       "name": "Ashok Srinivas Raju Mantena",
       "designation": "Executive Director",
@@ -32,7 +32,7 @@
       "status": "active"
     },
     {
-      "photo": "assets/directors/anand.png?v=6",
+      "photo": "assets/directors/anand.webp?v=6",
       "id": "DIR-003",
       "name": "Sri M Anand",
       "designation": "Executive Director",

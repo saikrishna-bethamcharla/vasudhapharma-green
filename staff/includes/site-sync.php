@@ -22,20 +22,20 @@ function staff_sync_foundation_marquees_to_html($data, $siteRoot) {
   $vasudha = $data['vasudha'] ?? [];
   $vHtml = '';
   foreach ($vasudha as $src) {
-    $vHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="Vasudha Foundation program" loading="lazy"></div>' . "\n";
+    $vHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="Vasudha Foundation program" loading="eager"></div>' . "\n";
   }
   foreach ($vasudha as $src) {
-    $vHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="" loading="lazy" aria-hidden="true"></div>' . "\n";
+    $vHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="" loading="eager" aria-hidden="true"></div>' . "\n";
   }
 
   // 2. VRRV Stream
   $vrrv = $data['vrrv'] ?? [];
   $vrrvHtml = '';
   foreach ($vrrv as $src) {
-    $vrrvHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="VRRV Family Vasudha Foundation event" loading="lazy"></div>' . "\n";
+    $vrrvHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="VRRV Family Vasudha Foundation event" loading="eager"></div>' . "\n";
   }
   foreach ($vrrv as $src) {
-    $vrrvHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="" loading="lazy" aria-hidden="true"></div>' . "\n";
+    $vrrvHtml .= '          <div class="vf-shot"><img src="' . htmlspecialchars($src) . '" alt="" loading="eager" aria-hidden="true"></div>' . "\n";
   }
 
   // 3. Moments Stream
@@ -46,7 +46,7 @@ function staff_sync_foundation_marquees_to_html($data, $siteRoot) {
     $mHtml .= '          <div class="' . $cls . '"><img src="' . htmlspecialchars($src) . '" alt="Vasudha Foundation moment ' . ($idx + 1) . '"></div>' . "\n";
   }
   foreach ($moments as $src) {
-    $mHtml .= '          <div class="fg-slide" aria-hidden="true"><img src="' . htmlspecialchars($src) . '" alt="" loading="lazy"></div>' . "\n";
+    $mHtml .= '          <div class="fg-slide" aria-hidden="true"><img src="' . htmlspecialchars($src) . '" alt="" loading="eager"></div>' . "\n";
   }
 
   // Sync to founder.html

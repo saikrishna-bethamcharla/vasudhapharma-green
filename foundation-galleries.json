@@ -1,206 +1,206 @@
 {
   "vasudha": [
-    "assets/foundation/vf-01.png",
-    "assets/foundation/vf-02.png",
-    "assets/foundation/vf-03.png",
-    "assets/foundation/vf-04.png",
-    "assets/foundation/vf-05.png",
-    "assets/foundation/vf-06.png",
-    "assets/foundation/vf-07.png",
-    "assets/foundation/vf-08.png",
-    "assets/foundation/vf-09.png",
-    "assets/foundation/vf-10.png",
-    "assets/foundation/vf-11.png",
-    "assets/foundation/vf-12.png",
-    "assets/foundation/vf-13.png",
-    "assets/foundation/vf-14.png",
-    "assets/foundation/vf-15.png"
+    "assets/foundation/vf-01.webp",
+    "assets/foundation/vf-02.webp",
+    "assets/foundation/vf-03.webp",
+    "assets/foundation/vf-04.webp",
+    "assets/foundation/vf-05.webp",
+    "assets/foundation/vf-06.webp",
+    "assets/foundation/vf-07.webp",
+    "assets/foundation/vf-08.webp",
+    "assets/foundation/vf-09.webp",
+    "assets/foundation/vf-10.webp",
+    "assets/foundation/vf-11.webp",
+    "assets/foundation/vf-12.webp",
+    "assets/foundation/vf-13.webp",
+    "assets/foundation/vf-14.webp",
+    "assets/foundation/vf-15.webp"
   ],
   "vrrv": [
-    "assets/foundation/vrrv-01.png",
-    "assets/foundation/vrrv-02.png",
-    "assets/foundation/vrrv-03.png",
-    "assets/foundation/vrrv-04.png",
-    "assets/foundation/vrrv-05.png",
-    "assets/foundation/vrrv-06.png",
-    "assets/foundation/vrrv-07.png",
-    "assets/foundation/vrrv-08.png",
-    "assets/foundation/vrrv-09.png",
-    "assets/foundation/vrrv-10.png",
-    "assets/foundation/vrrv-11.png",
-    "assets/foundation/vrrv-12.png",
-    "assets/foundation/vrrv-13.png",
-    "assets/foundation/vrrv-14.png",
-    "assets/foundation/vrrv-15.png",
-    "assets/foundation/vrrv-16.png",
-    "assets/foundation/vrrv-17.png",
-    "assets/foundation/vrrv-18.png"
+    "assets/foundation/vrrv-01.webp",
+    "assets/foundation/vrrv-02.webp",
+    "assets/foundation/vrrv-03.webp",
+    "assets/foundation/vrrv-04.webp",
+    "assets/foundation/vrrv-05.webp",
+    "assets/foundation/vrrv-06.webp",
+    "assets/foundation/vrrv-07.webp",
+    "assets/foundation/vrrv-08.webp",
+    "assets/foundation/vrrv-09.webp",
+    "assets/foundation/vrrv-10.webp",
+    "assets/foundation/vrrv-11.webp",
+    "assets/foundation/vrrv-12.webp",
+    "assets/foundation/vrrv-13.webp",
+    "assets/foundation/vrrv-14.webp",
+    "assets/foundation/vrrv-15.webp",
+    "assets/foundation/vrrv-16.webp",
+    "assets/foundation/vrrv-17.webp",
+    "assets/foundation/vrrv-18.webp"
   ],
   "moments": [
-    "assets/founder-gallery/slide-1.jpg",
-    "assets/founder-gallery/slide-2.jpg",
-    "assets/founder-gallery/slide-3.jpg",
-    "assets/founder-gallery/slide-4.jpg"
+    "assets/founder-gallery/slide-1.webp",
+    "assets/founder-gallery/slide-2.webp",
+    "assets/founder-gallery/slide-3.webp",
+    "assets/founder-gallery/slide-4.webp"
   ],
   "seva": {
     "aashraya": [
       {
-        "src": "assets/foundation/vf-08.png",
+        "src": "assets/foundation/vf-08.webp",
         "title": "Sri MVR Raju with elderly residents at supported home",
         "tag": "Featured Event"
       },
       {
-        "src": "assets/foundation/vf-09.png",
+        "src": "assets/foundation/vf-09.webp",
         "title": "Nutritional provisions handover",
         "tag": "Sustenance"
       },
       {
-        "src": "assets/foundation/vf-11.png",
+        "src": "assets/foundation/vf-11.webp",
         "title": "Distribution of essential living supplies",
         "tag": "Dignity Aid"
       },
       {
-        "src": "assets/foundation/vf-14.png",
+        "src": "assets/foundation/vf-14.webp",
         "title": "Shelter infrastructure & caregiver support",
         "tag": "Shelter Care"
       },
       {
-        "src": "assets/foundation/vf-07.png",
+        "src": "assets/foundation/vf-07.webp",
         "title": "Geriatric wellness monitoring",
         "tag": "Wellness"
       }
     ],
     "aadarana": [
       {
-        "src": "assets/foundation/aadarana-ceremony.jpg",
+        "src": "assets/foundation/aadarana-ceremony.webp",
         "title": "Sri Mantena Venkata Rama Raju presenting rehabilitation grants",
         "tag": "Featured Event"
       },
       {
-        "src": "assets/foundation/vf-02.png",
+        "src": "assets/foundation/vf-02.webp",
         "title": "Empowerment & rehabilitation ceremony",
         "tag": "Rehabilitation"
       },
       {
-        "src": "assets/foundation/vf-03.png",
+        "src": "assets/foundation/vf-03.webp",
         "title": "Wheelchairs & assistive equipment handover",
         "tag": "Mobility Aid"
       },
       {
-        "src": "assets/foundation/vf-10.png",
+        "src": "assets/foundation/vf-10.webp",
         "title": "Nurturing support for orphaned youth",
         "tag": "Child Care"
       },
       {
-        "src": "assets/foundation/vf-06.png",
+        "src": "assets/foundation/vf-06.webp",
         "title": "Community encouragement & field outreach",
         "tag": "Community"
       }
     ],
     "aalayam": [
       {
-        "src": "assets/foundation/vf-01.png",
+        "src": "assets/foundation/vf-01.webp",
         "title": "Sri MVR Raju leading Vaidyaalayam health mission",
         "tag": "Featured Event"
       },
       {
-        "src": "assets/foundation/vf-13.png",
+        "src": "assets/foundation/vf-13.webp",
         "title": "Free specialist doctor consultations",
         "tag": "Clinical Care"
       },
       {
-        "src": "assets/foundation/vf-15.png",
+        "src": "assets/foundation/vf-15.webp",
         "title": "Advanced diagnostic testing facility",
         "tag": "Diagnostics"
       },
       {
-        "src": "assets/foundation/vf-04.png",
+        "src": "assets/foundation/vf-04.webp",
         "title": "Community health gathering & awareness",
         "tag": "Outreach"
       },
       {
-        "src": "assets/foundation/vf-17.png",
+        "src": "assets/foundation/vf-17.webp",
         "title": "Compassionate healthcare staff",
         "tag": "Dedicated Team"
       }
     ],
     "akshaya": [
       {
-        "src": "assets/foundation/vf-05.png",
+        "src": "assets/foundation/vf-05.webp",
         "title": "Emergency calamity relief distribution camp",
         "tag": "Featured Event"
       },
       {
-        "src": "assets/foundation/vf-16.png",
+        "src": "assets/foundation/vf-16.webp",
         "title": "Emergency dry food rations dispatch",
         "tag": "Relief Packs"
       },
       {
-        "src": "assets/foundation/vf-17.png",
+        "src": "assets/foundation/vf-17.webp",
         "title": "Volunteers serving flood-affected families",
         "tag": "Field Work"
       },
       {
-        "src": "assets/foundation/vf-02.png",
+        "src": "assets/foundation/vf-02.webp",
         "title": "Direct handover of family rehabilitation supplies",
         "tag": "Direct Aid"
       },
       {
-        "src": "assets/foundation/vf-14.png",
+        "src": "assets/foundation/vf-14.webp",
         "title": "Post-disaster shelter restoration support",
         "tag": "Rebuilding"
       }
     ],
     "aarogyam": [
       {
-        "src": "assets/foundation/vf-12.png",
+        "src": "assets/foundation/vf-12.webp",
         "title": "Anti-venom medicine distribution to rural health centers",
         "tag": "Featured Event"
       },
       {
-        "src": "assets/foundation/vf-18.png",
+        "src": "assets/foundation/vf-18.webp",
         "title": "Distribution of essential pharmaceuticals",
         "tag": "Medications"
       },
       {
-        "src": "assets/foundation/vf-19.png",
+        "src": "assets/foundation/vf-19.webp",
         "title": "Free village medical screening camp",
         "tag": "Health Camp"
       },
       {
-        "src": "assets/foundation/vf-01.png",
+        "src": "assets/foundation/vf-01.webp",
         "title": "Doctor team coordination & case review",
         "tag": "Medical Team"
       },
       {
-        "src": "assets/foundation/vf-03.png",
+        "src": "assets/foundation/vf-03.webp",
         "title": "Financial aid for critical surgeries",
         "tag": "Surgery Aid"
       }
     ],
     "aksharam": [
       {
-        "src": "assets/foundation/aksharam-scholarship.jpg",
+        "src": "assets/foundation/aksharam-scholarship.webp",
         "title": "Sri Mantena Venkata Rama Raju presenting scholarships",
         "tag": "Featured Event"
       },
       {
-        "src": "assets/foundation/vf-04.png",
+        "src": "assets/foundation/vf-04.webp",
         "title": "Honoring meritorious students with financial aid",
         "tag": "Student Merit"
       },
       {
-        "src": "assets/foundation/vf-06.png",
+        "src": "assets/foundation/vf-06.webp",
         "title": "School bags, notebooks, and learning kits",
         "tag": "Learning Kits"
       },
       {
-        "src": "assets/foundation/vf-10.png",
+        "src": "assets/foundation/vf-10.webp",
         "title": "Classroom support & youth empowerment",
         "tag": "Classroom Aid"
       },
       {
-        "src": "assets/foundation/vf-07.png",
+        "src": "assets/foundation/vf-07.webp",
         "title": "Academic guidance & career counseling",
         "tag": "Mentorship"
       }

@@ -65,7 +65,7 @@ function staff_sync_news_events_to_html($data, $siteRoot) {
     $place = htmlspecialchars($e['place'] ?? '');
     $dates = htmlspecialchars($e['dates'] ?? '');
     $img = trim($e['image'] ?? '');
-    $imgHtml = $img ? '<img src="' . htmlspecialchars($img) . '" alt="' . $title . '" loading="lazy">' : '';
+    $imgHtml = $img ? '<img src="' . htmlspecialchars($img) . '" alt="' . $title . '" loading="eager">' : '';
     $boothHtml = staff_format_booth_html($e['booth'] ?? '');
     $mail = 'mailto:wisdom@vasudhapharma.com?subject=' . rawurlencode('Slot request — ' . ($e['title'] ?? 'Event'));
 
@@ -128,7 +128,7 @@ function staff_sync_news_events_to_html($data, $siteRoot) {
     $isExt = (bool)preg_match('/^https?:\/\//i', $link);
     $targetAttr = $isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
     $img = trim($n['image'] ?? '');
-    $imgHtml = $img ? '<img src="' . htmlspecialchars($img) . '" alt="' . $title . '" loading="lazy">' : '';
+    $imgHtml = $img ? '<img src="' . htmlspecialchars($img) . '" alt="' . $title . '" loading="eager">' : '';
     $kickerHtml = $kicker ? '<span class=\"news-card-kicker\">' . $kicker . '</span>' : '';
 
     $newsGridHtml .= "        <article class=\"news-card\">\n";

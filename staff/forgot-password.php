@@ -418,7 +418,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <a href="../index.html" class="logo" title="Vasudha Pharma Chem Limited">
             <div class="logo-hex-wrap">
               <div class="logo-hex-body">
-                <img src="../assets/vasudha-logo.jpg" alt="Vasudha Pharma Chem Limited" class="logo-img">
+                <img src="../assets/vasudha-logo.webp" alt="Vasudha Pharma Chem Limited" class="logo-img">
               </div>
             </div>
             <div class="logo-text">
