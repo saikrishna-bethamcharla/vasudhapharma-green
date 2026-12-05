@@ -831,6 +831,21 @@ foreach ($docsData['documents'] as $d) {
 
   .preset-add-btn { background: #FFFFFF; border: 1px dashed #0E8F6C; color: #065F46; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
   .preset-add-btn:hover { background: #ECFDF5; }
+
+  .vp-rte-wrap { border: 1px solid #CBD5E1; border-radius: 10px; background: #FFFFFF; overflow: hidden; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+  .vp-rte-toolbar { display: flex; flex-wrap: wrap; gap: 5px; padding: 9px 12px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; align-items: center; }
+  .vp-rte-btn { background: #FFFFFF; border: 1px solid #CBD5E1; color: #334155; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.12s; }
+  .vp-rte-btn:hover { background: #F3E8FF; border-color: #C084FC; color: #581C87; }
+  .vp-rte-sep { width: 1px; height: 20px; background: #CBD5E1; margin: 0 3px; }
+  .vp-rte-editor { min-height: 320px; max-height: 520px; overflow-y: auto; padding: 18px 22px; font-size: 14px; line-height: 1.7; color: #1E293B; outline: none; background: #FFFFFF; }
+  .vp-rte-editor:focus { box-shadow: inset 0 0 0 2px rgba(126, 34, 206, 0.18); }
+  .vp-rte-editor h2 { font-size: 16px; color: #B91C1C; font-weight: 700; margin: 18px 0 8px; }
+  .vp-rte-editor h3 { font-size: 14.5px; color: #0F172A; font-weight: 700; margin: 14px 0 6px; }
+  .vp-rte-editor p { margin: 0 0 12px; }
+  .vp-rte-editor ul, .vp-rte-editor ol { margin: 0 0 14px; padding-left: 22px; }
+  .vp-rte-editor .stat-pdf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 12px 0 18px; }
+  .vp-rte-editor .stat-pdf-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #E2E8F0; border-radius: 8px; background: #F8FAFC; text-decoration: none; color: #0F172A; font-size: 12px; font-weight: 600; }
+  .vp-rte-editor .stat-pdf-icon { flex-shrink: 0; display: inline-flex; }
 </style>
 
 <?php if ($msg): ?>
@@ -1156,19 +1171,25 @@ foreach ($docsData['documents'] as $d) {
     </div>
   </div>
 
-  <form method="post">
+  <form method="post" onsubmit="return syncRteBeforeSubmit('policyEditorVisual', 'policyBodyText');">
     <?php echo staff_csrf_field(); ?>
     <input type="hidden" name="action" value="save_policy_content">
     <input type="hidden" name="id" value="<?php echo htmlspecialchars($editPolicyDoc['id']); ?>">
 
+    <?php if (basename($editPolicyDoc['file'] ?? '') === 'statutory-regulations.html'): ?>
+      <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:12.5px; color:#065F46;">
+        <strong>Tip:</strong> The Unit-wise Statutory PDF cards on this page are automatically synced from the <strong>Unit Statutory Filings</strong> in the table above. You can edit headings or text below visually without writing any code.
+      </div>
+    <?php endif; ?>
+
     <div class="row">
       <div>
         <label style="color:#581C87;">Policy Page Heading (H1 Title) *</label>
-        <input name="title" required value="<?php echo htmlspecialchars($policyContent['title'] ?: $editPolicyDoc['title']); ?>" style="background:#FFFFFF;">
+        <input name="title" required value="<?php echo htmlspecialchars(html_entity_decode($policyContent['title'] ?: $editPolicyDoc['title'], ENT_QUOTES, 'UTF-8')); ?>" style="background:#FFFFFF;">
       </div>
       <div>
         <label style="color:#581C87;">Website Scrolldown Menu Display Text *</label>
-        <input name="menu_label" required value="<?php echo htmlspecialchars($editPolicyDoc['menu_label'] ?? $editPolicyDoc['title']); ?>" style="background:#FFFFFF;">
+        <input name="menu_label" required value="<?php echo htmlspecialchars(html_entity_decode($editPolicyDoc['menu_label'] ?? $editPolicyDoc['title'], ENT_QUOTES, 'UTF-8')); ?>" style="background:#FFFFFF;">
         <div style="font-size:11.5px; color:#6B21A8; margin-top:3px;">
           Appears in the <code>Corporate Governance → Policies</code> dropdown menu across all pages.
         </div>
@@ -1182,30 +1203,35 @@ foreach ($docsData['documents'] as $d) {
       </div>
       <div>
         <label style="color:#581C87;">Brief Statutory Disclosure Summary</label>
-        <input name="description" value="<?php echo htmlspecialchars($editPolicyDoc['description'] ?? ''); ?>" style="background:#FFFFFF;">
+        <input name="description" value="<?php echo htmlspecialchars(html_entity_decode($editPolicyDoc['description'] ?? '', ENT_QUOTES, 'UTF-8')); ?>" style="background:#FFFFFF;">
       </div>
     </div>
 
     <div style="margin-top:16px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
-        <label style="margin:0; font-weight:700; color:#581C87;">Policy Body Content &amp; Clauses (HTML / Formatted Text) *</label>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:11.5px; background:#FFFFFF; border-color:#D8B4FE;" onclick="insertPolicyTag('policyBodyText', '<h2 style=\"font-size: 16px; color: var(--primary-red); font-weight: 700; margin: 24px 0 10px;\">', '</h2>')">H2 Section</button>
-          <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:11.5px; background:#FFFFFF; border-color:#D8B4FE;" onclick="insertPolicyTag('policyBodyText', '<h3 style=\"font-size: 14.5px; color: #1E293B; font-weight: 700; margin: 18px 0 8px;\">', '</h3>')">H3 Clause</button>
-          <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:11.5px; background:#FFFFFF; border-color:#D8B4FE;" onclick="insertPolicyTag('policyBodyText', '<p style=\"line-height: 1.7; color: #333; margin: 0 0 16px;\">', '</p>')">Paragraph</button>
-          <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:11.5px; background:#FFFFFF; border-color:#D8B4FE;" onclick="insertPolicyList('policyBodyText')">Bullet List</button>
-          <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:11.5px; background:#FFFFFF; border-color:#D8B4FE;" onclick="insertPolicyAlert('policyBodyText')">Statutory Note Box</button>
-          <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:11.5px; background:#7E22CE; color:#FFFFFF; border-color:#7E22CE;" onclick="togglePolicyPreview('policyBodyText', 'policyPreviewArea', 'policyPreviewContent')">Toggle Live Preview</button>
+        <label style="margin:0; font-weight:700; color:#581C87;">Policy Body Content &amp; Clauses (Visual Editor — No Coding Needed) *</label>
+      </div>
+
+      <div class="vp-rte-wrap">
+        <div class="vp-rte-toolbar">
+          <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteBlock('policyEditorVisual','h2')">Section Heading</button>
+          <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteBlock('policyEditorVisual','h3')">Sub-Heading</button>
+          <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteBlock('policyEditorVisual','p')">Normal Text</button>
+          <span class="vp-rte-sep"></span>
+          <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteCmd('policyEditorVisual','bold')"><strong>B</strong></button>
+          <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteCmd('policyEditorVisual','italic')"><em>I</em></button>
+          <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteCmd('policyEditorVisual','underline')"><u>U</u></button>
+          <span class="vp-rte-sep"></span>
+          <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteCmd('policyEditorVisual','insertUnorderedList')">• Bullet List</button>
+          <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteCmd('policyEditorVisual','insertOrderedList')">1. Numbered List</button>
+          <span class="vp-rte-sep"></span>
+          <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteLink('policyEditorVisual')">🔗 Link</button>
+          <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteNoteBox('policyEditorVisual')">📌 Note Box</button>
         </div>
+        <div id="policyEditorVisual" class="vp-rte-editor" contenteditable="true" oninput="syncRteToTextarea('policyEditorVisual','policyBodyText')"><?php echo $policyContent['body']; ?></div>
       </div>
 
-      <textarea id="policyBodyText" name="body_content" rows="18" style="background:#FFFFFF; font-family:Consolas, monospace; font-size:13px; line-height:1.6;" required><?php echo htmlspecialchars($policyContent['body']); ?></textarea>
-
-      <!-- Live Preview Area -->
-      <div id="policyPreviewArea" style="display:none; margin-top:12px; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:24px; max-height:450px; overflow-y:auto;">
-        <div style="font-size:12px; font-weight:700; color:#64748B; text-transform:uppercase; margin-bottom:12px;">Live Document Preview:</div>
-        <div id="policyPreviewContent"></div>
-      </div>
+      <textarea id="policyBodyText" name="body_content" style="display:none;"><?php echo htmlspecialchars($policyContent['body']); ?></textarea>
     </div>
 
     <div style="margin-top:20px; display:flex; gap:12px; align-items:center;">
@@ -1458,7 +1484,7 @@ function filterDocs(forcedCat) {
       </div>
     </div>
 
-    <form method="post">
+    <form method="post" onsubmit="return syncRteBeforeSubmit('np_editor_visual', 'np_body');">
       <?php echo staff_csrf_field(); ?>
       <input type="hidden" name="action" value="create_policy_page">
 
@@ -1491,23 +1517,29 @@ function filterDocs(forcedCat) {
 
       <div style="margin-top:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
-          <label style="margin:0; font-weight:700;">Policy Body Clauses &amp; Sections *</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:11.5px;" onclick="insertPolicyTag('np_body', '<h2 style=\"font-size: 16px; color: var(--primary-red); font-weight: 700; margin: 24px 0 10px;\">', '</h2>')">H2 Section</button>
-            <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:11.5px;" onclick="insertPolicyTag('np_body', '<h3 style=\"font-size: 14.5px; color: #1E293B; font-weight: 700; margin: 18px 0 8px;\">', '</h3>')">H3 Clause</button>
-            <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:11.5px;" onclick="insertPolicyTag('np_body', '<p style=\"line-height: 1.7; color: #333; margin: 0 0 16px;\">', '</p>')">Paragraph</button>
-            <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:11.5px;" onclick="insertPolicyList('np_body')">Bullet List</button>
-            <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:11.5px;" onclick="insertPolicyAlert('np_body')">Statutory Note Box</button>
-            <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:11.5px; background:#7E22CE; color:#FFFFFF; border-color:#7E22CE;" onclick="togglePolicyPreview('np_body', 'np_preview_area', 'np_preview_content')">Preview</button>
+          <label style="margin:0; font-weight:700;">Policy Body Clauses &amp; Sections (Visual Editor) *</label>
+        </div>
+
+        <div class="vp-rte-wrap">
+          <div class="vp-rte-toolbar">
+            <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteBlock('np_editor_visual','h2')">Section Heading</button>
+            <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteBlock('np_editor_visual','h3')">Sub-Heading</button>
+            <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteBlock('np_editor_visual','p')">Normal Text</button>
+            <span class="vp-rte-sep"></span>
+            <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteCmd('np_editor_visual','bold')"><strong>B</strong></button>
+            <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteCmd('np_editor_visual','italic')"><em>I</em></button>
+            <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteCmd('np_editor_visual','underline')"><u>U</u></button>
+            <span class="vp-rte-sep"></span>
+            <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteCmd('np_editor_visual','insertUnorderedList')">• Bullet List</button>
+            <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteCmd('np_editor_visual','insertOrderedList')">1. Numbered List</button>
+            <span class="vp-rte-sep"></span>
+            <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteLink('np_editor_visual')">🔗 Link</button>
+            <button type="button" class="vp-rte-btn" onmousedown="event.preventDefault()" onclick="vpRteNoteBox('np_editor_visual')">📌 Note Box</button>
           </div>
+          <div id="np_editor_visual" class="vp-rte-editor" style="min-height:240px; max-height:360px;" contenteditable="true" oninput="syncRteToTextarea('np_editor_visual','np_body')" data-placeholder="Type or paste your policy text here, or click a Quick Starter Preset above..."></div>
         </div>
 
-        <textarea id="np_body" name="body_content" rows="14" style="background:#FAFAFA; font-family:Consolas, monospace; font-size:13px; line-height:1.6;" required placeholder="Enter or paste policy preamble, clauses, definitions, governance procedures..."></textarea>
-
-        <div id="np_preview_area" style="display:none; margin-top:12px; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:20px; max-height:350px; overflow-y:auto;">
-          <div style="font-size:11px; font-weight:700; color:#64748B; text-transform:uppercase; margin-bottom:10px;">Live Preview:</div>
-          <div id="np_preview_content"></div>
-        </div>
+        <textarea id="np_body" name="body_content" style="display:none;"></textarea>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; border-top:1px solid #E2E8F0; padding-top:16px;">
@@ -1546,63 +1578,50 @@ document.getElementById('np_menu_label')?.addEventListener('input', function() {
   this.dataset.manuallyEdited = '1';
 });
 
-function insertPolicyTag(textareaId, openTag, closeTag) {
+function syncRteToTextarea(editorId, textareaId) {
+  const ed = document.getElementById(editorId);
   const ta = document.getElementById(textareaId);
-  if (!ta) return;
-  const start = ta.selectionStart;
-  const end = ta.selectionEnd;
-  const sel = ta.value.substring(start, end);
-  const rep = openTag + (sel || 'Text here...') + closeTag;
-  ta.value = ta.value.substring(0, start) + rep + ta.value.substring(end);
-  ta.focus();
-  ta.setSelectionRange(start + openTag.length, start + rep.length - closeTag.length);
+  if (ed && ta) ta.value = ed.innerHTML.trim();
 }
 
-function insertPolicyList(textareaId) {
+function syncRteBeforeSubmit(editorId, textareaId) {
+  syncRteToTextarea(editorId, textareaId);
   const ta = document.getElementById(textareaId);
-  if (!ta) return;
-  const listHtml = '<ul style="list-style: none; padding: 0; margin: 0 0 20px;">\n' +
-    '  <li style="padding: 6px 0 6px 24px; position: relative; line-height: 1.6; color: #333;">\n' +
-    '    <span style="position: absolute; left: 0; color: var(--primary-red); font-weight: 700;">▸</span>\n' +
-    '    Clause item 1\n' +
-    '  </li>\n' +
-    '  <li style="padding: 6px 0 6px 24px; position: relative; line-height: 1.6; color: #333;">\n' +
-    '    <span style="position: absolute; left: 0; color: var(--primary-red); font-weight: 700;">▸</span>\n' +
-    '    Clause item 2\n' +
-    '  </li>\n' +
-    '</ul>\n';
-  insertAtCursor(ta, listHtml);
-}
-
-function insertPolicyAlert(textareaId) {
-  const ta = document.getElementById(textareaId);
-  if (!ta) return;
-  const alertHtml = '<div style="background: #F8FAFC; border-left: 4px solid var(--primary-red); padding: 14px 18px; margin: 18px 0; border-radius: 4px;">\n' +
-    '  <strong style="color: #0F172A; display: block; margin-bottom: 4px;">Statutory Note:</strong>\n' +
-    '  <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #475569;">Pursuant to applicable provisions of the Companies Act, 2013 and SEBI Listing Regulations.</p>\n' +
-    '</div>\n';
-  insertAtCursor(ta, alertHtml);
-}
-
-function insertAtCursor(ta, text) {
-  const start = ta.selectionStart;
-  const end = ta.selectionEnd;
-  ta.value = ta.value.substring(0, start) + text + ta.value.substring(end);
-  ta.focus();
-  ta.setSelectionRange(start + text.length, start + text.length);
-}
-
-function togglePolicyPreview(taId, areaId, contentId) {
-  const area = document.getElementById(areaId);
-  const ta = document.getElementById(taId);
-  const cnt = document.getElementById(contentId);
-  if (!area || !ta || !cnt) return;
-  if (area.style.display === 'none') {
-    cnt.innerHTML = ta.value;
-    area.style.display = 'block';
-  } else {
-    area.style.display = 'none';
+  const ed = document.getElementById(editorId);
+  if (!ta || !ed || ed.textContent.trim() === '' && !ed.querySelector('img, svg, a')) {
+    alert('Please enter policy content before saving.');
+    if (ed) ed.focus();
+    return false;
   }
+  return true;
+}
+
+function vpRteCmd(editorId, cmd, val) {
+  const ed = document.getElementById(editorId);
+  if (!ed) return;
+  ed.focus();
+  document.execCommand(cmd, false, val || null);
+  const taId = editorId === 'policyEditorVisual' ? 'policyBodyText' : 'np_body';
+  syncRteToTextarea(editorId, taId);
+}
+
+function vpRteBlock(editorId, tag) {
+  vpRteCmd(editorId, 'formatBlock', '<' + tag + '>');
+}
+
+function vpRteLink(editorId) {
+  const url = prompt('Enter the link URL (e.g. https://... or assets/document.pdf):');
+  if (url && url.trim()) {
+    vpRteCmd(editorId, 'createLink', url.trim());
+  }
+}
+
+function vpRteNoteBox(editorId) {
+  const noteHtml = '<div style="background: #F8FAFC; border-left: 4px solid #B91C1C; padding: 14px 18px; margin: 18px 0; border-radius: 4px;">' +
+    '<strong style="color: #0F172A; display: block; margin-bottom: 4px;">Statutory Note:</strong>' +
+    '<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #475569;">Enter statutory reference or compliance note here.</p>' +
+    '</div><p><br></p>';
+  vpRteCmd(editorId, 'insertHTML', noteHtml);
 }
 
 function applyNewPolicyPreset(preset) {
@@ -1676,6 +1695,8 @@ function applyNewPolicyPreset(preset) {
   document.getElementById('np_slug').value = p.slug;
   document.getElementById('np_desc').value = p.desc;
   document.getElementById('np_body').value = p.body;
+  const ed = document.getElementById('np_editor_visual');
+  if (ed) ed.innerHTML = p.body;
 }
 </script>
 
