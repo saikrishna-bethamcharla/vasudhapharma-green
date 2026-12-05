@@ -1145,103 +1145,536 @@
   <script src="assets/js/globe-world.js?v=1"></script>
   <script src="assets/js/supply-globe.js?v=25"></script>
 
-  <style>
-    .prod-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 28px;
-      margin-top: 36px;
+  <style id="vp-prod-stack-style">
+    /* ==========================================================================
+       HYBRID CORPORATE THEME:
+       - Hero (#globalReach) remains dark & cinematic for the 3D WebGL Globe.
+       - All sections below (#products -> #globalEventsSection -> #news-events
+         -> #foundation-moments -> .cta-banner -> footer) transition to the
+         clean White & Teal corporate palette matching all inner pages.
+       ========================================================================== */
+
+    /* 0. Apple Black Hero (#000000) & Smooth Black-to-White Gradient Bridge */
+    html, body {
+      background-color: #000000 !important;
     }
-    .prod-card {
-      background: var(--white);
-      border: 1px solid var(--border);
+    #globalReach {
+      background: #000000 !important;
+      position: relative !important;
+      z-index: 2 !important;
+      padding-bottom: 40px !important;
+    }
+    /* iPhone Dark Liquid Glass — Hero 4 KPI Cards & Operations Capsule */
+    #globalReach .vp-globe-left-col .vp-globe-kpi-grid .vp-globe-kpi-card,
+    #globalReach .vp-globe-kpi-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+      backdrop-filter: blur(28px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.36) !important;
+      border-left: 1.5px solid rgba(255, 255, 255, 0.24) !important;
+      border-radius: 22px !important;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
+    }
+    #globalReach .vp-globe-kpi-card:hover {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 100%) !important;
+      border-color: rgba(255, 255, 255, 0.38) !important;
+      box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.42),
+        0 0 24px rgba(45, 212, 191, 0.16) !important;
+    }
+    #globalReach .vp-globe-kpi-title {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+    #globalReach .vp-globe-kpi-desc {
+      color: rgba(226, 232, 240, 0.82) !important;
+      -webkit-text-fill-color: rgba(226, 232, 240, 0.82) !important;
+    }
+    #globalReach .vp-hero-counters .vp-counters-inner {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+      backdrop-filter: blur(30px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.34) !important;
+      border-radius: 22px !important;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.24) !important;
+    }
+
+    /* 1. Products Section (Curved Atmospheric Black -> Emerald/Cobalt Glow -> Pure White Horizon) */
+    #products {
+      position: relative !important;
+      z-index: 5 !important;
+      background:
+        radial-gradient(150% 390px at 50% 390px,
+          #ffffff 0%,
+          #f8fafc 22%,
+          #d1fae5 42%,
+          #1db88a 58%,
+          #0e8f6c 68%,
+          rgba(47, 125, 225, 0.42) 79%,
+          rgba(6, 78, 59, 0.22) 88%,
+          rgba(0, 0, 0, 0) 97%
+        ),
+        linear-gradient(
+          180deg,
+          #000000 0px,
+          #020a07 140px,
+          #041812 240px,
+          #ffffff 390px,
+          #f8fafc 100%
+        ) !important;
+      background-repeat: no-repeat !important;
+      border-top: none !important;
+      margin-top: -1px !important;
+      padding: 360px 0 90px !important;
+      overflow: visible !important;
+    }
+    #products .container {
+      max-width: 1120px !important;
+      overflow: visible !important;
+    }
+    #products .section-title,
+    #products .section-title .title-label {
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+      background: none !important;
+      text-shadow: none !important;
+      filter: none !important;
+    }
+    #products .section-desc {
+      color: #475569 !important;
+    }
+    .vp-prod-jumpbar {
       display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: box-shadow 0.25s ease, transform 0.25s ease;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 1080px;
+      margin: 26px auto 0;
     }
-    .prod-card:hover {
-      box-shadow: 0 12px 28px rgba(0,0,0,0.10);
-      transform: translateY(-3px);
+    .vp-prod-jump-btn {
+      appearance: none;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms ease, color 140ms ease, background 140ms ease;
     }
-    .prod-media {
-      position: relative;
-      height: 200px;
-      overflow: hidden;
-      background: var(--light-gray);
+    .vp-prod-jump-btn:hover,
+    .vp-prod-jump-btn.is-active {
+      color: #ffffff;
+      border-color: #0f766e;
+      background: #0f766e;
+      transform: translateY(-1px);
     }
-    .prod-media img, .prod-media video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transform-origin: center center;
-      animation: prodSlowDrift 18s ease-in-out infinite;
+    #products .prod-grid {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 44px !important;
+      max-width: 1080px !important;
+      width: 100% !important;
+      margin: 32px auto 0 !important;
+      padding-bottom: 36px !important;
+      position: relative !important;
+      counter-reset: vp-prod-num;
     }
-    .prod-card:hover .prod-media img, .prod-card:hover .prod-media video {
-      animation-play-state: paused;
-      transition: transform 0.6s ease;
-      transform: scale(1.1);
+    #products .prod-grid .prod-card {
+      counter-increment: vp-prod-num;
+      position: sticky !important;
+      top: calc(104px + var(--vp-stack-i, 0) * 18px) !important;
+      z-index: calc(10 + var(--vp-stack-i, 0)) !important;
+      width: 100% !important;
+      max-width: 1080px !important;
+      height: auto !important;
+      min-height: 296px !important;
+      padding: 28px 34px !important;
+      box-sizing: border-box !important;
+      display: grid !important;
+      grid-template-columns: 1fr 390px !important;
+      gap: 36px !important;
+      align-items: center !important;
+      border-radius: 26px !important;
+      overflow: hidden !important;
+      text-decoration: none !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.90) 0%, rgba(248, 250, 252, 0.78) 100%) !important;
+      backdrop-filter: blur(32px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+      border-left: 1.5px solid rgba(255, 255, 255, 0.90) !important;
+      box-shadow:
+        0 20px 48px rgba(15, 23, 42, 0.09),
+        0 4px 14px rgba(15, 23, 42, 0.04),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px rgba(15, 23, 42, 0.03) !important;
+      transform-origin: center top !important;
+      transform: translate3d(0, 0, 0) scale(var(--vp-card-scale, 1)) !important;
+      opacity: var(--vp-card-opacity, 1) !important;
+      will-change: transform, opacity;
+      transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1) !important;
     }
-    @keyframes prodSlowDrift {
-      0%   { transform: scale(1) translate(0%, 0%); }
-      50%  { transform: scale(1.09) translate(-1.5%, -1.5%); }
-      100% { transform: scale(1) translate(0%, 0%); }
+    #products .prod-grid .prod-card:hover {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.86) 100%) !important;
+      border-color: rgba(13, 148, 136, 0.45) !important;
+      border-top-color: rgba(255, 255, 255, 1) !important;
+      box-shadow:
+        0 26px 58px rgba(15, 23, 42, 0.13),
+        0 6px 18px rgba(13, 148, 136, 0.10),
+        inset 0 1.5px 1px rgba(255, 255, 255, 1) !important;
     }
-    @media (prefers-reduced-motion: reduce) {
-      .prod-media img, .prod-media video { animation: none; }
+    #products .prod-grid .prod-card .prod-body {
+      order: 1 !important;
+      background: transparent !important;
+      padding: 4px 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      align-self: stretch !important;
+      min-width: 0 !important;
     }
-    .prod-body {
-      padding: 24px 24px 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .prod-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 12px;
-    }
-    .prod-head h3 {
-      font-size: 17px;
+    #products .prod-grid .prod-card .prod-body::before {
+      content: "0" counter(vp-prod-num) "  ·  PRODUCT PORTFOLIO";
+      display: inline-block;
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 11px;
       font-weight: 700;
-      color: var(--dark);
-      margin: 0;
-      line-height: 1.3;
-    }
-    .prod-total {
-      flex: 0 0 auto;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--primary-red);
-      white-space: nowrap;
-    }
-    .prod-body p {
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--medium-gray);
-      margin: 0 0 20px;
-      flex: 1;
-    }
-    .prod-more {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--dark);
-      text-decoration: none;
-      transition: color 0.2s ease, gap 0.2s ease;
+      color: #0d9488;
+      margin-bottom: 10px;
     }
-    .prod-more:hover {
-      color: var(--primary-red);
-      gap: 12px;
+    #products .prod-grid .prod-card .prod-head {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 14px !important;
+      margin-bottom: 14px !important;
+    }
+    #products .prod-grid .prod-card .prod-head h3 {
+      font-family: 'Montserrat', 'Inter', -apple-system, sans-serif !important;
+      font-size: clamp(22px, 2.1vw, 28px) !important;
+      font-weight: 800 !important;
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+      margin: 0 !important;
+      line-height: 1.2 !important;
+      letter-spacing: -0.02em !important;
+    }
+    #products .prod-grid .prod-card .prod-total {
+      flex: 0 0 auto !important;
+      font-size: 12.5px !important;
+      font-weight: 700 !important;
+      color: #0f766e !important;
+      background: #f0fdfa !important;
+      border: 1px solid #99f6e4 !important;
+      padding: 4px 12px !important;
+      border-radius: 999px !important;
+      white-space: nowrap !important;
+    }
+    #products .prod-grid .prod-card .prod-body p {
+      font-size: 15px !important;
+      line-height: 1.68 !important;
+      color: #475569 !important;
+      margin: 0 0 24px !important;
+      max-width: 56ch !important;
+      flex: 1 0 auto !important;
+    }
+    #products .prod-grid .prod-card .prod-more {
+      display: inline-flex !important;
+      align-items: center !important;
+      align-self: flex-start !important;
+      gap: 10px !important;
+      padding: 10px 20px !important;
+      border-radius: 999px !important;
+      background: #f0fdfa !important;
+      border: 1px solid #5eead4 !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      letter-spacing: 1px !important;
+      text-transform: uppercase !important;
+      color: #0f766e !important;
+      text-decoration: none !important;
+      transition: background 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms ease, gap 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms ease !important;
+    }
+    #products .prod-grid .prod-card:hover .prod-more {
+      color: #ffffff !important;
+      background: #0f766e !important;
+      border-color: #0f766e !important;
+      gap: 14px !important;
+    }
+    #products .prod-grid .prod-card .prod-media {
+      order: 2 !important;
+      position: relative !important;
+      width: 100% !important;
+      height: 240px !important;
+      min-height: 240px !important;
+      max-height: 240px !important;
+      border-radius: 18px !important;
+      overflow: hidden !important;
+      background: #f1f5f9 !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08) !important;
+    }
+    #products .prod-grid .prod-card .prod-media img,
+    #products .prod-grid .prod-card:hover .prod-media img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block !important;
+      animation: none !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    /* 2. Global Exhibitions Section (iOS Light Frosted Glass) */
+    #globalEventsSection {
+      position: relative !important;
+      z-index: 5 !important;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(20, 184, 166, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(56, 189, 248, 0.09) 0%, transparent 45%),
+        #f8fafc !important;
+      border-top: 1px solid rgba(226, 232, 240, 0.8) !important;
+      padding: 76px 0 !important;
+    }
+    #globalEventsSection .vp-events-heading {
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+      text-shadow: none !important;
+      filter: none !important;
+    }
+    #globalEventsSection .vp-events-heading span {
+      color: #0f766e !important;
+      -webkit-text-fill-color: #0f766e !important;
+      text-shadow: none !important;
+      filter: none !important;
+    }
+    #globalEventsSection .vp-events-nav-btn {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06) !important;
+    }
+    #globalEventsSection .vp-events-nav-btn:hover {
+      background: #0f766e !important;
+      border-color: #0f766e !important;
+      color: #ffffff !important;
+    }
+    #globalEventsSection .vp-glass-event-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.58) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+      border-radius: 22px !important;
+      box-shadow:
+        0 14px 32px rgba(15, 23, 42, 0.07),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95) !important;
+      backdrop-filter: blur(26px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+    }
+    #globalEventsSection .vp-glass-event-card:hover {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.72) 100%) !important;
+      border-color: rgba(13, 148, 136, 0.45) !important;
+      box-shadow:
+        0 20px 42px rgba(15, 23, 42, 0.11),
+        inset 0 1.5px 1px rgba(255, 255, 255, 1) !important;
+    }
+    #globalEventsSection .vp-glass-event-title {
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+    }
+    #globalEventsSection .vp-glass-event-date {
+      color: #0f766e !important;
+      font-weight: 600 !important;
+    }
+    #globalEventsSection .vp-glass-event-venue,
+    #globalEventsSection .vp-glass-booth {
+      color: #475569 !important;
+    }
+    #globalEventsSection .vp-glass-booth strong {
+      color: #0f766e !important;
+      background: #f0fdfa !important;
+      border: 1px solid #99f6e4 !important;
+    }
+
+    /* Hide overlay corner tags on Exhibition & News card thumbnails */
+    .vp-glass-tag,
+    .news-card-kicker {
+      display: none !important;
+    }
+
+    /* 3. News & Events Section (iOS Light Frosted Glass) */
+    #news-events {
+      position: relative !important;
+      z-index: 5 !important;
+      background:
+        radial-gradient(circle at 75% 25%, rgba(20, 184, 166, 0.08) 0%, transparent 45%),
+        #ffffff !important;
+      border-top: 1px solid rgba(226, 232, 240, 0.8) !important;
+    }
+    #news-events .section-title,
+    #news-events .section-title .title-label,
+    #news-events h2,
+    #news-events h2 span {
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+      text-shadow: none !important;
+      filter: none !important;
+    }
+    #news-events h2 span {
+      color: #0f766e !important;
+      -webkit-text-fill-color: #0f766e !important;
+    }
+    #news-events .section-desc {
+      color: #475569 !important;
+    }
+    #news-events .news-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(248, 250, 252, 0.62) 100%) !important;
+      border: 1px solid rgba(226, 232, 240, 0.85) !important;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+      border-radius: 22px !important;
+      box-shadow:
+        0 14px 32px rgba(15, 23, 42, 0.06),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95) !important;
+      backdrop-filter: blur(26px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+    }
+    #news-events .news-card:hover {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.76) 100%) !important;
+      border-color: rgba(13, 148, 136, 0.45) !important;
+      box-shadow:
+        0 20px 42px rgba(15, 23, 42, 0.10),
+        inset 0 1.5px 1px rgba(255, 255, 255, 1) !important;
+    }
+    #news-events .news-card h3,
+    #news-events .news-card-title {
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+    }
+    #news-events .news-card-date,
+    #news-events .news-card-meta,
+    #news-events .news-card p {
+      color: #475569 !important;
+    }
+
+    /* 4. Moments of the Foundation Section (Light Slate) */
+    #foundation-moments {
+      position: relative !important;
+      z-index: 5 !important;
+      background: #f8fafc !important;
+      border-top: 1px solid #e2e8f0 !important;
+    }
+    #foundation-moments .founder-gallery-title,
+    #foundation-moments .founder-gallery-title span {
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+      text-shadow: none !important;
+      filter: none !important;
+    }
+    #foundation-moments .founder-gallery-sub {
+      color: #475569 !important;
+    }
+    #foundation-moments .fg-slide {
+      background: rgba(255, 255, 255, 0.82) !important;
+      backdrop-filter: blur(20px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+      border-radius: 18px !important;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    /* 5. Bottom CTA Banner (White Section with Deep Teal Executive Card Bookend) */
+    .cta-banner {
+      position: relative !important;
+      z-index: 5 !important;
+      background: #ffffff !important;
+      border-top: 1px solid #e2e8f0 !important;
+      padding: 72px 0 84px !important;
+    }
+    .cta-banner::before {
+      display: none !important;
+    }
+    .cta-banner .container {
+      background: linear-gradient(135deg, #0b3b32 0%, #0f172a 100%) !important;
+      border: 1px solid rgba(13, 148, 136, 0.35) !important;
+      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.16) !important;
+    }
+
+    @media (max-width: 960px) {
+      #products .prod-grid .prod-card {
+        grid-template-columns: 1fr 300px !important;
+        gap: 24px !important;
+        padding: 24px 26px !important;
+      }
+      #products .prod-grid .prod-card .prod-media {
+        height: 210px !important;
+        min-height: 210px !important;
+        max-height: 210px !important;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .vp-prod-jumpbar {
+        display: none;
+      }
+      #products {
+        background: linear-gradient(
+          180deg,
+          #000000 0px,
+          #18181b 40px,
+          #52525b 84px,
+          #a1a1aa 122px,
+          #e4e4e7 150px,
+          #ffffff 170px
+        ) !important;
+        padding: 185px 0 64px !important;
+      }
+      #products .prod-grid {
+        gap: 24px !important;
+      }
+      #products .prod-grid .prod-card {
+        position: relative !important;
+        top: auto !important;
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+        min-height: auto !important;
+        padding: 20px !important;
+        border-radius: 20px !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      #products .prod-grid .prod-card .prod-media {
+        order: 1 !important;
+        height: 190px !important;
+        min-height: 190px !important;
+        max-height: 190px !important;
+        border-radius: 14px !important;
+      }
+      #products .prod-grid .prod-card .prod-body {
+        order: 2 !important;
+        padding: 0 !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #products .prod-grid .prod-card {
+        transform: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+      }
     }
   </style>
 
@@ -1252,10 +1685,12 @@
         <p class="section-desc" style="text-align: center !important; margin: 0 auto !important; display: block !important; max-width: 680px !important;">From complex intermediates to finished APIs, we deliver quality products across therapeutic areas with world-class manufacturing capabilities.</p>
       </div>
 
+      <div class="vp-prod-jumpbar" id="vpProdJumpbar" aria-label="Jump to product category"></div>
+
       <div class="prod-grid">
         <!-- VP_PRODUCT_CARDS_START -->
         <a class="prod-card" href="apis.html#apis">
-          <div class="prod-media"><video autoplay loop muted playsinline poster="assets/products/api_motion.webp"><source src="assets/products/api_motion.mp4" type="video/mp4"><img src="assets/products/api_motion.webp" alt="APIs" loading="eager"></video></div>
+          <div class="prod-media"><img src="assets/products/api_motion.webp" alt="APIs" loading="eager"></div>
           <div class="prod-body">
             <div class="prod-head">
               <h3>APIs</h3>
@@ -1266,7 +1701,7 @@
           </div>
         </a>
         <a class="prod-card" href="under-development.html#under-development">
-          <div class="prod-media"><video autoplay loop muted playsinline poster="assets/products/pipeline_motion.webp"><source src="assets/products/pipeline_motion.mp4" type="video/mp4"><img src="assets/products/pipeline_motion.webp" alt="Under Development APIs" loading="eager"></video></div>
+          <div class="prod-media"><img src="assets/products/pipeline_motion.webp" alt="Under Development APIs" loading="eager"></div>
           <div class="prod-body">
             <div class="prod-head">
               <h3>Under Development APIs</h3>
@@ -1277,7 +1712,7 @@
           </div>
         </a>
         <a class="prod-card" href="intermediates.html#intermediates">
-          <div class="prod-media"><video autoplay loop muted playsinline poster="assets/products/intermediates_motion.webp"><source src="assets/products/intermediates_motion.mp4" type="video/mp4"><img src="assets/products/intermediates_motion.webp" alt="Intermediates" loading="eager"></video></div>
+          <div class="prod-media"><img src="assets/products/intermediates_motion.webp" alt="Intermediates" loading="eager"></div>
           <div class="prod-body">
             <div class="prod-head">
               <h3>Intermediates</h3>
@@ -1288,7 +1723,7 @@
           </div>
         </a>
         <a class="prod-card" href="under-development.html#under-development">
-          <div class="prod-media"><video autoplay loop muted playsinline poster="assets/products/intermediates_motion.webp"><source src="assets/products/intermediates_motion.mp4" type="video/mp4"><img src="assets/products/intermediates_motion.webp" alt="Under Development Intermediates" loading="eager"></video></div>
+          <div class="prod-media"><img src="assets/products/intermediates_motion.webp" alt="Under Development Intermediates" loading="eager"></div>
           <div class="prod-body">
             <div class="prod-head">
               <h3>Under Development Intermediates</h3>
@@ -1299,7 +1734,7 @@
           </div>
         </a>
         <a class="prod-card" href="piperidone-derivatives.html#piperidone">
-          <div class="prod-media"><video autoplay loop muted playsinline poster="assets/products/piperidone_motion.webp"><source src="assets/products/piperidone_motion.mp4" type="video/mp4"><img src="assets/products/piperidone_motion.webp" alt="Piperidone & Piperidine Derivatives" loading="eager"></video></div>
+          <div class="prod-media"><img src="assets/products/piperidone_motion.webp" alt="Piperidone & Piperidine Derivatives" loading="eager"></div>
           <div class="prod-body">
             <div class="prod-head">
               <h3>Piperidone & Piperidine Derivatives</h3>
@@ -1310,7 +1745,7 @@
           </div>
         </a>
         <a class="prod-card" href="pellets.html#pellets">
-          <div class="prod-media"><video autoplay loop muted playsinline poster="assets/products/pellets_motion.webp"><source src="assets/products/pellets_motion.mp4" type="video/mp4"><img src="assets/products/pellets_motion.webp" alt="Pellets & MUPS" loading="eager"></video></div>
+          <div class="prod-media"><img src="assets/products/pellets_motion.webp" alt="Pellets & MUPS" loading="eager"></div>
           <div class="prod-body">
             <div class="prod-head">
               <h3>Pellets & MUPS</h3>
@@ -1321,7 +1756,7 @@
           </div>
         </a>
         <a class="prod-card" href="cmo-cdmo.html#cmo-cdmo">
-          <div class="prod-media"><video autoplay loop muted playsinline poster="assets/products/cdmo_motion.webp"><source src="assets/products/cdmo_motion.mp4" type="video/mp4"><img src="assets/products/cdmo_motion.webp" alt="CMO / CDMO" loading="eager"></video></div>
+          <div class="prod-media"><img src="assets/products/cdmo_motion.webp" alt="CMO / CDMO" loading="eager"></div>
           <div class="prod-body">
             <div class="prod-head">
               <h3>CMO / CDMO</h3>
@@ -3610,5 +4045,102 @@ let loopWidth = 0;
   })();
 </script>
   <script src="assets/js/sustainability-gate.js" defer></script>
+  <script id="vp-prod-stack-script">
+    (function() {
+      var grid = document.querySelector('#products .prod-grid');
+      if (!grid) return;
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.prod-card'));
+      if (!cards.length) return;
+
+      var jumpbar = document.getElementById('vpProdJumpbar');
+      var jumpBtns = [];
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var mobileQuery = window.matchMedia('(max-width: 767px)');
+
+      cards.forEach(function(card, idx) {
+        card.style.setProperty('--vp-stack-i', idx);
+        if (jumpbar) {
+          var h3 = card.querySelector('.prod-head h3');
+          var label = h3 ? h3.textContent.trim() : ('Category ' + (idx + 1));
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'vp-prod-jump-btn' + (idx === 0 ? ' is-active' : '');
+          btn.textContent = label;
+          btn.addEventListener('click', function() {
+            var targetTop = getNaturalCardTop(idx) - (104 + idx * 18) + 2;
+            window.scrollTo({
+              top: Math.max(0, targetTop),
+              behavior: reduceMotion.matches ? 'auto' : 'smooth'
+            });
+          });
+          jumpbar.appendChild(btn);
+          jumpBtns.push(btn);
+        }
+      });
+
+      function getNaturalCardTop(targetIdx) {
+        var gridTop = grid.getBoundingClientRect().top + window.scrollY;
+        var gap = parseFloat(window.getComputedStyle(grid).rowGap || window.getComputedStyle(grid).gap || '44') || 44;
+        var offset = 0;
+        for (var i = 0; i < targetIdx; i++) {
+          offset += cards[i].offsetHeight + gap;
+        }
+        return gridTop + offset;
+      }
+
+      var rafId = null;
+      function updateStack() {
+        rafId = null;
+        if (reduceMotion.matches || mobileQuery.matches) {
+          cards.forEach(function(card) {
+            card.style.removeProperty('--vp-card-scale');
+            card.style.removeProperty('--vp-card-opacity');
+          });
+          return;
+        }
+
+        var activeIdx = 0;
+        for (var i = 0; i < cards.length; i++) {
+          var rect = cards[i].getBoundingClientRect();
+          var stickyTop = 104 + i * 18;
+          if (rect.top <= stickyTop + 40) {
+            activeIdx = i;
+          }
+
+          if (i < cards.length - 1) {
+            var nextRect = cards[i + 1].getBoundingClientRect();
+            var nextStickyTop = 104 + (i + 1) * 18;
+            var cardH = Math.max(220, cards[i].offsetHeight);
+            var dist = nextRect.top - nextStickyTop;
+            var progress = 1 - Math.min(1, Math.max(0, dist / cardH));
+            var scale = 1 - progress * 0.075;
+            var opacity = 1 - progress * 0.38;
+            cards[i].style.setProperty('--vp-card-scale', scale.toFixed(4));
+            cards[i].style.setProperty('--vp-card-opacity', opacity.toFixed(3));
+          } else {
+            cards[i].style.setProperty('--vp-card-scale', '1');
+            cards[i].style.setProperty('--vp-card-opacity', '1');
+          }
+        }
+
+        for (var j = 0; j < jumpBtns.length; j++) {
+          if (j === activeIdx) jumpBtns[j].classList.add('is-active');
+          else jumpBtns[j].classList.remove('is-active');
+        }
+      }
+
+      function onScrollOrResize() {
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(updateStack);
+        }
+      }
+
+      window.addEventListener('scroll', onScrollOrResize, { passive: true });
+      window.addEventListener('resize', onScrollOrResize, { passive: true });
+      if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onScrollOrResize);
+      if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onScrollOrResize);
+      updateStack();
+    })();
+  </script>
 </body>
 </html>
