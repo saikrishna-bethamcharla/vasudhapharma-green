@@ -221,7 +221,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $cleanSrc = ltrim($cleanSrc, '/');
     $baseName = basename($cleanSrc);
 
-    if ($cleanSrc === '' || str_contains($cleanSrc, '..')) {
+    if ($cleanSrc === '' || strpos($cleanSrc, '..') !== false) {
       $err = 'Invalid image path.';
     } else {
       $origCount = count($gal['seva'][$sevaKey]);
@@ -292,7 +292,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $cleanSrc = ltrim($cleanSrc, '/');
     $baseName = basename($cleanSrc);
 
-    if ($cleanSrc === '' || str_contains($cleanSrc, '..')) {
+    if ($cleanSrc === '' || strpos($cleanSrc, '..') !== false) {
       $err = 'Invalid image path.';
     } else {
       $origCount = count($gal[$which]);

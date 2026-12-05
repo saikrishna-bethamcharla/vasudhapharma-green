@@ -59,7 +59,7 @@ function staff_sync_directors_to_html($data, $siteRoot) {
         $boardGridHtml = '      <div class="board-grid">' . "\n";
         foreach ($featured as $d) {
           $p = trim($d['photo'] ?? '');
-          if ($p && !str_starts_with($p, 'http') && !str_contains($p, '?')) {
+          if ($p && strpos($p, 'http') !== 0 && strpos($p, '?') === false) {
             $p .= $cacheBust;
           }
           $pEsc = htmlspecialchars($p);
@@ -125,7 +125,7 @@ function staff_sync_directors_to_html($data, $siteRoot) {
         $des = htmlspecialchars($m['designation'] ?? '');
         $desc = trim($m['description'] ?? '');
         $photo = trim($m['photo'] ?? '');
-        if ($photo && !str_starts_with($photo, 'http') && !str_contains($photo, '?')) {
+        if ($photo && strpos($photo, 'http') !== 0 && strpos($photo, '?') === false) {
           $photoUrl = htmlspecialchars($photo . $cacheBust);
         } else {
           $photoUrl = htmlspecialchars($photo);
@@ -858,7 +858,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $err = 'Executive record not found.';
     } else {
       $oldPhoto = trim($directorsData['management'][$foundIdx]['photo'] ?? '');
-      if ($oldPhoto && str_starts_with($oldPhoto, 'assets/directors/')) {
+      if ($oldPhoto && strpos($oldPhoto, 'assets/directors/') === 0) {
         $oldFile = $siteRoot . '/' . $oldPhoto;
         if (is_file($oldFile)) @unlink($oldFile);
       }
