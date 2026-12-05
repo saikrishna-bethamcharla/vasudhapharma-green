@@ -1615,17 +1615,14 @@ foreach ($data['items'] as $it) {
           <div style="display:flex; gap:14px; align-items:center; margin-top:8px;">
             <img id="editCardImgPreview" src="" alt="Preview" style="width:90px; height:60px; object-fit:cover; border-radius:6px; border:1px solid #CBD5E1; background:#fff;">
             <div style="flex:1;">
-              <span style="font-size:11px; font-weight:600; color:#475569; display:block; margin-bottom:3px;">Upload replacement file:</span>
+              <span style="font-size:11px; font-weight:600; color:#475569; display:block; margin-bottom:3px;">Upload replacement image:</span>
               <input type="file" name="card_image_file" accept="image/jpeg,image/png,image/webp,image/gif" style="font-size:12px; width:100%;">
             </div>
           </div>
-          <div style="margin-top:10px;">
-            <span style="font-size:11px; font-weight:600; color:#475569; display:block; margin-bottom:3px;">Or existing asset path:</span>
-            <input type="text" name="image_path" id="editCardImagePath" placeholder="e.g. assets/products/api_motion.jpg" style="width:100%; font-family:'JetBrains Mono', monospace; font-size:12px;">
-          </div>
+          <input type="hidden" name="image_path" id="editCardImagePath" value="">
         </div>
 
-        <div class="row" style="margin-bottom:14px;">
+        <div class="row" style="margin-bottom:16px;">
           <div>
             <label style="font-weight:700; font-size:12.5px; color:#1E293B;">Target Anchor / Link URL</label>
             <input type="text" name="link" id="editCardLink" placeholder="e.g. apis.html#apis" style="width:100%;">
@@ -1635,11 +1632,7 @@ foreach ($data['items'] as $it) {
             <input type="text" name="btn_text" id="editCardBtnText" placeholder="e.g. View APIs &rarr;" style="width:100%;">
           </div>
         </div>
-
-        <div style="margin-bottom:16px;">
-          <label style="font-weight:700; font-size:12px; color:#64748B;">Optional Video Loop URL / Path</label>
-          <input type="text" name="video_path" id="editCardVideoPath" placeholder="e.g. assets/products/api_motion.mp4" style="width:100%; font-family:'JetBrains Mono', monospace; font-size:11.5px;">
-        </div>
+        <input type="hidden" name="video_path" id="editCardVideoPath" value="">
 
         <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid #E2E8F0; padding-top:14px;">
           <button type="button" class="btn btn-ghost" onclick="closeEditCardModal()">Cancel</button>
@@ -1695,25 +1688,18 @@ foreach ($data['items'] as $it) {
         <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:14px; margin-bottom:14px;">
           <label style="font-weight:700; font-size:12.5px; color:#006039; display:flex; align-items:center; gap:6px; margin-top:0;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            Card Image File (Upload or Enter Path)
+            Card Image File
           </label>
           <div style="margin-top:8px;">
             <input type="file" name="card_image_file" accept="image/jpeg,image/png,image/webp,image/gif" style="font-size:12px; width:100%;">
           </div>
-          <div style="margin-top:10px;">
-            <input type="text" name="image_path" placeholder="Or enter existing path, e.g. assets/products/api_motion.jpg" style="width:100%; font-family:'JetBrains Mono', monospace; font-size:12px;">
-          </div>
+          <input type="hidden" name="image_path" value="">
         </div>
 
-        <div class="row" style="margin-bottom:14px;">
-          <div>
-            <label style="font-weight:700; font-size:12.5px; color:#1E293B;">Button / CTA Label</label>
-            <input type="text" name="btn_text" value="Read more &rarr;" style="width:100%;">
-          </div>
-          <div>
-            <label style="font-weight:700; font-size:12px; color:#64748B;">Optional Video Loop URL</label>
-            <input type="text" name="video_path" placeholder="e.g. assets/products/video.mp4" style="width:100%; font-family:'JetBrains Mono', monospace; font-size:11.5px;">
-          </div>
+        <div style="margin-bottom:14px;">
+          <label style="font-weight:700; font-size:12.5px; color:#1E293B;">Button / CTA Label</label>
+          <input type="text" name="btn_text" value="Read more &rarr;" style="width:100%;">
+          <input type="hidden" name="video_path" value="">
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid #E2E8F0; padding-top:14px;">
