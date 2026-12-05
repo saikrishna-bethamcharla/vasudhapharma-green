@@ -1041,7 +1041,11 @@ require __DIR__ . '/includes/header.php';
     </div>
 
     <div id="directorsContainer">
-      <?php foreach ($directors as $idx => $d): 
+      <?php
+      $aboutUsLiveHtml = is_file($siteRoot . '/about-us.html') ? (string)@file_get_contents($siteRoot . '/about-us.html') : '';
+      foreach ($directors as $idx => $d):
+        $rawName = trim($d['name'] ?? '');
+        $isActuallyLive = (!$aboutUsLiveHtml || $rawName === '' || stripos($aboutUsLiveHtml, $rawName) !== false || stripos($aboutUsLiveHtml, htmlspecialchars($rawName, ENT_QUOTES, 'UTF-8')) !== false);
         $id = htmlspecialchars($d['id'] ?? '');
         $name = htmlspecialchars($d['name'] ?? '');
         $des = htmlspecialchars($d['designation'] ?? '');
@@ -1079,23 +1083,18 @@ require __DIR__ . '/includes/header.php';
                   <span class="badge" style="background:#FEF3C7; color:#92400E; padding:3px 9px; border-radius:12px; font-size:11px; font-weight:800; border:1px solid #FDE68A;">
                     🔒 Archived &bull; Hidden from Website
                   </span>
-                <?php else: ?>
-                  <span class="badge" style="background:#DCFCE7; color:#15803D; padding:3px 9px; border-radius:12px; font-size:11px; font-weight:700; border:1px solid #BBF7D0;">
+                <?php elseif ($isActuallyLive): ?>
+                  <span class="badge" style="background:#DCFCE7; color:#15803D; padding:3px 9px; border-radius:12px; font-size:11px; font-weight:700; border:1px solid #BBF7D0;" title="Verified present in live about-us.html">
                     ✓ Live on Website
+                  </span>
+                <?php else: ?>
+                  <span class="badge" style="background:#FEF2F2; color:#B91C1C; padding:3px 9px; border-radius:12px; font-size:11px; font-weight:700; border:1px solid #FECACA;" title="Active in registry but not yet found in about-us.html — click Sync All Pages">
+                    ⚠️ Pending Sync
                   </span>
                 <?php endif; ?>
                 <span class="badge" style="background:#E0F2FE; color:#0369A1; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600;">
                   <?php echo $catLbl; ?>
                 </span>
-                <?php if (!empty($d['photo'])): ?>
-                  <span class="badge" style="background:#DCFCE7; color:#15803D; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600;">
-                    📷 Photo Card
-                  </span>
-                <?php else: ?>
-                  <span class="badge" style="background:#F1F5F9; color:#64748B; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600;">
-                    📄 Text List
-                  </span>
-                <?php endif; ?>
                 <?php if ($isInd): ?>
                   <span class="badge" style="background:#F3E8FF; color:#6B21A8; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600;">
                     Independent
@@ -1277,27 +1276,26 @@ require __DIR__ . '/includes/header.php';
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span style="font-size:11px; font-weight:700; color:#64748B; background:#F1F5F9; padding:2px 7px; border-radius:4px;">#<?php echo $order; ?> &bull; <?php echo $id; ?></span>
                 <h4 style="margin:0; font-size:16px; color:#0F172A; font-weight:700;"><?php echo $name; ?></h4>
+                <?php
+                  $rawMgmtName = trim($m['name'] ?? '');
+                  $isMgmtLive = (!$aboutUsLiveHtml || $rawMgmtName === '' || stripos($aboutUsLiveHtml, $rawMgmtName) !== false || stripos($aboutUsLiveHtml, htmlspecialchars($rawMgmtName, ENT_QUOTES, 'UTF-8')) !== false);
+                ?>
                 <?php if ($isArchived): ?>
                   <span class="badge" style="background:#FEF3C7; color:#92400E; padding:3px 9px; border-radius:12px; font-size:11px; font-weight:800; border:1px solid #FDE68A;">
                     🔒 Archived &bull; Hidden from Website
                   </span>
-                <?php else: ?>
-                  <span class="badge" style="background:#DCFCE7; color:#15803D; padding:3px 9px; border-radius:12px; font-size:11px; font-weight:700; border:1px solid #BBF7D0;">
+                <?php elseif ($isMgmtLive): ?>
+                  <span class="badge" style="background:#DCFCE7; color:#15803D; padding:3px 9px; border-radius:12px; font-size:11px; font-weight:700; border:1px solid #BBF7D0;" title="Verified present in live about-us.html">
                     ✓ Live on Website
+                  </span>
+                <?php else: ?>
+                  <span class="badge" style="background:#FEF2F2; color:#B91C1C; padding:3px 9px; border-radius:12px; font-size:11px; font-weight:700; border:1px solid #FECACA;" title="Active in registry but not yet found in about-us.html — click Sync All Pages">
+                    ⚠️ Pending Sync
                   </span>
                 <?php endif; ?>
                 <span class="badge" style="background:#ECFDF5; color:#065F46; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600;">
                   Senior Management
                 </span>
-                <?php if (!empty($m['photo'])): ?>
-                  <span class="badge" style="background:#DCFCE7; color:#15803D; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600;">
-                    📷 Photo Attached
-                  </span>
-                <?php else: ?>
-                  <span class="badge" style="background:#F1F5F9; color:#64748B; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600;">
-                    📄 Text Listing
-                  </span>
-                <?php endif; ?>
               </div>
               <div style="font-weight:600; font-size:13px; color:#0E8F6C; margin:3px 0 6px;">
                 <?php echo $des; ?>
