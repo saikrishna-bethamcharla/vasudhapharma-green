@@ -1627,7 +1627,7 @@
   // Dynamic Catalog & Jobs Hydration from Website Staff Portal Data
   function hydrateLiveCatalog() {
     try {
-      const mUrl = BASE_PREFIX + 'staff/data/marketing.json?v=' + Date.now();
+      const mUrl = BASE_PREFIX + 'marketing.json?v=' + Date.now();
       fetch(mUrl)
         .then(res => {
           if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1689,7 +1689,7 @@
     } catch (e) {}
 
     try {
-      const jUrl = BASE_PREFIX + 'staff/data/jobs.json?v=' + Date.now();
+      const jUrl = BASE_PREFIX + 'jobs.json?v=' + Date.now();
       fetch(jUrl)
         .then(res => {
           if (!res.ok) throw new Error('HTTP ' + res.status);
