@@ -1622,16 +1622,11 @@ foreach ($data['items'] as $it) {
           <input type="hidden" name="image_path" id="editCardImagePath" value="">
         </div>
 
-        <div class="row" style="margin-bottom:16px;">
-          <div>
-            <label style="font-weight:700; font-size:12.5px; color:#1E293B;">Target Anchor / Link URL</label>
-            <input type="text" name="link" id="editCardLink" placeholder="e.g. apis.html#apis" style="width:100%;">
-          </div>
-          <div>
-            <label style="font-weight:700; font-size:12.5px; color:#1E293B;">Button / CTA Label</label>
-            <input type="text" name="btn_text" id="editCardBtnText" placeholder="e.g. View APIs &rarr;" style="width:100%;">
-          </div>
+        <div style="margin-bottom:16px;">
+          <label style="font-weight:700; font-size:12.5px; color:#1E293B;">Button / CTA Label</label>
+          <input type="text" name="btn_text" id="editCardBtnText" placeholder="e.g. View APIs &rarr;" style="width:100%;">
         </div>
+        <input type="hidden" name="link" id="editCardLink" value="">
         <input type="hidden" name="video_path" id="editCardVideoPath" value="">
 
         <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid #E2E8F0; padding-top:14px;">
@@ -1668,15 +1663,10 @@ foreach ($data['items'] as $it) {
           </div>
         </div>
 
-        <div class="row" style="margin-bottom:12px;">
-          <div>
-            <label style="font-weight:700; font-size:12.5px; color:#1E293B;">Total Count / Badge (optional)</label>
-            <input type="text" name="total" placeholder="e.g. Total: 20" style="width:100%;">
-          </div>
-          <div>
-            <label style="font-weight:700; font-size:12.5px; color:#1E293B;">Target Anchor / Link URL</label>
-            <input type="text" name="link" placeholder="e.g. custom-synthesis.html" style="width:100%;">
-          </div>
+        <div style="margin-bottom:12px;">
+          <label style="font-weight:700; font-size:12.5px; color:#1E293B;">Total Count / Badge (optional)</label>
+          <input type="text" name="total" placeholder="e.g. Total: 20" style="width:100%;">
+          <input type="hidden" name="link" value="products.html">
         </div>
 
         <div style="margin-bottom:12px;">
