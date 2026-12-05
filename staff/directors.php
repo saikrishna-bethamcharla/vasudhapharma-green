@@ -1530,11 +1530,6 @@ require __DIR__ . '/includes/header.php';
               <button type="button" id="edit_btn_delete_photo" onclick="toggleDeletePhoto('edit')" class="btn" style="background:#FEE2E2; color:#DC2626; border:1px solid #FCA5A5; font-size:12px; font-weight:700; padding:6px 12px; border-radius:6px; display:inline-flex; align-items:center; gap:5px; cursor:pointer;" title="Delete this portrait photo">
                 🗑️ Delete Photo
               </button>
-
-              <!-- Instant Delete Button -->
-              <button type="button" id="edit_btn_delete_photo_now" onclick="deletePhotoNow('director')" class="btn" style="background:#EF4444; color:#FFFFFF; border:none; font-size:11.5px; font-weight:700; padding:6px 10px; border-radius:6px; display:none; align-items:center; gap:4px; cursor:pointer;" title="Permanently delete photo immediately without updating other fields">
-                ⚡ Delete Photo Now
-              </button>
             </div>
 
             <input type="hidden" id="edit_remove_photo" name="remove_photo" value="0">
@@ -1742,11 +1737,6 @@ require __DIR__ . '/includes/header.php';
               <!-- Red Delete Photo Toggle Button -->
               <button type="button" id="edit_mgmt_btn_delete_photo" onclick="toggleDeletePhoto('edit_mgmt')" class="btn" style="background:#FEE2E2; color:#DC2626; border:1px solid #FCA5A5; font-size:12px; font-weight:700; padding:6px 12px; border-radius:6px; display:inline-flex; align-items:center; gap:5px; cursor:pointer;" title="Delete this portrait photo">
                 🗑️ Delete Photo
-              </button>
-
-              <!-- Instant Delete Button -->
-              <button type="button" id="edit_mgmt_btn_delete_photo_now" onclick="deletePhotoNow('management')" class="btn" style="background:#EF4444; color:#FFFFFF; border:none; font-size:11.5px; font-weight:700; padding:6px 10px; border-radius:6px; display:none; align-items:center; gap:4px; cursor:pointer;" title="Permanently delete photo immediately without updating other fields">
-                ⚡ Delete Photo Now
               </button>
             </div>
 
