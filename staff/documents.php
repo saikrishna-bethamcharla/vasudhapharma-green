@@ -890,8 +890,16 @@ foreach ($docsData['documents'] as $d) {
       <p style="margin:0 0 12px; font-size:13px; color:#065F46; line-height:1.5;">
         The website navigation button always displays <strong>Sustainability Report</strong> in the header and <strong>Sustainability</strong> in the footer. Uploading a new PDF document here immediately updates the file linked to that button across the entire website.
       </p>
+      <?php
+        $sustainFile = trim($primarySustain['file'] ?? '');
+        $sustainHasRealFile = ($sustainFile !== '' && $sustainFile[0] !== '#' && is_file(dirname(__DIR__) . '/' . ltrim($sustainFile, '/')));
+      ?>
       <div style="background:#FFFFFF; border:1px solid #A7F3D0; border-radius:8px; padding:10px 14px; display:inline-flex; flex-direction:column; gap:4px; font-size:12px; color:#065F46;">
-        <div><strong>Current Document:</strong> <code><?php echo htmlspecialchars($primarySustain['file'] ?? 'assets/Vasudha_Sustainability_Report_2024-25.pdf'); ?></code></div>
+        <?php if ($sustainHasRealFile): ?>
+          <div><strong>Current Document:</strong> <code><?php echo htmlspecialchars($sustainFile); ?></code></div>
+        <?php else: ?>
+          <div><strong>Current Delivery:</strong> Request-Gated Website Modal (<code>cro@vasudhapharma.com</code>)</div>
+        <?php endif; ?>
         <div style="display:flex; gap:12px; color:#047857; font-size:11.5px;">
           <span>Size: <strong><?php echo htmlspecialchars($primarySustain['file_size_formatted'] ?? '7.67 MB'); ?></strong></span>
           <span>&bull;</span>
@@ -919,9 +927,15 @@ foreach ($docsData['documents'] as $d) {
           <button type="submit" class="btn btn-primary" style="font-size:12.5px; flex:1; justify-content:center; background:#0E8F6C;">
             ⚡ Upload &amp; Update Document
           </button>
-          <a href="../<?php echo htmlspecialchars($primarySustain['file'] ?? 'assets/Vasudha_Sustainability_Report_2024-25.pdf'); ?>" target="_blank" rel="noopener" class="btn btn-ghost" style="font-size:12px; padding:6px 12px; border:1px solid #CBD5E1;" title="View current file">
-            View Current
-          </a>
+          <?php if ($sustainHasRealFile): ?>
+            <a href="../<?php echo htmlspecialchars($sustainFile); ?>" target="_blank" rel="noopener" class="btn btn-ghost" style="font-size:12px; padding:6px 12px; border:1px solid #CBD5E1;" title="View current PDF file">
+              View Current
+            </a>
+          <?php else: ?>
+            <span class="btn btn-ghost" style="font-size:12px; padding:6px 12px; border:1px solid #CBD5E1; color:#64748B; background:#F8FAFC; cursor:default;" title="Direct PDF download is disabled on the public site. Visitors submit a request form to cro@vasudhapharma.com.">
+              Request-Gated
+            </span>
+          <?php endif; ?>
         </div>
       </form>
     </div>
@@ -1060,9 +1074,15 @@ foreach ($docsData['documents'] as $d) {
               <a href="#quickSustain" class="btn btn-ghost" style="padding:5px 9px; font-size:12px; color:#0E8F6C; font-weight:700; border:1px solid #A7F3D0; background:#F0FDF4;" title="Update linked PDF file for website button">
                 ⚡ Update PDF
               </a>
-              <a href="../<?php echo htmlspecialchars($d['file']); ?>" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:5px 9px; font-size:12px;" title="View published PDF">
-                View
-              </a>
+              <?php
+                $rowFile = trim($d['file'] ?? '');
+                $rowHasRealFile = ($rowFile !== '' && $rowFile[0] !== '#' && is_file(dirname(__DIR__) . '/' . ltrim($rowFile, '/')));
+              ?>
+              <?php if ($rowHasRealFile): ?>
+                <a href="../<?php echo htmlspecialchars($rowFile); ?>" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:5px 9px; font-size:12px;" title="View published PDF">
+                  View
+                </a>
+              <?php endif; ?>
               <span style="font-size:11px; padding:4px 8px; background:#E2E8F0; color:#475569; border-radius:4px; font-weight:600;" title="Permanently linked to header button">
                 Button Linked
               </span>
@@ -1075,9 +1095,15 @@ foreach ($docsData['documents'] as $d) {
               <a href="documents.php?edit=<?php echo urlencode($d['id']); ?>#editDocForm" class="btn btn-ghost" style="padding:5px 9px; font-size:12px;" title="Edit website field name, title, year, or replace PDF">
                 Edit / Rename
               </a>
-              <a href="../<?php echo htmlspecialchars($d['file']); ?>" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:5px 9px; font-size:12px;" title="View published PDF">
-                View
-              </a>
+              <?php
+                $rowFile = trim($d['file'] ?? '');
+                $rowHasRealFile = ($rowFile !== '' && $rowFile[0] !== '#' && is_file(dirname(__DIR__) . '/' . ltrim($rowFile, '/')));
+              ?>
+              <?php if ($rowHasRealFile): ?>
+                <a href="../<?php echo htmlspecialchars($rowFile); ?>" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:5px 9px; font-size:12px;" title="View published PDF">
+                  View
+                </a>
+              <?php endif; ?>
               <form method="post" onsubmit="return confirm('Remove document &quot;<?php echo htmlspecialchars($d['title'] ?? ''); ?>&quot; (<?php echo htmlspecialchars($d['year'] ?? ''); ?>) from the website?');" style="display:inline; margin:0;">
                 <?php echo staff_csrf_field(); ?>
                 <input type="hidden" name="action" value="delete">
