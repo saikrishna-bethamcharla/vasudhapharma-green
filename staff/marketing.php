@@ -881,8 +881,8 @@ foreach ($data['items'] as $it) {
       </div>
 
       <div style="margin-bottom:16px;">
-        <label style="font-size:12px; font-weight:700; color:#475569; text-transform:uppercase; letter-spacing:0.04em;">Technical Dossier / Campaign Scope</label>
-        <div id="modalDescription" style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:14px; font-size:13px; line-height:1.6; white-space:pre-wrap; max-height:200px; overflow-y:auto; color:#1E293B; font-family:monospace;"></div>
+        <label style="font-size:12px; font-weight:700; color:#475569; text-transform:uppercase; letter-spacing:0.04em; display:block; margin-bottom:6px;">Technical Dossier / Campaign Scope</label>
+        <div id="modalDescription" style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:14px; font-size:13px; line-height:1.55; max-height:290px; overflow-y:auto; color:#1E293B;"></div>
       </div>
 
       <div style="display:flex; justify-content:flex-end;">
@@ -949,7 +949,107 @@ foreach ($data['items'] as $it) {
     document.getElementById('modalPhone').textContent = lead.phone || 'Not provided';
     document.getElementById('modalProduct').textContent = lead.product || lead.productName || 'General Sourcing';
     document.getElementById('modalQty').textContent = lead.quantity || lead.qty || lead.quantityRequired || 'Not specified';
-    document.getElementById('modalDescription').textContent = lead.description || lead.message || 'No additional technical notes provided.';
+
+    var descEl = document.getElementById('modalDescription');
+    descEl.innerHTML = '';
+
+    function makeFieldBox(label, val, fullWidth) {
+      var box = document.createElement('div');
+      box.style.cssText = 'background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:8px 10px;' + (fullWidth ? 'grid-column:1 / -1;' : '');
+      var lbl = document.createElement('div');
+      lbl.style.cssText = 'font-size:10.5px; font-weight:700; color:#64748B; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:2px;';
+      lbl.textContent = label;
+      var v = document.createElement('div');
+      v.style.cssText = 'font-size:13px; font-weight:600; color:#0F172A; line-height:1.45;';
+      v.textContent = val;
+      box.appendChild(lbl);
+      box.appendChild(v);
+      return box;
+    }
+
+    var fieldsGrid = document.createElement('div');
+    fieldsGrid.style.cssText = 'display:grid; grid-template-columns:1fr 1fr; gap:8px;';
+
+    // Top-level structured metadata if not already in summary box
+    if (lead.category || lead.productCategory) fieldsGrid.appendChild(makeFieldBox('Category', lead.category || lead.productCategory));
+    if (lead.cas) fieldsGrid.appendChild(makeFieldBox('CAS Number', lead.cas));
+    if (lead.reg || lead.regulatoryStatus) fieldsGrid.appendChild(makeFieldBox('Regulatory / Grade', lead.reg || lead.regulatoryStatus));
+    if (lead.ther) fieldsGrid.appendChild(makeFieldBox('Therapeutic Area', lead.ther));
+    if (lead.country) fieldsGrid.appendChild(makeFieldBox('Country / Region', lead.country));
+    if (lead.designation) fieldsGrid.appendChild(makeFieldBox('Designation', lead.designation));
+
+    var rawText = String(lead.description || lead.message || '').trim();
+    var lines = rawText ? rawText.split(/\r?\n/) : [];
+    var extraParagraphs = [];
+    var parsedItems = [];
+
+    lines.forEach(function(line) {
+      var t = line.trim();
+      if (!t || /^===.*===$/.test(t) || /^CONSOLIDATED MULTI-PRODUCT RFQ/i.test(t)) return;
+      var numMatch = t.match(/^\d+\.\s+(.+)$/);
+      if (numMatch) {
+        parsedItems.push(numMatch[1]);
+        return;
+      }
+      var kvMatch = t.match(/^([A-Za-z0-9 &\/\-]{2,36}):\s+(.+)$/);
+      if (kvMatch) {
+        var key = kvMatch[1].trim();
+        var val = kvMatch[2].trim();
+        var isLong = val.length > 75 || /requirement|note|message|scope/i.test(key);
+        fieldsGrid.appendChild(makeFieldBox(key, val, isLong));
+      } else {
+        extraParagraphs.push(t);
+      }
+    });
+
+    if (fieldsGrid.children.length > 0) {
+      descEl.appendChild(fieldsGrid);
+    }
+
+    // Render multi-product items if present
+    var itemList = (Array.isArray(lead.items) && lead.items.length > 0) ? lead.items : null;
+    if (itemList || parsedItems.length > 0) {
+      var prodWrap = document.createElement('div');
+      prodWrap.style.cssText = 'margin-top:10px; border:1px solid #E2E8F0; border-radius:8px; overflow:hidden;';
+      var prodHead = document.createElement('div');
+      prodHead.style.cssText = 'background:#F1F5F9; padding:7px 10px; font-size:11px; font-weight:700; color:#334155; text-transform:uppercase; letter-spacing:0.04em;';
+      prodHead.textContent = 'Requested Products Breakdown';
+      prodWrap.appendChild(prodHead);
+      if (itemList) {
+        itemList.forEach(function(it) {
+          var row = document.createElement('div');
+          row.style.cssText = 'display:flex; justify-content:space-between; gap:10px; padding:7px 10px; border-top:1px solid #F1F5F9; font-size:12.5px;';
+          var left = document.createElement('span');
+          left.style.fontWeight = '600';
+          left.textContent = (it.name || 'Product') + (it.cas ? ' (CAS ' + it.cas + ')' : '');
+          var right = document.createElement('span');
+          right.style.cssText = 'color:#0A7356; font-weight:700; white-space:nowrap;';
+          right.textContent = it.qty || '';
+          row.appendChild(left);
+          row.appendChild(right);
+          prodWrap.appendChild(row);
+        });
+      } else {
+        parsedItems.forEach(function(txt) {
+          var row = document.createElement('div');
+          row.style.cssText = 'padding:7px 10px; border-top:1px solid #F1F5F9; font-size:12.5px; color:#0F172A;';
+          row.textContent = txt;
+          prodWrap.appendChild(row);
+        });
+      }
+      descEl.appendChild(prodWrap);
+    }
+
+    if (extraParagraphs.length > 0) {
+      var msgBox = document.createElement('div');
+      msgBox.style.cssText = (descEl.children.length > 0 ? 'margin-top:10px; ' : '') + 'background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:10px 12px; font-size:13px; color:#1E293B; line-height:1.55;';
+      msgBox.textContent = extraParagraphs.join(' ');
+      descEl.appendChild(msgBox);
+    }
+
+    if (descEl.children.length === 0) {
+      descEl.textContent = 'No additional technical notes provided.';
+    }
 
     document.getElementById('leadModalBackdrop').style.display = 'flex';
   }
