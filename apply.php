@@ -160,15 +160,24 @@ if (!empty($_FILES['cv']) && $_FILES['cv']['error'] === UPLOAD_ERR_OK) {
     }
 }
 
+$isGeneralApp = (
+    $jobId === '' ||
+    strtoupper($jobId) === 'GENERAL' ||
+    strtoupper($jobId) === 'TALENT' ||
+    stripos($job, 'general') !== false ||
+    strcasecmp($job, 'Pharmaceutical Candidate') === 0
+);
+
 // 4. Construct complete candidate record
 $appRecord = [
-    'id'              => $genId,
-    'date'            => date('d M Y, H:i'),
-    'name'            => $name,
-    'email'           => $email,
-    'phone'           => $phone,
-    'job_title'       => $job,
-    'job_id'          => $jobId,
+    'id'               => $genId,
+    'application_type' => $isGeneralApp ? 'general' : 'job',
+    'date'             => date('d M Y, H:i'),
+    'name'             => $name,
+    'email'            => $email,
+    'phone'            => $phone,
+    'job_title'        => $job,
+    'job_id'           => $jobId,
     'degree'          => $degree,
     'experience'      => $experience,
     'notice'          => $notice,

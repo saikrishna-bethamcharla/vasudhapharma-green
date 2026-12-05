@@ -13,9 +13,64 @@ $apps = staff_load_applications();
 $talentPool = staff_load_talent_pool();
 $jobsData = staff_load_jobs();
 $allJobs = $jobsData['jobs'] ?? [];
-$currentTab = ($_GET['tab'] ?? 'active') === 'talent' ? 'talent' : 'active';
+$tabParam = $_GET['tab'] ?? 'active';
+$currentTab = ($tabParam === 'general' || $tabParam === 'talent') ? 'general' : 'active';
 $msg = '';
 $err = '';
+
+function staff_is_general_application($app) {
+  $type = strtolower(trim($app['application_type'] ?? ($app['source'] ?? '')));
+  if ($type === 'general' || $type === 'talent') {
+    return true;
+  }
+  if ($type === 'job') {
+    return false;
+  }
+  $jid = strtoupper(trim($app['job_id'] ?? ''));
+  $jtitle = trim($app['job_title'] ?? '');
+  if ($jid === 'GENERAL' || $jid === 'TALENT') {
+    return true;
+  }
+  if ($jid === '' && ($jtitle === '' || stripos($jtitle, 'general') !== false || strcasecmp($jtitle, 'Pharmaceutical Candidate') === 0 || stripos($jtitle, 'talent') !== false)) {
+    return true;
+  }
+  return false;
+}
+
+function staff_partition_applications($apps, $talentPool) {
+  $jobApps = [];
+  $generalApps = [];
+  foreach ($apps as $a) {
+    if (staff_is_general_application($a)) {
+      $a['__origin'] = 'applications';
+      $generalApps[] = $a;
+    } else {
+      $jobApps[] = $a;
+    }
+  }
+  foreach ($talentPool as $t) {
+    $generalApps[] = [
+      '__origin'        => 'talent_pool',
+      'id'              => $t['id'] ?? '',
+      'date'            => $t['date'] ?? '',
+      'name'            => $t['name'] ?? 'Candidate',
+      'email'           => $t['email'] ?? '',
+      'phone'           => $t['phone'] ?? '',
+      'job_title'       => $t['domain'] ?? 'General Pharmaceutical',
+      'domain'          => $t['domain'] ?? 'General Pharmaceutical',
+      'degree'          => '',
+      'experience'      => $t['experience'] ?? 'Unspecified',
+      'notice'          => '',
+      'location'        => $t['location'] ?? 'Flexible',
+      'preferred_plant' => $t['location'] ?? 'Flexible',
+      'note'            => $t['summary'] ?? '',
+      'internal_notes'  => $t['notes'] ?? '',
+      'status'          => $t['status'] ?? 'Available',
+      'cv_path'         => $t['cv_path'] ?? null,
+    ];
+  }
+  return [$jobApps, $generalApps];
+}
 
 // Helper for stage metadata
 function get_stage_meta($step) {
@@ -46,30 +101,35 @@ function staff_csv_clean_row($row) {
   }, $row);
 }
 
+list($jobApps, $generalApps) = staff_partition_applications($apps, $talentPool);
+
 // 1. CSV Export Handlers
-if (isset($_GET['export']) && $_GET['export'] === 'talent_csv') {
-  staff_log_audit('talent_export_csv', 'Exported talent network candidate pool to CSV (' . count($talentPool) . ' profiles)', 'talent_pool.csv', 'Talent Community');
+if (isset($_GET['export']) && ($_GET['export'] === 'general_csv' || $_GET['export'] === 'talent_csv')) {
+  staff_log_audit('general_export_csv', 'Exported general applications to CSV (' . count($generalApps) . ' profiles)', 'general_applications.csv', 'General Applications');
   header('Content-Type: text/csv; charset=utf-8');
-  header('Content-Disposition: attachment; filename=vasudha_talent_network_' . date('Y-m-d') . '.csv');
+  header('Content-Disposition: attachment; filename=vasudha_general_applications_' . date('Y-m-d') . '.csv');
   $out = fopen('php://output', 'w');
   fputcsv($out, [
-    'Member ID', 'Registered Date', 'Full Name', 'Email', 'Phone',
-    'Primary Domain', 'Experience Level', 'Preferred Location', 'Status',
-    'Summary / Credentials', 'Internal HR Notes'
+    'Application ID', 'Submitted Date', 'Full Name', 'Email', 'Phone',
+    'Preferred Domain / Role', 'Qualification', 'Experience', 'Location / Preferred Plant',
+    'Status', 'Summary / Credentials', 'Internal HR Notes', 'Resume File Path'
   ]);
-  foreach ($talentPool as $t) {
+  foreach ($generalApps as $g) {
+    $gStatus = ($g['__origin'] ?? '') === 'applications' ? ($g['statusLabel'] ?? 'Profile Screening') : ($g['status'] ?? 'Available');
     fputcsv($out, staff_csv_clean_row([
-      $t['id'] ?? '',
-      $t['date'] ?? '',
-      $t['name'] ?? '',
-      $t['email'] ?? '',
-      $t['phone'] ?? '',
-      $t['domain'] ?? '',
-      $t['experience'] ?? '',
-      $t['location'] ?? '',
-      $t['status'] ?? 'Available',
-      $t['summary'] ?? '',
-      $t['notes'] ?? ''
+      $g['id'] ?? '',
+      $g['date'] ?? '',
+      $g['name'] ?? '',
+      $g['email'] ?? '',
+      $g['phone'] ?? '',
+      $g['job_title'] ?? ($g['domain'] ?? ''),
+      $g['degree'] ?? '',
+      $g['experience'] ?? '',
+      $g['location'] ?? '',
+      $gStatus,
+      $g['note'] ?? '',
+      $g['internal_notes'] ?? '',
+      $g['cv_path'] ?? ''
     ]));
   }
   fclose($out);
@@ -77,9 +137,9 @@ if (isset($_GET['export']) && $_GET['export'] === 'talent_csv') {
 }
 
 if (isset($_GET['export']) && $_GET['export'] === 'csv') {
-  staff_log_audit('candidate_export_csv', 'Exported active job candidate applications to CSV (' . count($apps) . ' applications)', 'candidates.csv', 'Candidate ATS');
+  staff_log_audit('candidate_export_csv', 'Exported job candidate applications to CSV (' . count($jobApps) . ' applications)', 'job_applications.csv', 'Candidate ATS');
   header('Content-Type: text/csv; charset=utf-8');
-  header('Content-Disposition: attachment; filename=vasudha_candidates_' . date('Y-m-d') . '.csv');
+  header('Content-Disposition: attachment; filename=vasudha_job_applications_' . date('Y-m-d') . '.csv');
   $out = fopen('php://output', 'w');
   fputcsv($out, [
     'Reference ID', 'Date Applied', 'Full Name', 'Email', 'Phone',
@@ -87,7 +147,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     'Current City', 'Preferred Plant', 'Pipeline Step', 'Status Label',
     'Reviewer Remarks (Public)', 'Private HR Notes', 'Star Rating', 'Last Updated', 'Resume File Path'
   ]);
-  foreach ($apps as $a) {
+  foreach ($jobApps as $a) {
     fputcsv($out, staff_csv_clean_row([
       $a['id'] ?? '',
       $a['date'] ?? '',
@@ -319,9 +379,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
 }
 
-// Stage counts calculation
+list($jobApps, $generalApps) = staff_partition_applications($apps, $talentPool);
+
+// Stage counts calculation (Job Applications only)
 $stageCounts = [
-  'all'       => count($apps),
+  'all'       => count($jobApps),
   'step1'     => 0,
   'step2'     => 0,
   'step3'     => 0,
@@ -331,7 +393,7 @@ $stageCounts = [
 
 // Requisitions index for filter dropdown
 $distinctJobs = [];
-foreach ($apps as $a) {
+foreach ($jobApps as $a) {
   $jid = trim($a['job_id'] ?? '');
   $jtitle = trim($a['job_title'] ?? '');
   $key = $jid ?: $jtitle;
@@ -367,9 +429,13 @@ require __DIR__ . '/includes/header.php';
   .badge-open { background: #DCFCE7; color: #15803D; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 11.5px; display: inline-flex; align-items: center; gap: 4px; }
   .badge-closed { background: #F1F5F9; color: #64748B; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 11.5px; display: inline-flex; align-items: center; gap: 4px; }
   
+  .desk-hero-banner.general-hero {
+    background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%) !important;
+  }
   .cand-card {
     background: #FFFFFF;
     border: 1px solid var(--sp-border);
+    border-left: 4px solid #0E8F6C;
     border-radius: 14px;
     padding: 22px 24px;
     margin-bottom: 18px;
@@ -380,6 +446,13 @@ require __DIR__ . '/includes/header.php';
   .cand-card:hover {
     border-color: #0E8F6C;
     box-shadow: 0 6px 20px rgba(14, 143, 108, 0.08);
+  }
+  .cand-card.general-card {
+    border-left: 4px solid #2563EB;
+  }
+  .cand-card.general-card:hover {
+    border-color: #2563EB;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.09);
   }
   .cand-header {
     display: flex;
@@ -494,37 +567,37 @@ require __DIR__ . '/includes/header.php';
 <?php endif; ?>
 
 <!-- Top Hub Hero -->
-<div class="desk-hero-banner">
+<div class="desk-hero-banner <?php echo $currentTab === 'general' ? 'general-hero' : ''; ?>">
   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; position:relative; z-index:1;">
     <div>
       <div style="text-transform:uppercase; font-size:11px; letter-spacing:0.1em; opacity:0.85; font-weight:700; margin-bottom:6px;">
         Talent Acquisition &bull; Careers Desk ATS Console
       </div>
       <h1 style="margin:0 0 4px; font-size:24px; color:#FFFFFF;">
-        <?php echo $currentTab === 'talent' ? 'Talent Community &amp; Proactive Bench' : 'Applicant Pipeline &amp; Candidate ATS'; ?>
+        <?php echo $currentTab === 'general' ? 'General Applications &amp; Open Talent Desk' : 'Job Applications &amp; Hiring Pipeline'; ?>
       </h1>
       <p style="margin:0; opacity:0.9; font-size:13px; color:#E2E8F0; max-width:720px;">
-        <?php if ($currentTab === 'talent'): ?>
-          Manage proactive talent registrations from prospective scientists and engineers. Filter by domain, evaluate credentials, record internal HR notes, and convert leads when openings arise.
+        <?php if ($currentTab === 'general'): ?>
+          Review spontaneous and general candidate applications submitted without a specific job requisition. Evaluate qualifications, preferred domains, and CVs, and route strong profiles into open roles.
         <?php else: ?>
-          Review candidate submissions, inspect parsed resumes, assign internal ratings, and advance hiring stages. Candidate status updates sync live with the candidate tracking system.
+          Review job-specific candidate submissions, inspect parsed resumes, assign internal ratings, and advance hiring stages. Candidate status updates sync live with the candidate tracking system.
         <?php endif; ?>
       </p>
     </div>
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
-      <?php if ($currentTab === 'talent'): ?>
-        <a href="candidates.php?tab=talent&export=talent_csv" class="btn" style="background:#FFFFFF; color:var(--sp-primary-dark); font-weight:700; font-size:12.5px; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+      <?php if ($currentTab === 'general'): ?>
+        <a href="candidates.php?tab=general&export=general_csv" class="btn" style="background:#FFFFFF; color:#1E3A8A; font-weight:700; font-size:12.5px; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Export Talent CSV
+          Export General CSV
         </a>
-        <a href="../talent-community.html" target="_blank" rel="noopener" class="btn" style="background:rgba(255,255,255,0.14); color:#FFFFFF; border:1px solid rgba(255,255,255,0.25); font-weight:600; font-size:12.5px;">
+        <a href="../apply.html" target="_blank" rel="noopener" class="btn" style="background:rgba(255,255,255,0.14); color:#FFFFFF; border:1px solid rgba(255,255,255,0.25); font-weight:600; font-size:12.5px;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/></svg>
-          Public Registration Page
+          General Apply Form
         </a>
       <?php else: ?>
         <a href="candidates.php?export=csv" class="btn" style="background:#FFFFFF; color:var(--sp-primary-dark); font-weight:700; font-size:12.5px; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Export Candidates CSV
+          Export Job Applications CSV
         </a>
         <a href="jobs.php" class="btn" style="background:rgba(255,255,255,0.14); color:#FFFFFF; border:1px solid rgba(255,255,255,0.25); font-weight:600; font-size:12.5px;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
@@ -544,241 +617,321 @@ require __DIR__ . '/includes/header.php';
   </a>
   <a href="candidates.php?tab=active" class="btn" style="<?php echo $currentTab === 'active' ? 'background:var(--sp-primary); color:#FFFFFF; font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,0.1);' : 'background:transparent; color:#475569; font-weight:500; border:none; box-shadow:none;'; ?> font-size:12.5px; border-radius:8px; padding:7px 14px;">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-    <span>Candidate Applications</span>
-    <span style="background:<?php echo $currentTab === 'active' ? 'rgba(255,255,255,0.25)' : '#CBD5E1'; ?>; color:<?php echo $currentTab === 'active' ? '#FFFFFF' : '#334155'; ?>; padding:1px 7px; border-radius:10px; font-size:11px; margin-left:4px;"><?php echo count($apps); ?></span>
+    <span>Job Applications</span>
+    <span style="background:<?php echo $currentTab === 'active' ? 'rgba(255,255,255,0.25)' : '#CBD5E1'; ?>; color:<?php echo $currentTab === 'active' ? '#FFFFFF' : '#334155'; ?>; padding:1px 7px; border-radius:10px; font-size:11px; margin-left:4px;"><?php echo count($jobApps); ?></span>
   </a>
-  <a href="candidates.php?tab=talent" class="btn" style="<?php echo $currentTab === 'talent' ? 'background:var(--sp-primary); color:#FFFFFF; font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,0.1);' : 'background:transparent; color:#475569; font-weight:500; border:none; box-shadow:none;'; ?> font-size:12.5px; border-radius:8px; padding:7px 14px;">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/></svg>
-    <span>Talent Community Pool</span>
-    <span style="background:<?php echo $currentTab === 'talent' ? 'rgba(255,255,255,0.25)' : '#CBD5E1'; ?>; color:<?php echo $currentTab === 'talent' ? '#FFFFFF' : '#334155'; ?>; padding:1px 7px; border-radius:10px; font-size:11px; margin-left:4px;"><?php echo count($talentPool); ?></span>
+  <a href="candidates.php?tab=general" class="btn" style="<?php echo $currentTab === 'general' ? 'background:#2563EB; color:#FFFFFF; font-weight:600; box-shadow:0 1px 3px rgba(37,99,235,0.25);' : 'background:transparent; color:#475569; font-weight:500; border:none; box-shadow:none;'; ?> font-size:12.5px; border-radius:8px; padding:7px 14px;">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <span>General Applications</span>
+    <span style="background:<?php echo $currentTab === 'general' ? 'rgba(255,255,255,0.25)' : '#CBD5E1'; ?>; color:<?php echo $currentTab === 'general' ? '#FFFFFF' : '#334155'; ?>; padding:1px 7px; border-radius:10px; font-size:11px; margin-left:4px;"><?php echo count($generalApps); ?></span>
   </a>
 </div>
 
-<?php if ($currentTab === 'talent'): ?>
+<?php if ($currentTab === 'general'): ?>
   <?php
-    $talentCounts = [
-      'all'        => count($talentPool),
-      'available'  => 0,
-      'contacted'  => 0,
+    $generalCounts = [
+      'all'        => count($generalApps),
+      'screening'  => 0,
+      'engaged'    => 0,
       'converted'  => 0,
       'archived'   => 0
     ];
-    $distinctDomains = [];
-    foreach ($talentPool as $t) {
-      $st = $t['status'] ?? 'Available';
-      if ($st === 'Available') $talentCounts['available']++;
-      elseif ($st === 'Contacted') $talentCounts['contacted']++;
-      elseif ($st === 'Converted') $talentCounts['converted']++;
-      elseif ($st === 'Archived') $talentCounts['archived']++;
-
-      $d = $t['domain'] ?? '';
-      if ($d && !in_array($d, $distinctDomains, true)) {
-        $distinctDomains[] = $d;
+    foreach ($generalApps as $g) {
+      if (($g['__origin'] ?? '') === 'applications') {
+        $step = intval($g['currentStep'] ?? 1);
+        if (!empty($g['archived']) || $step === -1) $generalCounts['archived']++;
+        elseif ($step === 1) $generalCounts['screening']++;
+        elseif ($step === 2 || $step === 3) $generalCounts['engaged']++;
+        elseif ($step === 4) $generalCounts['converted']++;
+      } else {
+        $st = $g['status'] ?? 'Available';
+        if ($st === 'Available') $generalCounts['screening']++;
+        elseif ($st === 'Contacted') $generalCounts['engaged']++;
+        elseif ($st === 'Converted') $generalCounts['converted']++;
+        elseif ($st === 'Archived') $generalCounts['archived']++;
       }
     }
-    sort($distinctDomains);
   ?>
 
-  <!-- KPI Metrics Strip for Talent Pool -->
+  <!-- KPI Metrics Strip for General Applications -->
   <div class="row-4" style="margin-bottom:22px;">
-    <div class="stat-card">
-      <div class="stat-label">Total in Talent Bench</div>
-      <div class="stat-num"><?php echo $talentCounts['all']; ?></div>
-      <div class="stat-sub">Proactive candidate profiles</div>
+    <div class="stat-card" style="border-left:4px solid #2563EB;">
+      <div class="stat-label">Total General Applications</div>
+      <div class="stat-num" style="color:#1E3A8A;"><?php echo $generalCounts['all']; ?></div>
+      <div class="stat-sub">Open &amp; spontaneous submissions</div>
     </div>
     <div class="stat-card" style="border-left:4px solid #059669;">
-      <div class="stat-label">Available / On Bench</div>
-      <div class="stat-num" style="color:#059669;"><?php echo $talentCounts['available']; ?></div>
-      <div class="stat-sub">Ready for outreach</div>
+      <div class="stat-label">Screening / Available</div>
+      <div class="stat-num" style="color:#059669;"><?php echo $generalCounts['screening']; ?></div>
+      <div class="stat-sub">Ready for initial review</div>
     </div>
     <div class="stat-card" style="border-left:4px solid #0284C7;">
-      <div class="stat-label">Contacted / Engaged</div>
-      <div class="stat-num" style="color:#0284C7;"><?php echo $talentCounts['contacted']; ?></div>
-      <div class="stat-sub">Interviews &amp; discussions in progress</div>
+      <div class="stat-label">In Evaluation / Contacted</div>
+      <div class="stat-num" style="color:#0284C7;"><?php echo $generalCounts['engaged']; ?></div>
+      <div class="stat-sub">Assessments &amp; outreach active</div>
     </div>
     <div class="stat-card" style="border-left:4px solid #7E22CE;">
-      <div class="stat-label">Converted to Requisition</div>
-      <div class="stat-num" style="color:#7E22CE;"><?php echo $talentCounts['converted']; ?></div>
-      <div class="stat-sub">Moved into formal hiring</div>
+      <div class="stat-label">Shortlisted / Converted</div>
+      <div class="stat-num" style="color:#7E22CE;"><?php echo $generalCounts['converted']; ?></div>
+      <div class="stat-sub">Matched or offered roles</div>
     </div>
   </div>
 
-  <!-- Live Multi-Criteria Filter Card for Talent Pool -->
+  <!-- Live Multi-Criteria Filter Card for General Applications -->
   <div class="card" style="margin-bottom:20px; padding:18px 22px;">
-    <div style="display:grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap:12px; align-items:flex-end;">
+    <div style="display:grid; grid-template-columns: 2fr 1fr 1fr auto; gap:12px; align-items:flex-end;">
       <div>
-        <label style="font-size:11.5px; font-weight:700; color:#64748B; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:6px;">Search Talent Profiles</label>
-        <input type="text" id="liveTalentSearch" placeholder="Search by name, email, phone, or technical skills..." style="width:100%; box-sizing:border-box; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13.5px;">
-      </div>
-      <div>
-        <label style="font-size:11.5px; font-weight:700; color:#64748B; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:6px;">Domain / Specialization</label>
-        <select id="filterTalentDomain" style="width:100%; box-sizing:border-box; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px; background:#fff;">
-          <option value="">All Domains</option>
-          <option value="Chemical R&D">Chemical R&D / Process Chemistry</option>
-          <option value="Quality Control">Quality Control (HPLC / GC-MS)</option>
-          <option value="Quality Assurance">Quality Assurance & Compliance</option>
-          <option value="Manufacturing">API & Commercial Manufacturing</option>
-          <option value="Pellets">Pellets, MUPS & Formulations</option>
-          <option value="Regulatory">Regulatory Affairs & IPR</option>
-          <option value="EHS">EHS, Safety & Engineering</option>
-          <option value="Supply Chain">Supply Chain & Commercial</option>
-        </select>
+        <label style="font-size:11.5px; font-weight:700; color:#64748B; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:6px;">Search General Applicants</label>
+        <input type="text" id="liveGeneralSearch" placeholder="Search by name, ID, email, phone, qualification, or preferred area..." style="width:100%; box-sizing:border-box; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13.5px;">
       </div>
       <div>
         <label style="font-size:11.5px; font-weight:700; color:#64748B; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:6px;">Experience Level</label>
-        <select id="filterTalentExp" style="width:100%; box-sizing:border-box; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px; background:#fff;">
+        <select id="filterGeneralExp" style="width:100%; box-sizing:border-box; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px; background:#fff;">
           <option value="">All Experience</option>
-          <option value="Fresher">Fresher / Graduate Trainee (&lt; 1 yr)</option>
-          <option value="1 to 3">1 to 3 Years</option>
-          <option value="4 to 7">4 to 7 Years</option>
-          <option value="8 to 12">8 to 12 Years</option>
-          <option value="12+">12+ Years (Leadership)</option>
+          <option value="fresher">Fresher / &lt; 2 Years</option>
+          <option value="mid">Mid-Level (2 to 5 Years)</option>
+          <option value="senior">Senior (5+ Years)</option>
         </select>
       </div>
       <div>
         <label style="font-size:11.5px; font-weight:700; color:#64748B; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:6px;">Status</label>
-        <select id="filterTalentStatus" style="width:100%; box-sizing:border-box; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px; background:#fff;">
+        <select id="filterGeneralStatus" style="width:100%; box-sizing:border-box; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:13px; background:#fff;">
           <option value="">All Statuses</option>
-          <option value="Available">Available / Bench</option>
-          <option value="Contacted">Contacted</option>
-          <option value="Converted">Converted</option>
-          <option value="Archived">Archived</option>
+          <option value="screening">Screening / Available</option>
+          <option value="engaged">In Evaluation / Contacted</option>
+          <option value="converted">Shortlisted / Converted</option>
+          <option value="archived">Archived</option>
         </select>
       </div>
       <div>
-        <button type="button" id="btnClearTalentFilters" class="btn" style="background:#F1F5F9; color:#475569; font-size:12.5px; padding:9px 14px;">Reset</button>
+        <button type="button" id="btnClearGeneralFilters" class="btn" style="background:#F1F5F9; color:#475569; font-size:12.5px; padding:9px 14px;">Reset</button>
       </div>
     </div>
   </div>
 
-  <!-- Talent Members List -->
-  <div id="talentListContainer">
-    <?php if (empty($talentPool)): ?>
+  <!-- General Applications List -->
+  <div id="generalListContainer">
+    <?php if (empty($generalApps)): ?>
       <div class="card" style="text-align:center; padding:48px 24px;">
-        <div style="font-size:42px; margin-bottom:12px;">🌐</div>
-        <h3 style="font-size:18px; color:#0F172A; margin:0 0 6px;">No Talent Network Members Registered Yet</h3>
+        <div style="font-size:42px; margin-bottom:12px;">📄</div>
+        <h3 style="font-size:18px; color:#0F172A; margin:0 0 6px;">No General Applications Submitted Yet</h3>
         <p style="color:#64748B; font-size:14px; max-width:500px; margin:0 auto 18px;">
-          Candidates who register via the public Talent Community page will automatically populate this proactive talent bench.
+          Candidates who submit a general application without selecting a specific requisition on <code>apply.html</code> will appear here.
         </p>
-        <a href="../talent-community.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:inline-flex; align-items:center; gap:6px;">
-          <span>Open Talent Community Page &rarr;</span>
+        <a href="../apply.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#2563EB; display:inline-flex; align-items:center; gap:6px;">
+          <span>Open General Application Form &rarr;</span>
         </a>
       </div>
     <?php else: ?>
-      <?php foreach ($talentPool as $t):
-        $tId = $t['id'] ?? '';
-        $tName = $t['name'] ?? 'Candidate';
-        $tEmail = $t['email'] ?? '';
-        $tPhone = $t['phone'] ?? '';
-        $tDomain = $t['domain'] ?? 'General Pharmaceutical';
-        $tExp = $t['experience'] ?? 'Unspecified';
-        $tLoc = $t['location'] ?? 'Flexible';
-        $tStatus = $t['status'] ?? 'Available';
-        $tNotes = $t['notes'] ?? '';
-        $tSummary = $t['summary'] ?? '';
-        $tDate = $t['date'] ?? '';
+      <?php foreach ($generalApps as $g):
+        $gOrigin = $g['__origin'] ?? 'applications';
+        $gId = $g['id'] ?? '';
+        $gName = $g['name'] ?? 'Candidate';
+        $gEmail = $g['email'] ?? '';
+        $gPhone = $g['phone'] ?? '';
+        $gInterest = trim($g['job_title'] ?? ($g['domain'] ?? ''));
+        if (!$gInterest || strcasecmp($gInterest, 'Pharmaceutical Candidate') === 0) {
+          $gInterest = 'Open / Multi-Department';
+        }
+        $gDegree = trim($g['degree'] ?? '');
+        $gExpRaw = trim((string)($g['experience'] ?? 'Unspecified'));
+        $gExpDisplay = is_numeric($gExpRaw) ? ($gExpRaw . ' Years') : $gExpRaw;
+        $gExpNum = floatval($gExpRaw);
+        $gExpBucket = (stripos($gExpRaw, 'fresher') !== false || (is_numeric($gExpRaw) && $gExpNum < 2)) ? 'fresher' : ((stripos($gExpRaw, '1 to 3') !== false || stripos($gExpRaw, '4 to 7') !== false || (is_numeric($gExpRaw) && $gExpNum <= 5)) ? 'mid' : 'senior');
+        $gLoc = trim($g['location'] ?? '');
+        $gPlant = trim($g['preferred_plant'] ?? '');
+        $gLocDisplay = $gLoc ?: ($gPlant ?: 'Flexible');
+        if ($gLoc && $gPlant && strcasecmp($gLoc, $gPlant) !== 0) {
+          $gLocDisplay = $gLoc . ' (Prefers: ' . $gPlant . ')';
+        }
+        $gNotice = trim($g['notice'] ?? '');
+        $gSummary = trim($g['note'] ?? '');
+        $gNotes = trim($g['internal_notes'] ?? '');
+        $gDate = $g['date'] ?? '';
+        $gCvPath = $g['cv_path'] ?? '';
 
-        $statusColors = [
-          'Available' => ['bg' => '#DCFCE7', 'fg' => '#15803D'],
-          'Contacted' => ['bg' => '#E0F2FE', 'fg' => '#0284C7'],
-          'Converted' => ['bg' => '#F3E8FF', 'fg' => '#7E22CE'],
-          'Archived'  => ['bg' => '#F1F5F9', 'fg' => '#64748B']
-        ];
-        $stCol = $statusColors[$tStatus] ?? $statusColors['Available'];
-        $cleanPhone = preg_replace('/[^0-9]/', '', $tPhone);
+        if ($gOrigin === 'applications') {
+          $gStep = intval($g['currentStep'] ?? 1);
+          $gArchived = !empty($g['archived']) || $gStep === -1;
+          $gMeta = get_stage_meta($gArchived ? -1 : $gStep);
+          $gStatusLabel = $g['statusLabel'] ?? $gMeta['title'];
+          $gStatusBucket = $gArchived ? 'archived' : ($gStep === 1 ? 'screening' : (($gStep === 2 || $gStep === 3) ? 'engaged' : 'converted'));
+          $badgeBg = $gArchived ? '#F1F5F9' : ($gStep === 4 ? '#DCFCE7' : ($gStep >= 2 ? '#DBEAFE' : '#FEF3C7'));
+          $badgeFg = $gArchived ? '#64748B' : ($gStep === 4 ? '#15803D' : ($gStep >= 2 ? '#1D4ED8' : '#B45309'));
+        } else {
+          $gStatusLabel = $g['status'] ?? 'Available';
+          $gStatusBucket = $gStatusLabel === 'Available' ? 'screening' : ($gStatusLabel === 'Contacted' ? 'engaged' : ($gStatusLabel === 'Converted' ? 'converted' : 'archived'));
+          $statusColors = [
+            'Available' => ['bg' => '#DCFCE7', 'fg' => '#15803D'],
+            'Contacted' => ['bg' => '#DBEAFE', 'fg' => '#1D4ED8'],
+            'Converted' => ['bg' => '#F3E8FF', 'fg' => '#7E22CE'],
+            'Archived'  => ['bg' => '#F1F5F9', 'fg' => '#64748B']
+          ];
+          $stCol = $statusColors[$gStatusLabel] ?? $statusColors['Available'];
+          $badgeBg = $stCol['bg'];
+          $badgeFg = $stCol['fg'];
+        }
+        $cleanPhone = preg_replace('/[^0-9]/', '', $gPhone);
       ?>
-      <div class="cand-card talent-card" data-domain="<?php echo htmlspecialchars($tDomain); ?>" data-exp="<?php echo htmlspecialchars($tExp); ?>" data-status="<?php echo htmlspecialchars($tStatus); ?>" data-search="<?php echo htmlspecialchars(strtolower($tId . ' ' . $tName . ' ' . $tEmail . ' ' . $tPhone . ' ' . $tDomain . ' ' . $tSummary)); ?>">
+      <div class="cand-card general-card" data-exp="<?php echo htmlspecialchars($gExpBucket); ?>" data-status="<?php echo htmlspecialchars($gStatusBucket); ?>" data-search="<?php echo htmlspecialchars(strtolower($gId . ' ' . $gName . ' ' . $gEmail . ' ' . $gPhone . ' ' . $gInterest . ' ' . $gDegree . ' ' . $gSummary)); ?>">
         <div class="cand-header">
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <span class="cand-id-badge" style="background:#E0F2FE; border-color:#BAE6FD; color:#0369A1;">
-              <?php echo htmlspecialchars($tId); ?>
+            <span class="cand-id-badge" style="background:#EFF6FF; border-color:#BFDBFE; color:#1D4ED8;">
+              <?php echo htmlspecialchars($gId); ?>
             </span>
-            <span style="font-size:12.5px; color:#64748B;">Registered: <strong><?php echo htmlspecialchars($tDate); ?></strong></span>
+            <span style="background:#EEF2FF; color:#4338CA; border:1px solid #C7D2FE; padding:3px 10px; border-radius:6px; font-size:11.5px; font-weight:700;">
+              General Application
+            </span>
+            <span style="font-size:12.5px; color:#64748B;">Submitted: <strong><?php echo htmlspecialchars($gDate); ?></strong></span>
           </div>
-          <span style="background:<?php echo $stCol['bg']; ?>; color:<?php echo $stCol['fg']; ?>; padding:4px 12px; border-radius:6px; font-weight:700; font-size:12px; display:inline-flex; align-items:center; gap:6px;">
+          <span style="background:<?php echo $badgeBg; ?>; color:<?php echo $badgeFg; ?>; padding:4px 12px; border-radius:6px; font-weight:700; font-size:12px; display:inline-flex; align-items:center; gap:6px;">
             <span style="width:7px; height:7px; border-radius:50%; background:currentColor;"></span>
-            <?php echo htmlspecialchars($tStatus); ?>
+            <?php echo htmlspecialchars($gStatusLabel); ?>
           </span>
         </div>
 
         <div style="display:grid; grid-template-columns: 1fr 340px; gap:24px; align-items:start;">
-          <!-- Left: Candidate Information -->
+          <!-- Left: General Applicant Information -->
           <div>
             <h3 style="font-size:18px; font-weight:800; color:#0F172A; margin:0 0 8px;">
-              <?php echo htmlspecialchars($tName); ?>
+              <?php echo htmlspecialchars($gName); ?>
             </h3>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-              <span style="background:#ECFDF5; color:#0E8F6C; border:1px solid #A7F3D0; padding:3px 10px; border-radius:6px; font-size:12px; font-weight:700;">
-                🔬 <?php echo htmlspecialchars($tDomain); ?>
+              <span style="background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; padding:3px 10px; border-radius:6px; font-size:12px; font-weight:700;">
+                🎯 <?php echo htmlspecialchars($gInterest); ?>
+              </span>
+              <?php if ($gDegree): ?>
+                <span style="background:#F8FAFC; color:#334155; border:1px solid #E2E8F0; padding:3px 10px; border-radius:6px; font-size:12px; font-weight:600;">
+                  🎓 <?php echo htmlspecialchars($gDegree); ?>
+                </span>
+              <?php endif; ?>
+              <span style="background:#F8FAFC; color:#334155; border:1px solid #E2E8F0; padding:3px 10px; border-radius:6px; font-size:12px; font-weight:600;">
+                ⏱️ <?php echo htmlspecialchars($gExpDisplay); ?>
               </span>
               <span style="background:#F8FAFC; color:#334155; border:1px solid #E2E8F0; padding:3px 10px; border-radius:6px; font-size:12px; font-weight:600;">
-                ⏱️ <?php echo htmlspecialchars($tExp); ?>
+                📍 <?php echo htmlspecialchars($gLocDisplay); ?>
               </span>
-              <span style="background:#F8FAFC; color:#334155; border:1px solid #E2E8F0; padding:3px 10px; border-radius:6px; font-size:12px; font-weight:600;">
-                📍 <?php echo htmlspecialchars($tLoc); ?>
-              </span>
+              <?php if ($gNotice): ?>
+                <span style="background:#F8FAFC; color:#334155; border:1px solid #E2E8F0; padding:3px 10px; border-radius:6px; font-size:12px; font-weight:600;">
+                  🗓️ Notice: <?php echo htmlspecialchars($gNotice); ?>
+                </span>
+              <?php endif; ?>
             </div>
 
-            <!-- Direct Contact Actions -->
+            <!-- Direct Contact & CV Actions -->
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-              <a href="mailto:<?php echo htmlspecialchars($tEmail); ?>?subject=<?php echo rawurlencode('Inquiry from Vasudha Pharma Talent Acquisition: ' . $tName); ?>" class="btn" style="background:#ECFDF5; color:#0E8F6C; border:1px solid #A7F3D0; font-size:12px; padding:6px 12px; font-weight:600;">
-                ✉️ <?php echo htmlspecialchars($tEmail); ?>
-              </a>
-              <?php if ($tPhone): ?>
-                <a href="tel:<?php echo htmlspecialchars($tPhone); ?>" class="btn" style="background:#F1F5F9; color:#334155; border:1px solid #E2E8F0; font-size:12px; padding:6px 12px; font-weight:600;">
-                  📞 <?php echo htmlspecialchars($tPhone); ?>
+              <?php if ($gCvPath): ?>
+                <a href="../<?php echo htmlspecialchars($gCvPath); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#2563EB; font-size:12px; padding:6px 12px; font-weight:600;">
+                  📄 View / Download CV
+                </a>
+              <?php elseif ($gOrigin === 'applications'): ?>
+                <form method="post" enctype="multipart/form-data" style="display:inline-flex; align-items:center; gap:4px; margin:0;">
+                  <?php echo staff_csrf_field(); ?>
+                  <input type="hidden" name="action" value="upload_cv">
+                  <input type="hidden" name="candidate_id" value="<?php echo htmlspecialchars($gId); ?>">
+                  <label class="btn" style="background:#F1F5F9; color:#334155; border:1px solid #CBD5E1; font-size:12px; padding:6px 12px; cursor:pointer; font-weight:600;">
+                    📎 Attach CV
+                    <input type="file" name="cv_file" accept=".pdf,.doc,.docx" onchange="this.form.submit()" style="display:none;">
+                  </label>
+                </form>
+              <?php endif; ?>
+
+              <?php if ($gEmail): ?>
+                <a href="mailto:<?php echo htmlspecialchars($gEmail); ?>?subject=<?php echo rawurlencode('Vasudha Pharma Careers — General Application (' . $gId . ')'); ?>" class="btn" style="background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; font-size:12px; padding:6px 12px; font-weight:600;">
+                  ✉️ <?php echo htmlspecialchars($gEmail); ?>
+                </a>
+              <?php endif; ?>
+              <?php if ($gPhone): ?>
+                <a href="tel:<?php echo htmlspecialchars($gPhone); ?>" class="btn" style="background:#F1F5F9; color:#334155; border:1px solid #E2E8F0; font-size:12px; padding:6px 12px; font-weight:600;">
+                  📞 <?php echo htmlspecialchars($gPhone); ?>
                 </a>
                 <?php if ($cleanPhone): ?>
-                  <a href="https://wa.me/<?php echo htmlspecialchars($cleanPhone); ?>?text=<?php echo rawurlencode('Hello ' . $tName . ', Greetings from Vasudha Pharma Chem Limited Talent Acquisition team regarding your registration with our Talent Community.'); ?>" target="_blank" rel="noopener" class="btn" style="background:#DCFCE7; color:#15803D; border:1px solid #86EFAC; font-size:12px; padding:6px 12px; font-weight:600;">
+                  <a href="https://wa.me/<?php echo htmlspecialchars($cleanPhone); ?>?text=<?php echo rawurlencode('Hello ' . $gName . ', Greetings from Vasudha Pharma Chem Limited Talent Acquisition team regarding your general application (' . $gId . ').'); ?>" target="_blank" rel="noopener" class="btn" style="background:#DCFCE7; color:#15803D; border:1px solid #86EFAC; font-size:12px; padding:6px 12px; font-weight:600;">
                     💬 WhatsApp
                   </a>
                 <?php endif; ?>
               <?php endif; ?>
             </div>
 
-            <?php if ($tSummary): ?>
-              <div style="background:#F8FAFC; border-left:3px solid #0088AA; border-radius:6px; padding:12px 14px; font-size:13px; line-height:1.6; color:#334155; margin-top:8px;">
-                <strong style="color:#0F172A; display:block; font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px;">Credentials &amp; Technical Capabilities:</strong>
-                <?php echo nl2br(htmlspecialchars($tSummary)); ?>
+            <?php if ($gSummary): ?>
+              <div style="background:#F8FAFC; border-left:3px solid #2563EB; border-radius:6px; padding:12px 14px; font-size:13px; line-height:1.6; color:#334155; margin-top:8px;">
+                <strong style="color:#0F172A; display:block; font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px;">Profile Summary &amp; Credentials:</strong>
+                <?php echo nl2br(htmlspecialchars($gSummary)); ?>
               </div>
             <?php endif; ?>
           </div>
 
           <!-- Right: Status Update & HR Notes -->
-          <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:16px;">
-            <form method="post">
-              <?php echo staff_csrf_field(); ?>
-              <input type="hidden" name="action" value="update_talent">
-              <input type="hidden" name="talent_id" value="<?php echo htmlspecialchars($tId); ?>">
-
-              <label style="font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; display:block; margin-bottom:4px;">Talent Bench Status</label>
-              <select name="status" style="width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #CBD5E1; border-radius:6px; font-size:13px; background:#fff; margin-bottom:12px;">
-                <option value="Available" <?php echo $tStatus === 'Available' ? 'selected' : ''; ?>>🟢 Available / In Bench</option>
-                <option value="Contacted" <?php echo $tStatus === 'Contacted' ? 'selected' : ''; ?>>🔵 Contacted / In Outreach</option>
-                <option value="Converted" <?php echo $tStatus === 'Converted' ? 'selected' : ''; ?>>🟣 Converted to Requisition</option>
-                <option value="Archived" <?php echo $tStatus === 'Archived' ? 'selected' : ''; ?>>⚪ Archived / Closed</option>
-              </select>
-
-              <label style="font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; display:block; margin-bottom:4px;">Private HR Notes</label>
-              <textarea name="notes" rows="2" placeholder="e.g. Cleared preliminary telephonic screening; consider for Unit-2 expansion..." style="width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #CBD5E1; border-radius:6px; font-size:12.5px; resize:vertical; margin-bottom:10px;"><?php echo htmlspecialchars($tNotes); ?></textarea>
-
-              <button type="submit" class="btn btn-primary" style="width:100%; font-size:12.5px; padding:8px 12px; justify-content:center;">
-                Save Profile Status
-              </button>
-            </form>
-
-            <div style="display:flex; justify-content:flex-end; margin-top:10px;">
-              <form method="post" onsubmit="return confirm('Are you sure you want to remove <?php echo htmlspecialchars($tName); ?> (<?php echo htmlspecialchars($tId); ?>) from the Talent Network?');" style="margin:0;">
+          <div style="background:#F8FAFC; border:1px solid #DBEAFE; border-radius:10px; padding:16px;">
+            <?php if ($gOrigin === 'applications'): ?>
+              <form method="post">
                 <?php echo staff_csrf_field(); ?>
-                <input type="hidden" name="action" value="delete_talent">
-                <input type="hidden" name="talent_id" value="<?php echo htmlspecialchars($tId); ?>">
-                <button type="submit" style="background:none; border:none; color:#EF4444; font-size:11.5px; cursor:pointer; padding:2px;">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                  Remove from bench
+                <input type="hidden" name="action" value="update_status">
+                <input type="hidden" name="candidate_id" value="<?php echo htmlspecialchars($gId); ?>">
+
+                <label style="font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; display:block; margin-bottom:4px;">General Review Stage</label>
+                <select name="step" style="width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #CBD5E1; border-radius:6px; font-size:13px; background:#fff; margin-bottom:12px;">
+                  <option value="1" <?php echo ($gStep === 1 && !$gArchived) ? 'selected' : ''; ?>>1: Profile Screening</option>
+                  <option value="2" <?php echo ($gStep === 2 && !$gArchived) ? 'selected' : ''; ?>>2: Technical Evaluation</option>
+                  <option value="3" <?php echo ($gStep === 3 && !$gArchived) ? 'selected' : ''; ?>>3: Panel Interview</option>
+                  <option value="4" <?php echo ($gStep === 4 && !$gArchived) ? 'selected' : ''; ?>>4: Shortlisted / Offer</option>
+                  <option value="-1" <?php echo $gArchived ? 'selected' : ''; ?>>Archived / Closed</option>
+                </select>
+
+                <label style="font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; display:block; margin-bottom:4px;">Private HR Notes</label>
+                <textarea name="internal_notes" rows="2" placeholder="e.g. Strong API synthesis background; consider for upcoming Unit-5 opening..." style="width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #CBD5E1; border-radius:6px; font-size:12.5px; resize:vertical; margin-bottom:10px;"><?php echo htmlspecialchars($gNotes); ?></textarea>
+
+                <button type="submit" class="btn btn-primary" style="background:#2563EB; width:100%; font-size:12.5px; padding:8px 12px; justify-content:center;">
+                  Save Application Status
                 </button>
               </form>
-            </div>
+
+              <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+                <form method="post" onsubmit="return confirm('Remove general application <?php echo htmlspecialchars($gId); ?>?');" style="margin:0;">
+                  <?php echo staff_csrf_field(); ?>
+                  <input type="hidden" name="action" value="delete_candidate">
+                  <input type="hidden" name="candidate_id" value="<?php echo htmlspecialchars($gId); ?>">
+                  <button type="submit" style="background:none; border:none; color:#EF4444; font-size:11.5px; cursor:pointer; padding:2px;">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    Remove application
+                  </button>
+                </form>
+              </div>
+            <?php else: ?>
+              <form method="post">
+                <?php echo staff_csrf_field(); ?>
+                <input type="hidden" name="action" value="update_talent">
+                <input type="hidden" name="talent_id" value="<?php echo htmlspecialchars($gId); ?>">
+
+                <label style="font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; display:block; margin-bottom:4px;">Application Status</label>
+                <select name="status" style="width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #CBD5E1; border-radius:6px; font-size:13px; background:#fff; margin-bottom:12px;">
+                  <option value="Available" <?php echo $gStatusLabel === 'Available' ? 'selected' : ''; ?>>🟢 Available / Screening</option>
+                  <option value="Contacted" <?php echo $gStatusLabel === 'Contacted' ? 'selected' : ''; ?>>🔵 Contacted / In Outreach</option>
+                  <option value="Converted" <?php echo $gStatusLabel === 'Converted' ? 'selected' : ''; ?>>🟣 Converted to Requisition</option>
+                  <option value="Archived" <?php echo $gStatusLabel === 'Archived' ? 'selected' : ''; ?>>⚪ Archived / Closed</option>
+                </select>
+
+                <label style="font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; display:block; margin-bottom:4px;">Private HR Notes</label>
+                <textarea name="notes" rows="2" placeholder="e.g. Cleared preliminary telephonic screening; consider for Unit-2 expansion..." style="width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #CBD5E1; border-radius:6px; font-size:12.5px; resize:vertical; margin-bottom:10px;"><?php echo htmlspecialchars($gNotes); ?></textarea>
+
+                <button type="submit" class="btn btn-primary" style="background:#2563EB; width:100%; font-size:12.5px; padding:8px 12px; justify-content:center;">
+                  Save Application Status
+                </button>
+              </form>
+
+              <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+                <form method="post" onsubmit="return confirm('Remove <?php echo htmlspecialchars($gName); ?> (<?php echo htmlspecialchars($gId); ?>) from General Applications?');" style="margin:0;">
+                  <?php echo staff_csrf_field(); ?>
+                  <input type="hidden" name="action" value="delete_talent">
+                  <input type="hidden" name="talent_id" value="<?php echo htmlspecialchars($gId); ?>">
+                  <button type="submit" style="background:none; border:none; color:#EF4444; font-size:11.5px; cursor:pointer; padding:2px;">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    Remove application
+                  </button>
+                </form>
+              </div>
+            <?php endif; ?>
           </div>
         </div>
       </div>
@@ -835,7 +988,7 @@ require __DIR__ . '/includes/header.php';
     <div>
       <label style="font-size:11.5px; font-weight:700; color:#475569; text-transform:uppercase; margin-bottom:4px; display:block;">Filter by Requisition:</label>
       <select id="filterRequisition" style="font-size:12.5px; padding:6px 10px;">
-        <option value="">All Requisitions (<?php echo count($apps); ?>)</option>
+        <option value="">All Requisitions (<?php echo count($jobApps); ?>)</option>
         <?php foreach ($distinctJobs as $jKey => $jTitle): ?>
           <option value="<?php echo htmlspecialchars(strtolower($jKey)); ?>" <?php echo (strtolower($paramJob) === strtolower($jKey)) ? 'selected' : ''; ?>>
             <?php echo htmlspecialchars($jTitle); ?>
@@ -898,14 +1051,14 @@ require __DIR__ . '/includes/header.php';
 
 <!-- Candidate Cards Stream -->
 <div id="candidatesStream">
-  <?php if (empty($apps)): ?>
+  <?php if (empty($jobApps)): ?>
     <div class="card" style="text-align:center; padding:48px 20px; color:#64748B;">
       <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.5" style="margin-bottom:12px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      <h3 style="margin:0 0 8px; color:#0F172A;">No Candidate Applications Yet</h3>
-      <p style="margin:0 auto; max-width:440px; font-size:14px;">When candidates submit applications on <code>apply.html</code>, their records and uploaded CVs will appear here automatically for HR review.</p>
+      <h3 style="margin:0 0 8px; color:#0F172A;">No Job Applications Yet</h3>
+      <p style="margin:0 auto; max-width:440px; font-size:14px;">When candidates apply for a specific requisition on <code>apply.html</code>, their records and uploaded CVs will appear here automatically for HR review.</p>
     </div>
   <?php else: ?>
-    <?php foreach ($apps as $cand): 
+    <?php foreach ($jobApps as $cand): 
       $candId = $cand['id'] ?? 'VP-2026-0000';
       $stepNum = intval($cand['currentStep'] ?? 1);
       $isArchived = !empty($cand['archived']) || $stepNum === -1;
@@ -918,7 +1071,7 @@ require __DIR__ . '/includes/header.php';
       $skills = $cand['skills'] ?? [];
       $rating = intval($cand['rating'] ?? 0);
     ?>
-      <div class="cand-card"
+      <div class="cand-card job-card"
            data-stage="<?php echo $stageFilterClass; ?>"
            data-job="<?php echo htmlspecialchars($jobKey); ?>"
            data-plant="<?php echo htmlspecialchars($plantKey); ?>"
@@ -1157,49 +1310,43 @@ require __DIR__ . '/includes/header.php';
 <?php endif; /* end active tab view */ ?>
 
 <script>
-  // Talent Community Live Filter System
+  // General Applications Live Filter System
   (function() {
-    var search = document.getElementById('liveTalentSearch');
-    var domain = document.getElementById('filterTalentDomain');
-    var exp = document.getElementById('filterTalentExp');
-    var status = document.getElementById('filterTalentStatus');
-    var clear = document.getElementById('btnClearTalentFilters');
-    var cards = document.querySelectorAll('.talent-card');
+    var search = document.getElementById('liveGeneralSearch');
+    var exp = document.getElementById('filterGeneralExp');
+    var status = document.getElementById('filterGeneralStatus');
+    var clear = document.getElementById('btnClearGeneralFilters');
+    var cards = document.querySelectorAll('.general-card');
 
-    if (!search && !domain && !cards.length) return;
+    if (!search && !exp && !cards.length) return;
 
-    function filterTalent() {
+    function filterGeneral() {
       var q = (search ? search.value : '').toLowerCase().trim();
-      var d = (domain ? domain.value : '').toLowerCase().trim();
       var e = (exp ? exp.value : '').toLowerCase().trim();
       var s = (status ? status.value : '').toLowerCase().trim();
 
       cards.forEach(function(card) {
         var cardSearch = (card.getAttribute('data-search') || '').toLowerCase();
-        var cardDomain = (card.getAttribute('data-domain') || '').toLowerCase();
         var cardExp = (card.getAttribute('data-exp') || '').toLowerCase();
         var cardStatus = (card.getAttribute('data-status') || '').toLowerCase();
 
         var matchQ = !q || cardSearch.indexOf(q) !== -1;
-        var matchD = !d || cardDomain.indexOf(d) !== -1;
-        var matchE = !e || cardExp.indexOf(e) !== -1;
+        var matchE = !e || cardExp === e;
         var matchS = !s || cardStatus === s;
 
-        card.style.display = (matchQ && matchD && matchE && matchS) ? '' : 'none';
+        card.style.display = (matchQ && matchE && matchS) ? '' : 'none';
       });
     }
 
-    if (search) search.addEventListener('input', filterTalent);
-    if (domain) domain.addEventListener('change', filterTalent);
-    if (exp) exp.addEventListener('change', filterTalent);
-    if (status) status.addEventListener('change', filterTalent);
+    if (search) search.addEventListener('input', filterGeneral);
+    if (exp) exp.addEventListener('change', filterGeneral);
+    if (status) status.addEventListener('change', filterGeneral);
     if (clear) {
       clear.addEventListener('click', function() {
         if (search) search.value = '';
-        if (domain) domain.value = '';
         if (exp) exp.value = '';
         if (status) status.value = '';
-        filterTalent();
+        filterGeneral();
       });
     }
   })();
