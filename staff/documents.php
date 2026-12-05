@@ -1053,16 +1053,26 @@ foreach ($docsData['documents'] as $d) {
             </span>
           </td>
           <td>
-            <div style="font-size:11.5px; font-family:monospace; color:#334155;">
-              <?php echo htmlspecialchars($d['file'] ?? ''); ?>
-            </div>
-            <div style="font-size:11px; color:#64748B; margin-top:2px;">
-              <?php if ($isMissing): ?>
-                <span style="color:#EF4444; font-weight:700;">⚠️ File missing on disk</span>
-              <?php else: ?>
-                <span><?php echo htmlspecialchars($d['file_size_formatted'] ?? '—'); ?></span>
-              <?php endif; ?>
-            </div>
+            <?php $isHashTarget = strpos(trim($d['file'] ?? ''), '#') === 0; ?>
+            <?php if ($isHashTarget): ?>
+              <div style="font-size:11.5px; font-weight:700; color:#047857;">
+                Request-Gated Modal
+              </div>
+              <div style="font-size:11px; color:#64748B; margin-top:2px;">
+                <code>cro@vasudhapharma.com</code>
+              </div>
+            <?php else: ?>
+              <div style="font-size:11.5px; font-family:monospace; color:#334155;">
+                <?php echo htmlspecialchars($d['file'] ?? ''); ?>
+              </div>
+              <div style="font-size:11px; color:#64748B; margin-top:2px;">
+                <?php if ($isMissing): ?>
+                  <span style="color:#EF4444; font-weight:700;">⚠️ File missing on disk</span>
+                <?php else: ?>
+                  <span><?php echo htmlspecialchars($d['file_size_formatted'] ?? '—'); ?></span>
+                <?php endif; ?>
+              </div>
+            <?php endif; ?>
           </td>
           <td>
             <span style="font-size:12px; color:#64748B;">
