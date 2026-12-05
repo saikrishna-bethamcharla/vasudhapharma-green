@@ -18,7 +18,34 @@
     </div>
   </div>
 </footer>
+<button type="button" id="staffBackToTop" aria-label="Scroll to top" title="Back to top" style="position:fixed; right:24px; bottom:24px; width:44px; height:44px; border-radius:50%; border:none; background:linear-gradient(135deg, #0E8F6C 0%, #1DB88A 55%, #2F7DE1 100%); color:#ffffff; box-shadow:0 6px 18px rgba(14,143,108,0.32); display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:9990; opacity:0; visibility:hidden; transform:translateY(10px); transition:opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+</button>
 <script>
+// Staff Portal Scroll-to-Top Button
+(function() {
+  var btn = document.getElementById('staffBackToTop');
+  if (!btn) return;
+  function toggleBtn() {
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    if (y > 260) {
+      btn.style.opacity = '1';
+      btn.style.visibility = 'visible';
+      btn.style.transform = 'translateY(0)';
+    } else {
+      btn.style.opacity = '0';
+      btn.style.visibility = 'hidden';
+      btn.style.transform = 'translateY(10px)';
+    }
+  }
+  window.addEventListener('scroll', toggleBtn, { passive: true });
+  toggleBtn();
+  btn.addEventListener('click', function() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+})();
+
 // Table Live Search
 document.querySelectorAll('[data-search-target]').forEach(input => {
   input.addEventListener('input', function() {
