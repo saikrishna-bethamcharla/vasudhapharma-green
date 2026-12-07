@@ -218,3 +218,14 @@ html body .cta-banner h2 span {
   background-clip: text !important;
   color: transparent !important;
 }
+
+/* Match Scroll-To-Top button to Chatbot Launcher color */
+html body .scroll-top-btn,
+html body #scrollTopBtn {
+  background: linear-gradient(135deg, #00482B 0%, #00482B 45%, #006039 100%) !important;
+  box-shadow: 0 10px 28px rgba(6, 78, 59, 0.42), 0 2px 6px rgba(0, 0, 0, 0.12) !important;
+}
+html body .scroll-top-btn:hover,
+html body #scrollTopBtn:hover {
+  background: #006039 !important;
+}
