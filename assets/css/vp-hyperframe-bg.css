@@ -1,0 +1,82 @@
+/* HyperFrames Scroll-Driven Background & Frosted-Glass Card Overrides (Main Pages) */
+#vpHyperframeBgWrap {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+#vpHyperframeBg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero {
+  position: relative;
+  z-index: 3;
+}
+
+.page-section:not(.hero),
+.about-sub-section,
+.about-section,
+.focus-areas,
+.pipeline-section,
+.footprint-section,
+.mfg-qc-hub,
+.accred-section,
+.media-gallery-section,
+.news-section,
+.founder-gallery-section,
+.vp-globe-section,
+.vp-video-events-section,
+.vp-mol-section,
+.vp-facilities-section,
+.ehs-detail-section,
+.ehs-plantation-section,
+.cta-banner,
+footer.vp-main-website-footer {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.28) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.vp-events-bg-scrim {
+  background: transparent !important;
+}
+
+.cta-banner .container,
+footer.vp-main-website-footer .footer-top-section,
+.vp-globe-kpi-card,
+.focus-card,
+.news-card,
+.seva-card,
+.card,
+.fg-slide,
+.director-card,
+.milestone-card,
+.facility-card,
+.mfg-qc-card,
+.accred-card,
+.policy-card,
+.contact-card,
+.vp-loc-card,
+.vp-facility-card,
+.vp-event-card,
+.product-card,
+.therapeutic-card,
+.stat-card,
+.info-card {
+  background: rgba(255, 255, 255, 0.48) !important;
+  backdrop-filter: blur(8px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(150%) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+footer.vp-main-website-footer {
+  z-index: 3;
+}
