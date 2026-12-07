@@ -2259,3 +2259,109 @@ footer.vp-main-website-footer .footer-circle-btn:hover {
   color: #ffffff !important;
 }
 
+/* ─── GLOBAL CTA BANNER & INNER-PAGE LIQUID GLASS CARD PHYSICS ─── */
+.cta-banner {
+  position: relative !important;
+  z-index: 5 !important;
+  background:
+    radial-gradient(circle at 24% 50%, rgba(20, 184, 166, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 76% 50%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+    #ffffff !important;
+  border-top: 1px solid rgba(226, 232, 240, 0.8) !important;
+  padding: 72px 0 84px !important;
+}
+.cta-banner::before {
+  display: none !important;
+}
+.cta-banner .container {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.72) 100%) !important;
+  backdrop-filter: blur(30px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.90) !important;
+  border-radius: 28px !important;
+  padding: 52px 40px !important;
+  box-shadow:
+    0 22px 50px rgba(15, 23, 42, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96) !important;
+}
+.cta-banner h2 {
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+.cta-banner h2 span {
+  background: linear-gradient(135deg, #006039 0%, #0088AA 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+.cta-banner p {
+  color: #475569 !important;
+  text-shadow: none !important;
+}
+.cta-banner .btn,
+.cta-banner .btn-white {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12) !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease !important;
+}
+.cta-banner .btn:hover,
+.cta-banner .btn-white:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18) !important;
+}
+
+/* Shared iOS Light Liquid Glass Card Physics for Inner Pages */
+body:not(.home-page) :is(
+  .feature-card,
+  .vp-unit-card,
+  .event-card,
+  .news-card,
+  .board-card,
+  .rd-card,
+  .ehs-card,
+  .career-card,
+  .cert-card,
+  .pillar-card,
+  .seva-card,
+  .prod-card
+) {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.86) 100%) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+  border-radius: 22px !important;
+  box-shadow:
+    0 16px 38px rgba(15, 23, 42, 0.07),
+    0 4px 12px rgba(15, 23, 42, 0.03),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95) !important;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.28s ease !important;
+}
+body:not(.home-page) :is(
+  .feature-card,
+  .vp-unit-card,
+  .event-card,
+  .news-card,
+  .board-card,
+  .rd-card,
+  .ehs-card,
+  .career-card,
+  .cert-card,
+  .pillar-card,
+  .seva-card,
+  .prod-card
+):hover {
+  transform: translateY(-4px) scale(1.006) !important;
+  border-color: rgba(0, 96, 57, 0.38) !important;
+  box-shadow:
+    0 24px 52px rgba(15, 23, 42, 0.11),
+    0 6px 18px rgba(0, 136, 170, 0.10),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1) !important;
+}
+
+
