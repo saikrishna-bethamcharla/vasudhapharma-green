@@ -16585,9 +16585,252 @@
     }
   </style>
 
+  <style id="vp-prod-stack-style">
+    #products.focus-areas.page-section,
+    #products .container {
+      overflow: visible !important;
+    }
+    .vp-prod-jumpbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 1080px;
+      margin: 0 auto 28px;
+    }
+    .vp-prod-jump-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(8px) saturate(150%);
+      -webkit-backdrop-filter: blur(8px) saturate(150%);
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .vp-prod-jump-btn:hover,
+    .vp-prod-jump-btn.is-active {
+      color: #ffffff;
+      border-color: #0f766e;
+      background: #0f766e;
+      transform: translateY(-1px);
+    }
+    #products .prod-grid {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 44px !important;
+      max-width: 1080px !important;
+      width: 100% !important;
+      margin: 16px auto 0 !important;
+      padding-bottom: 70px !important;
+      position: relative !important;
+      overflow: visible !important;
+    }
+    html body #products .prod-grid .prod-card {
+      position: sticky !important;
+      top: calc(124px + var(--vp-stack-i, 0) * 47px) !important;
+      z-index: calc(10 + var(--vp-stack-i, 0)) !important;
+      width: 100% !important;
+      max-width: 1080px !important;
+      height: auto !important;
+      min-height: 268px !important;
+      padding: 13px 34px 22px !important;
+      box-sizing: border-box !important;
+      display: grid !important;
+      grid-template-columns: 1fr 390px !important;
+      gap: 36px !important;
+      align-items: start !important;
+      border-radius: 24px !important;
+      overflow: hidden !important;
+      text-decoration: none !important;
+      background: rgba(255, 255, 255, 0.48) !important;
+      backdrop-filter: blur(8px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(150%) !important;
+      border: 1px solid rgba(15, 23, 42, 0.1) !important;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+      border-left: 1.5px solid rgba(255, 255, 255, 0.90) !important;
+      box-shadow:
+        0 20px 48px rgba(15, 23, 42, 0.09),
+        0 4px 14px rgba(15, 23, 42, 0.04),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px rgba(15, 23, 42, 0.03) !important;
+      transform-origin: center top !important;
+      transform: translate3d(0, 0, 0) scale(var(--vp-card-scale, 1)) !important;
+      opacity: var(--vp-card-opacity, 1) !important;
+      will-change: transform, opacity;
+      transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1), background 150ms ease !important;
+    }
+    html body #products .prod-grid .prod-card:hover {
+      background: rgba(255, 255, 255, 0.62) !important;
+      border-color: rgba(13, 148, 136, 0.45) !important;
+      border-top-color: rgba(255, 255, 255, 1) !important;
+      box-shadow:
+        0 26px 58px rgba(15, 23, 42, 0.13),
+        0 6px 18px rgba(13, 148, 136, 0.10),
+        inset 0 1.5px 1px rgba(255, 255, 255, 1) !important;
+    }
+    #products .prod-grid .prod-card .prod-body {
+      order: 1 !important;
+      background: transparent !important;
+      padding: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      align-self: stretch !important;
+      min-width: 0 !important;
+    }
+    #products .prod-grid .prod-card .prod-body::before {
+      content: none !important;
+      display: none !important;
+    }
+    #products .prod-grid .prod-card .prod-head {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 14px !important;
+      margin-bottom: 14px !important;
+    }
+    #products .prod-grid .prod-card .prod-head h3 {
+      font-family: 'Montserrat', 'Inter', -apple-system, sans-serif !important;
+      font-size: clamp(18px, 1.65vw, 22px) !important;
+      font-weight: 800 !important;
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+      margin: 0 !important;
+      line-height: 1.2 !important;
+      letter-spacing: -0.02em !important;
+    }
+    #products .prod-grid .prod-card .prod-total {
+      flex: 0 0 auto !important;
+      font-size: 12.5px !important;
+      font-weight: 700 !important;
+      color: #0f766e !important;
+      background: #f0fdfa !important;
+      border: 1px solid #99f6e4 !important;
+      padding: 4px 12px !important;
+      border-radius: 999px !important;
+      white-space: nowrap !important;
+    }
+    #products .prod-grid .prod-card .prod-body p {
+      font-size: 15px !important;
+      line-height: 1.68 !important;
+      color: #475569 !important;
+      margin: 0 0 24px !important;
+      max-width: 56ch !important;
+      flex: 1 0 auto !important;
+    }
+    #products .prod-grid .prod-card .prod-more {
+      display: inline-flex !important;
+      align-items: center !important;
+      align-self: flex-start !important;
+      gap: 10px !important;
+      padding: 10px 20px !important;
+      border-radius: 999px !important;
+      background: #f0fdfa !important;
+      border: 1px solid #5eead4 !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      letter-spacing: 1px !important;
+      text-transform: uppercase !important;
+      color: #0f766e !important;
+      text-decoration: none !important;
+      transition: background 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms ease, gap 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms ease !important;
+    }
+    #products .prod-grid .prod-card:hover .prod-more {
+      color: #ffffff !important;
+      background: #0f766e !important;
+      border-color: #0f766e !important;
+      gap: 14px !important;
+    }
+    #products .prod-grid .prod-card .prod-media {
+      order: 2 !important;
+      position: relative !important;
+      width: 100% !important;
+      height: 240px !important;
+      min-height: 240px !important;
+      max-height: 240px !important;
+      border-radius: 18px !important;
+      overflow: hidden !important;
+      background: #f1f5f9 !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08) !important;
+    }
+    #products .prod-grid .prod-card .prod-media img,
+    #products .prod-grid .prod-card:hover .prod-media img,
+    #products .prod-grid .prod-card .prod-media video,
+    #products .prod-grid .prod-card:hover .prod-media video {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block !important;
+      animation: none !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    @media (max-width: 960px) {
+      html body #products .prod-grid .prod-card {
+        grid-template-columns: 1fr 300px !important;
+        gap: 24px !important;
+        padding: 24px 26px !important;
+      }
+      #products .prod-grid .prod-card .prod-media {
+        height: 210px !important;
+        min-height: 210px !important;
+        max-height: 210px !important;
+      }
+    }
+    @media (max-width: 767px) {
+      .vp-prod-jumpbar {
+        display: none;
+      }
+      #products .prod-grid {
+        gap: 24px !important;
+      }
+      html body #products .prod-grid .prod-card {
+        position: relative !important;
+        top: auto !important;
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+        min-height: auto !important;
+        padding: 20px !important;
+        border-radius: 20px !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      #products .prod-grid .prod-card .prod-media {
+        order: 1 !important;
+        height: 190px !important;
+        min-height: 190px !important;
+        max-height: 190px !important;
+        border-radius: 14px !important;
+      }
+      #products .prod-grid .prod-card .prod-body {
+        order: 2 !important;
+        padding: 0 !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html body #products .prod-grid .prod-card {
+        transform: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
   <section class="focus-areas page-section" id="products" data-section="products">
     <span id="product-categories"></span>
     <div class="container">
+
+      <div class="vp-prod-jumpbar" id="vpProdJumpbar" aria-label="Jump to product category"></div>
 
       <div class="prod-grid">
         <!-- VP_PRODUCT_CARDS_START -->
@@ -18759,6 +19002,103 @@ document.addEventListener('DOMContentLoaded', function () {
 
   <script src="assets/js/b2b-upgrades.js" defer></script>
   <script src="assets/js/sustainability-gate.js" defer></script>
+  <script id="vp-prod-stack-script">
+    (function() {
+      var grid = document.querySelector('#products .prod-grid');
+      if (!grid) return;
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.prod-card'));
+      if (!cards.length) return;
+
+      var jumpbar = document.getElementById('vpProdJumpbar');
+      var jumpBtns = [];
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var mobileQuery = window.matchMedia('(max-width: 767px)');
+
+      cards.forEach(function(card, idx) {
+        card.style.setProperty('--vp-stack-i', idx);
+        if (jumpbar) {
+          var h3 = card.querySelector('.prod-head h3');
+          var label = h3 ? h3.textContent.trim() : ('Category ' + (idx + 1));
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'vp-prod-jump-btn' + (idx === 0 ? ' is-active' : '');
+          btn.textContent = label;
+          btn.addEventListener('click', function() {
+            var targetTop = getNaturalCardTop(idx) - (124 + idx * 47) + 2;
+            window.scrollTo({
+              top: Math.max(0, targetTop),
+              behavior: reduceMotion.matches ? 'auto' : 'smooth'
+            });
+          });
+          jumpbar.appendChild(btn);
+          jumpBtns.push(btn);
+        }
+      });
+
+      function getNaturalCardTop(targetIdx) {
+        var gridTop = grid.getBoundingClientRect().top + window.scrollY;
+        var gap = parseFloat(window.getComputedStyle(grid).rowGap || window.getComputedStyle(grid).gap || '44') || 44;
+        var offset = 0;
+        for (var i = 0; i < targetIdx; i++) {
+          offset += cards[i].offsetHeight + gap;
+        }
+        return gridTop + offset;
+      }
+
+      var rafId = null;
+      function updateStack() {
+        rafId = null;
+        if (reduceMotion.matches || mobileQuery.matches) {
+          cards.forEach(function(card) {
+            card.style.removeProperty('--vp-card-scale');
+            card.style.removeProperty('--vp-card-opacity');
+          });
+          return;
+        }
+
+        var activeIdx = 0;
+        for (var i = 0; i < cards.length; i++) {
+          var rect = cards[i].getBoundingClientRect();
+          var stickyTop = 124 + i * 47;
+          if (rect.top <= stickyTop + 40) {
+            activeIdx = i;
+          }
+
+          if (i < cards.length - 1) {
+            var nextRect = cards[i + 1].getBoundingClientRect();
+            var nextStickyTop = 124 + (i + 1) * 47;
+            var cardH = Math.max(220, cards[i].offsetHeight);
+            var dist = nextRect.top - nextStickyTop;
+            var progress = 1 - Math.min(1, Math.max(0, dist / cardH));
+            var scale = 1 - progress * 0.032;
+            var opacity = 1 - progress * 0.08;
+            cards[i].style.setProperty('--vp-card-scale', scale.toFixed(4));
+            cards[i].style.setProperty('--vp-card-opacity', opacity.toFixed(3));
+          } else {
+            cards[i].style.setProperty('--vp-card-scale', '1');
+            cards[i].style.setProperty('--vp-card-opacity', '1');
+          }
+        }
+
+        for (var j = 0; j < jumpBtns.length; j++) {
+          if (j === activeIdx) jumpBtns[j].classList.add('is-active');
+          else jumpBtns[j].classList.remove('is-active');
+        }
+      }
+
+      function onScrollOrResize() {
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(updateStack);
+        }
+      }
+
+      window.addEventListener('scroll', onScrollOrResize, { passive: true });
+      window.addEventListener('resize', onScrollOrResize, { passive: true });
+      if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onScrollOrResize);
+      if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onScrollOrResize);
+      updateStack();
+    })();
+  </script>
   <script src="assets/js/vp-hyperframe-bg.js?v=1" defer></script>
 </body>
 </html>
