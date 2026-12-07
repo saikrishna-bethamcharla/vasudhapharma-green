@@ -144,8 +144,9 @@ html body :is(
 }
 
 html body .vik-panel,
-html body .mfg-reg-logo-box {
-  background: rgba(255, 255, 255, 0.36) !important;
+html body .mfg-reg-logo-box,
+html body .mfg-reg-showcase {
+  background: rgba(255, 255, 255, 0.26) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
