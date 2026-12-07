@@ -16,9 +16,14 @@
   mask-image: radial-gradient(ellipse 74% 76% at 50% 50%, #000 56%, transparent 96%);
 }
 
-.hero {
+.hero,
+html body .mfg-hero-wrap {
   position: relative;
   z-index: 3;
+}
+
+html body .mfg-hero-wrap .pipeline-section {
+  background: transparent !important;
 }
 
 html body .page-section:not(.hero),
