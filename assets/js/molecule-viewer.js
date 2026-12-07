@@ -444,9 +444,13 @@
 
       if (filtered.length === 0) {
         var emptyWrap = document.createElement('div');
-        emptyWrap.className = 'vp-mol-empty-msg';
+        emptyWrap.className = 'vp-mol-empty-msg vp-empty-state';
         var label = activeSearchQuery || activeTherapeutic;
-        emptyWrap.innerHTML = 'No molecules match "' + label.replace(/</g, '&lt;') + '". <button type="button" class="vp-mol-reset-link">Reset search</button>';
+        emptyWrap.innerHTML =
+          '<div class="vp-empty-icon"><i class="fas fa-atom" aria-hidden="true"></i></div>' +
+          '<h4 class="vp-empty-title">No matching molecules</h4>' +
+          '<p class="vp-empty-desc">No portfolio molecules match "' + label.replace(/</g, '&lt;') + '". Try another name, CAS number, or therapeutic category.</p>' +
+          '<div class="vp-empty-actions"><button type="button" class="vp-empty-btn vp-mol-reset-link">Reset Search &amp; Filters</button></div>';
         var resetBtn = emptyWrap.querySelector('.vp-mol-reset-link');
         resetBtn.addEventListener('click', function() {
           activeSearchQuery = '';

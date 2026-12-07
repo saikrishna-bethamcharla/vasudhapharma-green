@@ -7013,7 +7013,7 @@
   </script>
   <link rel="stylesheet" href="assets/css/vasudha-3d-scroll.css">
   <link rel="stylesheet" href="assets/css/site-header-canonical.css?v=3.3">
-  <link rel="stylesheet" href="assets/css/vp-hyperframe-bg.css?v=12">
+  <link rel="stylesheet" href="assets/css/vp-hyperframe-bg.css?v=13">
 </head>
 <body>
   <div id="vp3dProgressBar" aria-hidden="true"></div>
@@ -8419,8 +8419,20 @@ function vpNorm(j){
 
     listEl.innerHTML = "";
     if (!jobs.length) {
-      listEl.innerHTML = "<div class='careers-empty' style='padding:32px 16px; text-align:center; color:#64748b;'><i class='fas fa-search' style='font-size:24px; color:#cbd5e1; margin-bottom:12px; display:block;'></i>No positions match your search criteria. <br><a href='careers.html#openings' style='color:#006039; font-weight:600; margin-top:8px; display:inline-block;'>Clear search filters &rarr;</a></div>";
-      detailEl.innerHTML = "<div class='job-empty-detail'><p>Please adjust your search criteria or submit a general application below.</p></div>";
+      listEl.innerHTML =
+        "<div class='careers-empty vp-empty-state'>" +
+          "<div class='vp-empty-icon'><i class='fas fa-briefcase' aria-hidden='true'></i></div>" +
+          "<h4 class='vp-empty-title'>No matching positions</h4>" +
+          "<p class='vp-empty-desc'>No open roles match your current search or department filter.</p>" +
+          "<div class='vp-empty-actions'><a href='careers.html#openings' class='vp-empty-btn'>Clear Search Filters</a></div>" +
+        "</div>";
+      detailEl.innerHTML =
+        "<div class='job-empty-detail vp-empty-state'>" +
+          "<div class='vp-empty-icon'><i class='fas fa-user-plus' aria-hidden='true'></i></div>" +
+          "<h4 class='vp-empty-title'>Don&rsquo;t see the right role?</h4>" +
+          "<p class='vp-empty-desc'>Adjust your search criteria or submit a general application to join Vasudha Pharma&rsquo;s talent community.</p>" +
+          "<div class='vp-empty-actions'><a href='#general-apply' class='vp-empty-btn'>Submit General Application</a></div>" +
+        "</div>";
       return;
     }
 
@@ -8537,6 +8549,6 @@ function vpNorm(j){
 
 <script src="assets/js/vasudha-3d-scroll.js" defer></script>
   <script src="assets/js/sustainability-gate.js" defer></script>
-  <script src="assets/js/vp-hyperframe-bg.js?v=3" defer></script>
+  <script src="assets/js/vp-hyperframe-bg.js?v=4" defer></script>
 </body>
 </html>

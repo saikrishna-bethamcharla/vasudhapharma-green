@@ -249,3 +249,88 @@ html body .section-header[style*="text-align:center"] p {
   margin-right: auto !important;
   text-align: center !important;
 }
+
+/* Unified Frosted-Glass Empty States across Site */
+html body .vp-empty-state,
+html body .api-no-results:not([hidden]),
+html body .vp-mol-empty-msg,
+html body .careers-empty,
+html body .job-empty-detail,
+html body .vp-countries-empty-state {
+  background: rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter: blur(10px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(150%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  border-radius: 20px !important;
+  padding: 38px 24px !important;
+  text-align: center !important;
+  max-width: 560px !important;
+  margin: 24px auto !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06) !important;
+  color: #1e293b !important;
+}
+.vp-empty-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(0, 136, 170, 0.14) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: #006039;
+  font-size: 20px;
+}
+.vp-empty-title {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin: 0 0 6px !important;
+}
+.vp-empty-desc {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: #475569 !important;
+  max-width: 42ch;
+  margin: 0 auto 18px !important;
+}
+.vp-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.vp-empty-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #006039 0%, #0088AA 100%);
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 96, 57, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.vp-empty-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(0, 136, 170, 0.28);
+}
+.vp-empty-btn-secondary {
+  background: rgba(255, 255, 255, 0.85);
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  border: 1px solid #cbd5e1;
+  box-shadow: none;
+}
+.vp-empty-btn-secondary:hover {
+  background: #ffffff;
+  border-color: #006039;
+}

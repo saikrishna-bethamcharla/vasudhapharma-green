@@ -87,6 +87,30 @@
       if (latestReached) {
         latestReached.classList.add('is-active');
       }
+
+      // Show empty state if a filter has zero visible milestones
+      let emptyEl = wrap.querySelector('#mrEmptyState');
+      const hasVisible = items.some(item => !item.classList.contains('is-hidden'));
+      if (!hasVisible) {
+        if (!emptyEl) {
+          emptyEl = document.createElement('div');
+          emptyEl.id = 'mrEmptyState';
+          emptyEl.className = 'vp-empty-state';
+          emptyEl.innerHTML =
+            '<div class="vp-empty-icon"><i class="fas fa-timeline" aria-hidden="true"></i></div>' +
+            '<h4 class="vp-empty-title">No milestones in this category</h4>' +
+            '<p class="vp-empty-desc">Try selecting another category or view the complete corporate journey since 1994.</p>' +
+            '<div class="vp-empty-actions"><button type="button" class="vp-empty-btn" id="mrResetFilterBtn">Show All Milestones</button></div>';
+          wrap.appendChild(emptyEl);
+          emptyEl.querySelector('#mrResetFilterBtn').addEventListener('click', function () {
+            const allBtn = document.querySelector('.mr-filter-btn[data-filter="all"]');
+            if (allBtn) allBtn.click();
+          });
+        }
+        emptyEl.hidden = false;
+      } else if (emptyEl) {
+        emptyEl.hidden = true;
+      }
     }
 
     function step() {

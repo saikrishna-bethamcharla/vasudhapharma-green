@@ -131,9 +131,30 @@
     tick();
   }
 
+  function initEmptyStateResets() {
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.vp-catalog-reset-btn') : null;
+      if (!btn) return;
+      var sec = btn.closest('section, .container') || document;
+      var inputs = sec.querySelectorAll('input[type="search"], input[type="text"], .api-search-input');
+      for (var i = 0; i < inputs.length; i++) {
+        if (inputs[i].value) {
+          inputs[i].value = '';
+          inputs[i].dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }
+      var allChip = sec.querySelector('[data-filter="all"], [data-cat="all"], .filter-btn.first');
+      if (allChip) allChip.click();
+    });
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHyperframeBg);
+    document.addEventListener('DOMContentLoaded', function () {
+      initHyperframeBg();
+      initEmptyStateResets();
+    });
   } else {
     initHyperframeBg();
+    initEmptyStateResets();
   }
 })();

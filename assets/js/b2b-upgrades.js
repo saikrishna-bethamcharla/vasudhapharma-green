@@ -699,7 +699,7 @@
 
     if (tbody) {
       if (cart.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:32px 16px; color:#64748b; font-size:13.5px;"><div style="font-size:32px; margin-bottom:8px;">&#128230;</div>No products in your RFQ list yet.<br><span style="font-size:12px; color:#94a3b8;">Click <strong>+ RFQ</strong> on any product row to add it here.</span></td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:36px 20px; color:#475569;"><div class="vp-empty-icon" style="margin-bottom:12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-4.5 8A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-3L14 9V3"/></svg></div><div class="vp-empty-title" style="font-size:15.5px;">Your RFQ shortlist is empty</div><p class="vp-empty-desc" style="font-size:13px; margin-bottom:14px;">Click <strong>+ RFQ</strong> on any API, intermediate, or pellet row to add molecules for bulk quotation.</p><a href="apis.html#apis" class="vp-empty-btn" style="padding:8px 18px; font-size:12.5px;">Browse Product Catalog</a></td></tr>';
       } else {
         tbody.innerHTML = cart.map(function (item, idx) {
           var catClass = 'vp-rfq-cat-api';
