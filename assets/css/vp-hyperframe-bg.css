@@ -205,3 +205,16 @@ html body .about-sub-section > .container > h3 {
     drop-shadow(0 0 10px rgba(255, 255, 255, 0.96))
     drop-shadow(0 1px 3px rgba(255, 255, 255, 0.92)) !important;
 }
+
+/* Emerald-to-Cyan Gradient Accent (matching 90+ Nations / CTA heading style) */
+html body #globalEventsSection .vp-events-heading span,
+html body .vp-events-heading span,
+html body .news-section .section-title span,
+html body .section-header .section-title span,
+html body .cta-banner h2 span {
+  background: linear-gradient(135deg, #059669 0%, #0088AA 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
