@@ -1,6 +1,6 @@
 /**
  * Vasudha Pharma — Milestones & Corporate Journey Roadmap
- * Dynamic Thematic Filtering & Layout Synchronization
+ * Dynamic Thematic Filtering, Layout Synchronization & Scroll-Driven Spine Fill
  */
 
 (function () {
@@ -13,22 +13,117 @@
     const filterBtns = document.querySelectorAll('.mr-filter-btn');
     const items = Array.from(wrap.querySelectorAll('.mr-item'));
 
-    function recomputeAlternation() {
-      // If mobile width (<768px), CSS stacks all items on the right of the spine
-      if (window.innerWidth <= 768) return;
+    // Inject GPU-composited scroll progress spine & leading glow bead
+    let spine = wrap.querySelector('.mr-spine-progress');
+    if (!spine) {
+      spine = document.createElement('div');
+      spine.className = 'mr-spine-progress';
+      spine.setAttribute('aria-hidden', 'true');
+      wrap.insertBefore(spine, wrap.firstChild);
+    }
 
-      let visibleCount = 0;
+    let tip = wrap.querySelector('.mr-spine-tip');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.className = 'mr-spine-tip';
+      tip.setAttribute('aria-hidden', 'true');
+      wrap.insertBefore(tip, spine.nextSibling);
+    }
+
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let rafId = null;
+
+    function computeTargetProgress() {
+      const rect = wrap.getBoundingClientRect();
+      const totalH = Math.max(1, rect.height);
+      const playheadY = window.innerHeight * 0.52;
+      const raw = (playheadY - rect.top) / totalH;
+      targetProgress = Math.min(1, Math.max(0, raw));
+    }
+
+    function applyVisualState(progress) {
+      wrap.style.setProperty('--mr-progress', progress.toFixed(4));
+
+      const totalH = Math.max(1, wrap.offsetHeight);
+      const fillPx = progress * totalH;
+
+      // Update leading tip bead
+      if (progress > 0.004 && progress < 0.996) {
+        tip.style.top = fillPx.toFixed(1) + 'px';
+        tip.style.opacity = '1';
+        tip.style.transform = 'translate(-50%, -50%) scale(1)';
+      } else {
+        tip.style.opacity = '0';
+        tip.style.transform = 'translate(-50%, -50%) scale(0.4)';
+      }
+
+      // Pop each milestone pin when the filled spine reaches it
+      let latestReached = null;
       items.forEach(item => {
-        if (!item.classList.contains('is-hidden')) {
-          item.classList.remove('left', 'right');
-          if (visibleCount % 2 === 0) {
-            item.classList.add('left');
-          } else {
-            item.classList.add('right');
-          }
-          visibleCount++;
+        if (item.classList.contains('is-hidden')) {
+          item.classList.remove('is-reached', 'is-active');
+          return;
         }
+        const pin = item.querySelector('.mr-pin');
+        const pinOffset = item.offsetTop + (pin ? pin.offsetTop + pin.offsetHeight * 0.5 : 24);
+        if (fillPx >= pinOffset - 4) {
+          item.classList.add('is-reached');
+          latestReached = item;
+        } else {
+          item.classList.remove('is-reached');
+        }
+        item.classList.remove('is-active');
       });
+
+      if (latestReached) {
+        latestReached.classList.add('is-active');
+      }
+    }
+
+    function step() {
+      rafId = null;
+      if (reduceMotion) {
+        currentProgress = 1;
+        applyVisualState(1);
+        return;
+      }
+
+      const diff = targetProgress - currentProgress;
+      if (Math.abs(diff) > 0.0008) {
+        currentProgress += diff * 0.14;
+        applyVisualState(currentProgress);
+        rafId = window.requestAnimationFrame(step);
+      } else {
+        currentProgress = targetProgress;
+        applyVisualState(currentProgress);
+      }
+    }
+
+    function requestTick() {
+      computeTargetProgress();
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(step);
+      }
+    }
+
+    function recomputeAlternation() {
+      if (window.innerWidth > 768) {
+        let visibleCount = 0;
+        items.forEach(item => {
+          if (!item.classList.contains('is-hidden')) {
+            item.classList.remove('left', 'right');
+            if (visibleCount % 2 === 0) {
+              item.classList.add('left');
+            } else {
+              item.classList.add('right');
+            }
+            visibleCount++;
+          }
+        });
+      }
+      requestTick();
     }
 
     filterBtns.forEach(btn => {
@@ -58,10 +153,11 @@
       });
     });
 
-    window.addEventListener('resize', recomputeAlternation);
+    window.addEventListener('scroll', requestTick, { passive: true });
+    window.addEventListener('resize', recomputeAlternation, { passive: true });
 
-    // Initial check
     recomputeAlternation();
+    requestTick();
   }
 
   if (document.readyState === 'loading') {

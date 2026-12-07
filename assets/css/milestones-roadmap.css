@@ -167,7 +167,7 @@
   padding: 20px 0 40px;
 }
 
-/* Central Timeline Spine */
+/* Central Timeline Spine (initially transparent, filled dynamically on scroll) */
 .mr-timeline-wrap::before {
   content: '';
   position: absolute;
@@ -176,10 +176,44 @@
   left: 50%;
   width: 4px;
   transform: translateX(-50%);
-  background: linear-gradient(180deg, var(--mr-primary) 0%, #10b981 60%, var(--mr-primary-dark) 100%);
+  background: transparent;
   border-radius: 4px;
-  box-shadow: 0 0 14px var(--mr-glow);
+  box-shadow: none;
   z-index: 1;
+}
+
+.mr-spine-progress {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  transform-origin: top center;
+  transform: translateX(-50%) scaleY(var(--mr-progress, 0));
+  background: linear-gradient(180deg, #006039 0%, #10b981 55%, #0088AA 100%);
+  border-radius: 4px;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.38);
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mr-spine-tip {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 14px 4px rgba(16, 185, 129, 0.55);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+  will-change: top, transform, opacity;
+  transition: opacity 0.25s ease;
 }
 
 /* Milestone Item Row */
@@ -218,11 +252,39 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #ffffff;
-  border: 4px solid var(--mr-primary);
-  box-shadow: 0 0 0 4px rgba(14, 143, 108, 0.2), 0 4px 10px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.9);
+  border: 3px solid rgba(148, 163, 184, 0.45);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
   z-index: 3;
-  transition: transform 0.25s ease, background-color 0.25s ease;
+  transform: scale(0.88);
+  transition:
+    transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.32s ease,
+    border-color 0.32s ease,
+    box-shadow 0.35s ease;
+}
+
+.mr-pin::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(16, 185, 129, 0.65);
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+@keyframes mrPinPop {
+  0%   { transform: scale(0.88); }
+  45%  { transform: scale(1.42); }
+  75%  { transform: scale(0.96); }
+  100% { transform: scale(1.12); }
+}
+
+@keyframes mrPinRipple {
+  0%   { opacity: 0.85; transform: scale(0.9); }
+  100% { opacity: 0; transform: scale(2.5); }
 }
 
 .mr-item.left .mr-pin {
@@ -233,9 +295,26 @@
   left: -10px;
 }
 
+.mr-item.is-reached .mr-pin {
+  transform: scale(1.12);
+  background: linear-gradient(135deg, #006039 0%, #10b981 60%, #0088AA 100%);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.22), 0 6px 16px rgba(0, 96, 57, 0.28);
+  animation: mrPinPop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.mr-item.is-reached .mr-pin::after {
+  animation: mrPinRipple 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mr-item.is-active .mr-card {
+  border-color: rgba(16, 185, 129, 0.38) !important;
+  box-shadow: 0 18px 42px rgba(0, 96, 57, 0.10) !important;
+}
+
 .mr-item:hover .mr-pin {
   transform: scale(1.3);
-  background: var(--mr-primary);
+  background: linear-gradient(135deg, #006039 0%, #10b981 60%, #0088AA 100%);
   border-color: #ffffff;
   box-shadow: 0 0 0 6px rgba(14, 143, 108, 0.3);
 }
@@ -403,6 +482,15 @@
   .mr-timeline-wrap::before {
     left: 20px;
     transform: none;
+  }
+
+  .mr-spine-progress {
+    left: 20px;
+    transform: scaleY(var(--mr-progress, 0));
+  }
+
+  .mr-spine-tip {
+    left: 22px;
   }
 
   /* Stack All Milestone Items to Full Width on Right of Spine */
