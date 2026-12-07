@@ -1235,28 +1235,11 @@
     #products {
       position: relative !important;
       z-index: 5 !important;
-      background: linear-gradient(180deg, transparent 0px, transparent 430px, rgba(248, 250, 252, 0.84) 490px, rgba(248, 250, 252, 0.84) 100%) !important;
+      background: linear-gradient(180deg, transparent 0px, transparent 430px, #f8fafc 490px, #f8fafc 100%) !important;
       border-top: none !important;
       margin-top: -220px !important;
       padding: 480px 0 90px !important;
       overflow: visible !important;
-    }
-    .vp-hex-bg-stage {
-      position: fixed;
-      inset: 0;
-      z-index: 4;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.45s ease;
-      background: #f8fafc;
-    }
-    .vp-hex-bg-stage.is-active {
-      opacity: 1;
-    }
-    #vpHexBgCanvas {
-      display: block;
-      width: 100%;
-      height: 100%;
     }
     .vp-hero-curve-bridge {
       position: absolute;
@@ -1506,9 +1489,9 @@
       position: relative !important;
       z-index: 5 !important;
       background:
-        radial-gradient(circle at 20% 30%, rgba(20, 184, 166, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 80% 70%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
-        rgba(248, 250, 252, 0.80) !important;
+        radial-gradient(circle at 20% 30%, rgba(20, 184, 166, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(56, 189, 248, 0.09) 0%, transparent 45%),
+        #f8fafc !important;
       border-top: 1px solid rgba(226, 232, 240, 0.8) !important;
       padding: 76px 0 !important;
     }
@@ -1582,8 +1565,8 @@
       position: relative !important;
       z-index: 5 !important;
       background:
-        radial-gradient(circle at 75% 25%, rgba(20, 184, 166, 0.07) 0%, transparent 45%),
-        rgba(255, 255, 255, 0.82) !important;
+        radial-gradient(circle at 75% 25%, rgba(20, 184, 166, 0.08) 0%, transparent 45%),
+        #ffffff !important;
       border-top: 1px solid rgba(226, 232, 240, 0.8) !important;
     }
     #news-events .section-title,
@@ -1854,10 +1837,6 @@
     }
   </style>
 
-  <div class="vp-hex-bg-stage" id="vpHexBgStage" aria-hidden="true">
-    <canvas id="vpHexBgCanvas"></canvas>
-  </div>
-
   <section class="focus-areas page-section" id="products" data-section="products">
     <div class="vp-hero-curve-bridge" aria-hidden="true"></div>
     <script>
@@ -1967,170 +1946,6 @@
         } else {
           initProductsTextScrub();
         }
-      })();
-
-      // 3D Hexagon "V" Brand Backdrop for White Sections
-      (function () {
-        var stage = document.getElementById('vpHexBgStage');
-        var canvas = document.getElementById('vpHexBgCanvas');
-        var productsEl = document.getElementById('products');
-        if (!stage || !canvas || !productsEl) return;
-        var ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var w = 0, h = 0, dpr = 1;
-        var mouseX = 0, mouseY = 0;
-        var isActive = false;
-
-        function resize() {
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          w = window.innerWidth || 1280;
-          h = window.innerHeight || 800;
-          canvas.width = Math.floor(w * dpr);
-          canvas.height = Math.floor(h * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        resize();
-        window.addEventListener('resize', resize, { passive: true });
-
-        window.addEventListener('mousemove', function (e) {
-          mouseX = (e.clientX / Math.max(1, w) - 0.5) * 2;
-          mouseY = (e.clientY / Math.max(1, h) - 0.5) * 2;
-        }, { passive: true });
-
-        var palette = [
-          { stroke: 'rgba(0, 96, 57, 0.14)', stripe: 'rgba(0, 96, 57, 0.06)', vFill: 'rgba(0, 96, 57, 0.12)' },
-          { stroke: 'rgba(0, 136, 170, 0.14)', stripe: 'rgba(0, 136, 170, 0.06)', vFill: 'rgba(0, 136, 170, 0.12)' },
-          { stroke: 'rgba(236, 50, 55, 0.14)', stripe: 'rgba(236, 50, 55, 0.06)', vFill: 'rgba(236, 50, 55, 0.13)' }
-        ];
-
-        var items = [];
-        var count = 14;
-        for (var i = 0; i < count; i++) {
-          var col = i % 4 === 0 ? palette[2] : (i % 2 === 0 ? palette[0] : palette[1]);
-          items.push({
-            x: ((i * 0.6180339) % 1),
-            y: ((i * 0.381966) % 1),
-            z: 0.35 + (i % 5) * 0.15,
-            size: 46 + (i % 4) * 28,
-            rx: (i * 0.7) % 6.28,
-            ry: (i * 1.1) % 6.28,
-            rz: (i * 0.4) % 6.28,
-            vrx: (i % 2 === 0 ? 1 : -1) * (0.0022 + (i % 3) * 0.0008),
-            vry: (i % 3 === 0 ? 1 : -1) * (0.0032 + (i % 4) * 0.0007),
-            vy: 0.00018 + (i % 3) * 0.00008,
-            hasV: i % 2 === 0,
-            col: col
-          });
-        }
-
-        function project3D(px, py, pz, rx, ry, rz) {
-          var cy = Math.cos(ry), sy = Math.sin(ry);
-          var x1 = px * cy - pz * sy;
-          var z1 = px * sy + pz * cy;
-          var cx = Math.cos(rx), sx = Math.sin(rx);
-          var y2 = py * cx - z1 * sx;
-          var z2 = py * sx + z1 * cx;
-          var cz = Math.cos(rz), sz = Math.sin(rz);
-          var x3 = x1 * cz - y2 * sz;
-          var y3 = x1 * sz + y2 * cz;
-          var fov = 420 / (420 + z2);
-          return { x: x3 * fov, y: y3 * fov, s: fov };
-        }
-
-        function drawHexEmblem(it, cx, cy, scrollFactor) {
-          var rx = it.rx + mouseY * 0.28 + scrollFactor * 0.8;
-          var ry = it.ry + mouseX * 0.35 + scrollFactor * 1.1;
-          var rz = it.rz + scrollFactor * 0.25;
-          var r = it.size;
-          var pts = [];
-          for (var k = 0; k < 6; k++) {
-            var a = (Math.PI / 3) * k - Math.PI / 2;
-            pts.push(project3D(Math.cos(a) * r, Math.sin(a) * r, 0, rx, ry, rz));
-          }
-
-          ctx.save();
-          ctx.translate(cx, cy);
-
-          // Outer hexagon
-          ctx.beginPath();
-          for (var k = 0; k < 6; k++) {
-            if (k === 0) ctx.moveTo(pts[k].x, pts[k].y);
-            else ctx.lineTo(pts[k].x, pts[k].y);
-          }
-          ctx.closePath();
-          ctx.lineWidth = 1.6 * it.z;
-          ctx.strokeStyle = it.col.stroke;
-          ctx.stroke();
-
-          // Inner horizontal Vasudha lines
-          ctx.save();
-          ctx.clip();
-          ctx.strokeStyle = it.col.stripe;
-          ctx.lineWidth = 1.2 * it.z;
-          var step = r * 0.24;
-          for (var ly = -r * 0.72; ly <= r * 0.72; ly += step) {
-            var pL = project3D(-r, ly, 0, rx, ry, rz);
-            var pR = project3D(r, ly, 0, rx, ry, rz);
-            ctx.beginPath();
-            ctx.moveTo(pL.x, pL.y);
-            ctx.lineTo(pR.x, pR.y);
-            ctx.stroke();
-          }
-          ctx.restore();
-
-          // Geometric "V" mark in center
-          if (it.hasV) {
-            var vL = project3D(-r * 0.34, -r * 0.28, 6, rx, ry, rz);
-            var vB = project3D(0, r * 0.34, 6, rx, ry, rz);
-            var vR = project3D(r * 0.34, -r * 0.28, 6, rx, ry, rz);
-            ctx.beginPath();
-            ctx.moveTo(vL.x, vL.y);
-            ctx.lineTo(vB.x, vB.y);
-            ctx.lineTo(vR.x, vR.y);
-            ctx.lineWidth = Math.max(2.2, r * 0.085);
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.strokeStyle = it.col.vFill;
-            ctx.stroke();
-          }
-
-          ctx.restore();
-        }
-
-        function checkVisibility() {
-          var rect = productsEl.getBoundingClientRect();
-          var vh = window.innerHeight || 800;
-          var shouldShow = rect.top < vh * 0.45;
-          if (shouldShow !== isActive) {
-            isActive = shouldShow;
-            stage.classList.toggle('is-active', isActive);
-          }
-        }
-        window.addEventListener('scroll', checkVisibility, { passive: true });
-        checkVisibility();
-
-        function render() {
-          if (isActive) {
-            ctx.clearRect(0, 0, w, h);
-            var scrollFactor = (window.scrollY || 0) * 0.0007;
-            for (var i = 0; i < items.length; i++) {
-              var it = items[i];
-              if (!reduce) {
-                it.rx += it.vrx;
-                it.ry += it.vry;
-                it.y -= it.vy;
-                if (it.y < -0.15) it.y = 1.15;
-              }
-              var px = it.x * w + mouseX * 18 * it.z;
-              var py = ((it.y * h - (window.scrollY || 0) * 0.08 * it.z) % (h + 220) + (h + 220)) % (h + 220) - 110;
-              drawHexEmblem(it, px, py, scrollFactor * it.z);
-            }
-          }
-          if (!reduce) requestAnimationFrame(render);
-        }
-        render();
       })();
     </script>
     <div class="container">
