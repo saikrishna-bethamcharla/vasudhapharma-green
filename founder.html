@@ -7240,14 +7240,40 @@
     }
     .about-sub-section,
     .news-section,
-    .founder-gallery-section {
+    .founder-gallery-section,
+    .cta-banner {
       position: relative;
       z-index: 2;
-      background: rgba(255, 255, 255, 0.76) !important;
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
+      background: rgba(255, 255, 255, 0.28) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
-    .cta-banner,
+    .vf-seva-showcase,
+    .vf-seva-panel,
+    .vf-pillars-wrap,
+    .cta-banner .container {
+      background: rgba(255, 255, 255, 0.48) !important;
+      backdrop-filter: blur(8px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(150%) !important;
+      border-color: rgba(15, 23, 42, 0.1) !important;
+    }
+    .vf-seva-story,
+    .vf-sankalpa-box,
+    .news-card,
+    .seva-card,
+    .about-sub-section .card,
+    .fg-slide {
+      background: rgba(255, 255, 255, 0.54) !important;
+      backdrop-filter: blur(8px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(150%) !important;
+    }
+    .vf-seva-quote,
+    .vf-seva-hl-item,
+    .vf-seva-nav-bar {
+      background: rgba(255, 255, 255, 0.58) !important;
+      backdrop-filter: blur(6px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(6px) saturate(140%) !important;
+    }
     footer.vp-main-website-footer {
       position: relative;
       z-index: 3;
@@ -10262,7 +10288,7 @@
         var dy = (h - dh) / 2;
 
         ctx.save();
-        ctx.globalAlpha = 0.34;
+        ctx.globalAlpha = 0.78;
         ctx.drawImage(img, dx, dy, dw, dh);
         ctx.restore();
         lastDrawn = idx;
