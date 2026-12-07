@@ -170,3 +170,36 @@ html body:not(.home-page) :is(
 html body footer.vp-main-website-footer {
   z-index: 3;
 }
+
+/* Option 1: Soft White Readability Halo & Deeper Slate Text for Unboxed Section Typography */
+html body section:not(.hero):not(.vp-globe-section) :is(
+  .section-header p,
+  .section-desc,
+  .vp-mol-header p,
+  .vp-events-heading,
+  .foundation-intro
+),
+html body .page-section:not(.hero) > .container > p,
+html body .about-sub-section > .container > p {
+  color: #1e293b !important;
+  -webkit-text-fill-color: #1e293b !important;
+  text-shadow:
+    0 0 14px rgba(255, 255, 255, 0.96),
+    0 0 6px rgba(255, 255, 255, 0.94),
+    0 1px 2px rgba(255, 255, 255, 0.92) !important;
+}
+
+html body section:not(.hero):not(.vp-globe-section) :is(
+  .section-header h1,
+  .section-header h2,
+  .section-title,
+  .vp-mol-header h2
+),
+html body .page-section:not(.hero) > .container > h2,
+html body .page-section:not(.hero) > .container > h3,
+html body .about-sub-section > .container > h2,
+html body .about-sub-section > .container > h3 {
+  filter:
+    drop-shadow(0 0 10px rgba(255, 255, 255, 0.96))
+    drop-shadow(0 1px 3px rgba(255, 255, 255, 0.92)) !important;
+}
