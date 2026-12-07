@@ -30,19 +30,42 @@
 .media-gallery-section,
 .news-section,
 .founder-gallery-section,
-.vp-globe-section,
 .vp-video-events-section,
 .vp-mol-section,
 .vp-facilities-section,
 .ehs-detail-section,
 .ehs-plantation-section,
 .cta-banner,
-footer.vp-main-website-footer {
+footer.vp-main-website-footer,
+body #globalEventsSection.vp-video-events-section,
+body #news-events.news-section,
+body #foundation-moments.founder-gallery-section,
+body .cta-banner,
+body footer.vp-main-website-footer {
   position: relative;
   z-index: 2;
   background: rgba(255, 255, 255, 0.28) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+}
+
+/* Homepage #products curved horizon bridge -> translucent white over HyperFrames */
+body #products.focus-areas.page-section {
+  background: linear-gradient(180deg, transparent 0px, transparent 430px, rgba(255, 255, 255, 0.28) 490px, rgba(255, 255, 255, 0.28) 100%) !important;
+}
+body #products .vp-hero-curve-bridge {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, 0.28) 100%),
+    radial-gradient(160% 420px at 50% 490px,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.34) 18%,
+      rgba(209, 250, 229, 0.55) 33%,
+      rgba(16, 185, 129, 0.85) 47%,
+      rgba(0, 136, 170, 0.88) 58%,
+      #006039 69%,
+      rgba(0, 72, 43, 0.58) 79%,
+      rgba(0, 0, 0, 0) 93%
+    ) !important;
 }
 
 .vp-events-bg-scrim {
@@ -51,7 +74,7 @@ footer.vp-main-website-footer {
 
 .cta-banner .container,
 footer.vp-main-website-footer .footer-top-section,
-.vp-globe-kpi-card,
+body #products .prod-grid .prod-card,
 .focus-card,
 .news-card,
 .seva-card,
@@ -75,6 +98,10 @@ footer.vp-main-website-footer .footer-top-section,
   backdrop-filter: blur(8px) saturate(150%) !important;
   -webkit-backdrop-filter: blur(8px) saturate(150%) !important;
   border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+body #products .prod-grid .prod-card:hover {
+  background: rgba(255, 255, 255, 0.62) !important;
 }
 
 footer.vp-main-website-footer {
