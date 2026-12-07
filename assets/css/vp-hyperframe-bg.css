@@ -175,14 +175,18 @@ html body footer.vp-main-website-footer {
 
 /* Option 1: Soft White Readability Halo & Deeper Slate Text for Unboxed Section Typography */
 html body section:not(.hero):not(.vp-globe-section) :is(
+  p,
+  li,
+  td,
+  th,
   .section-header p,
   .section-desc,
+  .vp-mol-subtitle,
   .vp-mol-header p,
   .vp-events-heading,
+  .mgmt-intro,
   .foundation-intro
-),
-html body .page-section:not(.hero) > .container > p,
-html body .about-sub-section > .container > p {
+):not(.btn):not(.btn-white):not(.badge):not([class*="badge"]):not([class*="pill"]) {
   color: #1e293b !important;
   -webkit-text-fill-color: #1e293b !important;
   text-shadow:

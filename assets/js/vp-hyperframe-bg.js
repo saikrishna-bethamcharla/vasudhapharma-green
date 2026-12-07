@@ -69,7 +69,7 @@
       var dy = (h - dh) / 2;
 
       ctx.save();
-      ctx.globalAlpha = 0.78;
+      ctx.globalAlpha = 0.56;
       ctx.drawImage(img, dx, dy, dw, dh);
       ctx.restore();
       lastDrawn = idx;

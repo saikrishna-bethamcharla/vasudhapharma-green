@@ -7288,8 +7288,7 @@
       backdrop-filter: blur(8px) saturate(150%) !important;
       -webkit-backdrop-filter: blur(8px) saturate(150%) !important;
     }
-    .about-sub-section > .container > p,
-    .about-sub-section .foundation-intro,
+    .about-sub-section :is(p, li, td, th, .foundation-intro),
     .news-section .section-header p,
     .founder-gallery-section .section-header p {
       color: #1e293b !important;
@@ -10341,7 +10340,7 @@
         var dy = (h - dh) / 2;
 
         ctx.save();
-        ctx.globalAlpha = 0.78;
+        ctx.globalAlpha = 0.56;
         ctx.drawImage(img, dx, dy, dw, dh);
         ctx.restore();
         lastDrawn = idx;
