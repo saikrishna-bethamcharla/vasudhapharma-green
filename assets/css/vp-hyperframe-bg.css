@@ -239,3 +239,12 @@ html body .scroll-top-btn:hover,
 html body #scrollTopBtn:hover {
   background: #006039 !important;
 }
+
+html body .section-header[style*="text-align: center"] .section-desc,
+html body .section-header[style*="text-align:center"] .section-desc,
+html body .section-header[style*="text-align: center"] p,
+html body .section-header[style*="text-align:center"] p {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+}
