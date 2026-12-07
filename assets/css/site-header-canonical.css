@@ -2356,7 +2356,6 @@ body:not(.home-page) :is(
   .seva-card,
   .prod-card
 ):hover {
-  transform: translateY(-4px) scale(1.006) !important;
   border-color: rgba(0, 96, 57, 0.38) !important;
   box-shadow:
     0 24px 52px rgba(15, 23, 42, 0.11),

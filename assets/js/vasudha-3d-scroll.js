@@ -181,7 +181,7 @@
   /* ==========================================================================
      3. Interactive 3D Magnetic Card Tilt
      ========================================================================== */
-  var tiltSelector = '.feature-card, .product-card, .stat-item, .vp-event-card, .vp-unit-card, .pillar-card, .cert-card';
+  var tiltSelector = '.feature-card, .product-card, .prod-card, .stat-item, .vp-event-card, .vp-glass-event-card, .event-card, .news-card, .vp-unit-card, .pillar-card, .cert-card, .board-card, .rd-card, .ehs-card, .career-card, .seva-card, .cta-banner .container';
   var tiltCards = document.querySelectorAll(tiltSelector);
 
   tiltCards.forEach(function (card) {
