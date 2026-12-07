@@ -19,29 +19,27 @@
   z-index: 3;
 }
 
-.page-section:not(.hero),
-.about-sub-section,
-.about-section,
-.focus-areas,
-.pipeline-section,
-.footprint-section,
-.mfg-qc-hub,
-.accred-section,
-.media-gallery-section,
-.news-section,
-.founder-gallery-section,
-.vp-video-events-section,
-.vp-mol-section,
-.vp-facilities-section,
-.ehs-detail-section,
-.ehs-plantation-section,
-.cta-banner,
-footer.vp-main-website-footer,
-body #globalEventsSection.vp-video-events-section,
-body #news-events.news-section,
-body #foundation-moments.founder-gallery-section,
-body .cta-banner,
-body footer.vp-main-website-footer {
+html body .page-section:not(.hero),
+html body .about-sub-section,
+html body .about-section,
+html body .focus-areas,
+html body .pipeline-section,
+html body .footprint-section,
+html body .mfg-qc-hub,
+html body .accred-section,
+html body .media-gallery-section,
+html body .news-section,
+html body .founder-gallery-section,
+html body .vp-video-events-section,
+html body .vp-mol-section,
+html body .vp-facilities-section,
+html body .ehs-detail-section,
+html body .ehs-plantation-section,
+html body .cta-banner,
+html body footer.vp-main-website-footer,
+html body #globalEventsSection.vp-video-events-section,
+html body #news-events.news-section,
+html body #foundation-moments.founder-gallery-section {
   position: relative;
   z-index: 2;
   background: rgba(255, 255, 255, 0.28) !important;
@@ -50,10 +48,10 @@ body footer.vp-main-website-footer {
 }
 
 /* Homepage #products curved horizon bridge -> translucent white over HyperFrames */
-body #products.focus-areas.page-section {
+html body #products.focus-areas.page-section {
   background: linear-gradient(180deg, transparent 0px, transparent 430px, rgba(255, 255, 255, 0.28) 490px, rgba(255, 255, 255, 0.28) 100%) !important;
 }
-body #products .vp-hero-curve-bridge {
+html body #products .vp-hero-curve-bridge {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, 0.28) 100%),
     radial-gradient(160% 420px at 50% 490px,
@@ -72,38 +70,103 @@ body #products .vp-hero-curve-bridge {
   background: transparent !important;
 }
 
-.cta-banner .container,
-footer.vp-main-website-footer .footer-top-section,
-body #products .prod-grid .prod-card,
-.focus-card,
-.news-card,
-.seva-card,
-.card,
-.fg-slide,
-.director-card,
-.milestone-card,
-.facility-card,
-.mfg-qc-card,
-.accred-card,
-.policy-card,
-.contact-card,
-.vp-loc-card,
-.vp-facility-card,
-.vp-event-card,
-.product-card,
-.therapeutic-card,
-.stat-card,
-.info-card {
+/* Exact Transparent Glassy Style (matching CTA & Footer Cards) across ALL Pages */
+html body .cta-banner .container,
+html body footer.vp-main-website-footer .footer-top-section,
+html body #products .prod-grid .prod-card,
+html body:not(.home-page) :is(
+  .feature-card,
+  .vp-unit-card,
+  .event-card,
+  .news-card,
+  .board-card,
+  .rd-card,
+  .ehs-card,
+  .career-card,
+  .cert-card,
+  .pillar-card,
+  .seva-card,
+  .prod-card,
+  .focus-card,
+  .card,
+  .fg-slide,
+  .director-card,
+  .milestone-card,
+  .facility-card,
+  .mfg-qc-card,
+  .accred-card,
+  .policy-card,
+  .contact-card,
+  .vp-loc-card,
+  .vp-facility-card,
+  .vp-fac-card,
+  .vp-event-card,
+  .product-card,
+  .therapeutic-card,
+  .stat-card,
+  .info-card,
+  .cmo-card,
+  .contact-form-card,
+  .cp-val-card,
+  .ehs-plantation-card,
+  .fa-id-card,
+  .map-card,
+  .map-place-card,
+  .mfg-reg-card,
+  .mr-card,
+  .mr-kpi-card,
+  .presence-flag-card,
+  .rnd-card,
+  .unit-card,
+  .vik-hub,
+  .vp-cdmo-dossier-card,
+  .vp-cdmo-steps-card,
+  .vp-mol-card,
+  .vp-glass-event-card
+),
+html body :is(
+  .news-card,
+  .fg-slide,
+  .vp-event-card,
+  .vp-glass-event-card
+) {
   background: rgba(255, 255, 255, 0.48) !important;
   backdrop-filter: blur(8px) saturate(150%) !important;
   -webkit-backdrop-filter: blur(8px) saturate(150%) !important;
   border-color: rgba(15, 23, 42, 0.1) !important;
 }
 
-body #products .prod-grid .prod-card:hover {
+html body .vik-panel,
+html body .mfg-reg-logo-box {
+  background: rgba(255, 255, 255, 0.36) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html body #products .prod-grid .prod-card:hover,
+html body:not(.home-page) :is(
+  .feature-card,
+  .vp-unit-card,
+  .event-card,
+  .news-card,
+  .board-card,
+  .rd-card,
+  .ehs-card,
+  .career-card,
+  .cert-card,
+  .pillar-card,
+  .seva-card,
+  .prod-card,
+  .cmo-card,
+  .mr-card,
+  .mr-kpi-card,
+  .rnd-card,
+  .unit-card,
+  .vp-fac-card
+):hover {
   background: rgba(255, 255, 255, 0.62) !important;
 }
 
-footer.vp-main-website-footer {
+html body footer.vp-main-website-footer {
   z-index: 3;
 }
