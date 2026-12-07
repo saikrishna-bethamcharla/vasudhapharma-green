@@ -7330,6 +7330,56 @@
       position: relative;
       z-index: 3;
     }
+    @property --vp-cta-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+    @keyframes vpCtaMovingBorder {
+      0%   { --vp-cta-angle: 0deg; }
+      100% { --vp-cta-angle: 360deg; }
+    }
+    html body .cta-banner .container {
+      position: relative !important;
+      isolation: isolate;
+    }
+    html body .cta-banner .container::before,
+    html body .cta-banner .container::after {
+      content: '';
+      position: absolute;
+      inset: -1.5px;
+      padding: 2px;
+      border-radius: inherit;
+      background: conic-gradient(
+        from var(--vp-cta-angle),
+        transparent 0deg,
+        transparent 245deg,
+        rgba(16, 185, 129, 0.35) 280deg,
+        #10b981 315deg,
+        #06b6d4 338deg,
+        #38bdf8 352deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 2;
+      animation: vpCtaMovingBorder 4.2s linear infinite;
+    }
+    html body .cta-banner .container::after {
+      inset: -2px;
+      padding: 3px;
+      filter: blur(8px);
+      opacity: 0.78;
+      z-index: 1;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html body .cta-banner .container::before,
+      html body .cta-banner .container::after {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
