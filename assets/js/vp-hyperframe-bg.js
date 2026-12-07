@@ -62,7 +62,7 @@
 
       var iw = img.naturalWidth || 960;
       var ih = img.naturalHeight || 540;
-      var scale = Math.min((w * 0.92) / iw, (h * 0.88) / ih);
+      var scale = Math.min(w / iw, h / ih);
       var dw = iw * scale;
       var dh = ih * scale;
       var dx = (w - dw) / 2;
