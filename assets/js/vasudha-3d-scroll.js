@@ -181,29 +181,38 @@
   /* ==========================================================================
      3. Interactive 3D Magnetic Card Tilt
      ========================================================================== */
-  var tiltSelector = '.feature-card, .product-card, .prod-card, .stat-item, .vp-event-card, .vp-glass-event-card, .event-card, .news-card, .vp-unit-card, .pillar-card, .cert-card, .board-card, .rd-card, .ehs-card, .career-card, .seva-card, .cta-banner .container';
-  var tiltCards = document.querySelectorAll(tiltSelector);
+  function initTiltCards() {
+    var tiltSelector = '.feature-card, .product-card, .prod-card, .stat-item, .vp-event-card, .vp-glass-event-card, .event-card, .news-card, .vp-unit-card, .pillar-card, .cert-card, .board-card, .rd-card, .ehs-card, .career-card, .seva-card, .cta-banner .container';
+    var tiltCards = document.querySelectorAll(tiltSelector);
 
-  tiltCards.forEach(function (card) {
-    card.classList.add('vp-3d-tilt');
+    tiltCards.forEach(function (card) {
+      if (card.dataset.vpTiltInit) return;
+      card.dataset.vpTiltInit = '1';
+      card.classList.add('vp-3d-tilt');
 
-    card.addEventListener('mousemove', function (e) {
-      var rect = card.getBoundingClientRect();
-      var x = e.clientX - rect.left;
-      var y = e.clientY - rect.top;
-      var centerX = rect.width / 2;
-      var centerY = rect.height / 2;
+      card.addEventListener('mousemove', function (e) {
+        var rect = card.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        var centerX = rect.width / 2;
+        var centerY = rect.height / 2;
 
-      var rotateX = ((y - centerY) / centerY) * -6.5; // Max 6.5deg tilt
-      var rotateY = ((x - centerX) / centerX) * 6.5;
+        var rotateX = ((y - centerY) / centerY) * -6.5; // Max 6.5deg tilt
+        var rotateY = ((x - centerX) / centerX) * 6.5;
 
-      card.style.transform = 'perspective(1000px) rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) translateZ(10px)';
+        card.style.transform = 'perspective(1000px) rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) translateZ(10px)';
+      });
+
+      card.addEventListener('mouseleave', function () {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+      });
     });
-
-    card.addEventListener('mouseleave', function () {
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
-    });
-  });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTiltCards);
+  } else {
+    initTiltCards();
+  }
 
   /* ==========================================================================
      4. Immediate Card Visibility (No Scroll-Reveal Delay)
