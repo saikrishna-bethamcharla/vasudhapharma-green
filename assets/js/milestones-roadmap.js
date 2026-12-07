@@ -59,15 +59,22 @@
         tip.style.transform = 'translate(-50%, -50%) scale(0.4)';
       }
 
-      // Pop each milestone pin when the filled spine reaches it
+      // Pop each milestone pin & smoothly fade in each card as the filled spine approaches it
+      const fadeWindow = Math.max(160, Math.min(260, window.innerHeight * 0.28));
       let latestReached = null;
       items.forEach(item => {
         if (item.classList.contains('is-hidden')) {
           item.classList.remove('is-reached', 'is-active');
+          item.style.removeProperty('--mr-card-reveal');
           return;
         }
         const pin = item.querySelector('.mr-pin');
         const pinOffset = item.offsetTop + (pin ? pin.offsetTop + pin.offsetHeight * 0.5 : 24);
+        const rawReveal = (fillPx - (pinOffset - fadeWindow)) / fadeWindow;
+        const clamped = Math.min(1, Math.max(0, rawReveal));
+        const eased = clamped * clamped * (3 - 2 * clamped);
+        item.style.setProperty('--mr-card-reveal', eased.toFixed(4));
+
         if (fillPx >= pinOffset - 4) {
           item.classList.add('is-reached');
           latestReached = item;
@@ -137,13 +144,9 @@
           const cats = (item.getAttribute('data-category') || '').split(' ');
           if (filter === 'all' || cats.includes(filter)) {
             item.classList.remove('is-hidden');
-            item.style.opacity = '0';
-            item.style.transform = 'translateY(12px)';
-            setTimeout(() => {
-              item.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
-              item.style.opacity = '1';
-              item.style.transform = 'translateY(0)';
-            }, 30);
+            item.style.removeProperty('opacity');
+            item.style.removeProperty('transform');
+            item.style.removeProperty('transition');
           } else {
             item.classList.add('is-hidden');
           }
