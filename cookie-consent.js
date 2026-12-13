@@ -3,8 +3,33 @@
   var STORAGE_KEY = 'vp_cookie_consent_v1';
 
   function init() {
+    const footer = document.querySelector('footer') || document.body;
+    const settings = document.createElement('button');
+    settings.type = 'button';
+    settings.className = 'vp-preferences';
+    settings.textContent = 'Cookie preferences';
+    footer.append(settings);
+    let choice;
+    try {
+      choice = localStorage.getItem(STORAGE_KEY);
+      ['vp_user_application','vp_bot_leads','vasudha_bot_rfqs'].forEach(key => localStorage.removeItem(key));
+    } catch {}
+    function enableAssistant() {
+      if (document.documentElement.dataset.preview) return;
+      if (!document.querySelector('link[href*="vasudha-bot.css"]') || document.querySelector('script[src*="vasudha-bot.js"]')) return;
+      const script = document.createElement('script');
+      script.src = 'assets/js/vasudha-bot.js';
+      document.head.append(script);
+    }
+    if (choice === 'accepted_all') enableAssistant();
+    settings.onclick = () => {
+      if (!document.getElementById('vpCookieBanner')) show();
+      document.getElementById('vpEssentialCookies')?.focus();
+    };
+    if (!choice) show();
+    function show() {
 
-    if (localStorage.getItem(STORAGE_KEY)) return;
+
 
     var banner = document.createElement('div');
     banner.id = 'vpCookieBanner';
@@ -14,7 +39,7 @@
       '<div class="vp-cb-inner">',
       '  <div class="vp-cb-content">',
       '    <p class="vp-cb-title">We value your privacy</p>',
-      '    <p class="vp-cb-text">We use cookies and similar technologies to enhance browsing experience, analyze traffic, and ensure seamless site operations in compliance with global standards. Read our <a href="cookies.html" class="vp-cb-link">Cookie Policy</a>.</p>',
+      '    <p class="vp-cb-text">Essential storage keeps your preferences. Accept all to enable the optional chat assistant. Read our <a href="cookies.html" class="vp-cb-link">Cookie Policy</a>.</p>',
       '  </div>',
       '  <div class="vp-cb-actions">',
       '    <button type="button" class="vp-cb-btn vp-cb-accept" id="vpAcceptCookies">Accept All</button>',
@@ -44,10 +69,10 @@
       '}',
       '.vp-cb-title { font-size: 14px; font-weight: 700; color: #0F172A; margin: 0 0 4px; letter-spacing: -0.01em; }',
       '.vp-cb-text { font-size: 12.5px; color: #475569; line-height: 1.5; margin: 0 0 14px; }',
-      '.vp-cb-link { color: #10B981; text-decoration: underline; text-underline-offset: 2px; }',
+      '.vp-cb-link { color: #047052; text-decoration: underline; text-underline-offset: 2px; }',
       '.vp-cb-actions { display: flex; gap: 10px; flex-wrap: wrap; }',
       '.vp-cb-btn { font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; border: 0; }',
-      '.vp-cb-accept { background: #10B981; color: #fff; box-shadow: 0 2px 8px rgba(29, 184, 138, 0.25); }',
+      '.vp-cb-accept { background: #047052; color: #fff; box-shadow: 0 2px 8px rgba(29, 184, 138, 0.25); }',
       '.vp-cb-accept:hover { background: #006039; transform: translateY(-1px); }',
       '.vp-cb-essential { background: #F1F5F9; color: #334155; }',
       '.vp-cb-essential:hover { background: #E2E8F0; }',
@@ -56,11 +81,25 @@
       '}'
     ].join('\n');
 
-    document.head.appendChild(style);
+    if (!document.getElementById('vp-consent-style')) {
+      style.id = 'vp-consent-style';
+      document.head.appendChild(style);
+    }
+    if (document.documentElement.dataset.preview) {
+      banner.querySelector('.vp-cb-text').textContent = 'This preview uses essential storage only. Chat and submissions are disabled.';
+      banner.querySelector('#vpAcceptCookies').remove();
+    }
     document.body.appendChild(banner);
 
     function close(type) {
-      localStorage.setItem(STORAGE_KEY, type);
+      let saved = false;
+      try { localStorage.setItem(STORAGE_KEY, type); saved = true; } catch {}
+      if (type === 'accepted_all') enableAssistant();
+      if (choice === 'accepted_all' && type === 'essential_only') {
+        if (saved) return location.reload();
+        document.querySelectorAll('#vp-bot-window,#vp-bot-launcher,#vp-bot-teaser').forEach(node => node.remove());
+      }
+      choice = type;
       banner.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
       banner.style.opacity = '0';
       banner.style.transform = 'translateY(16px)';
@@ -75,6 +114,7 @@
     if (ess) ess.addEventListener('click', function() { close('essential_only'); });
   }
 
+  }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {

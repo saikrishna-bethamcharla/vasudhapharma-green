@@ -1,0 +1,89 @@
+(() => {
+  const preview = location.hostname.endsWith('.github.io') || location.hostname.endsWith('.mytemp.website');
+  if (preview) {
+    document.documentElement.dataset.preview = 'true';
+    const robots = document.querySelector('meta[name=robots]') || document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex,nofollow';
+    document.head.append(robots);
+    for (const form of document.querySelectorAll('form:not([role=search])')) {
+      const notice = document.createElement('p');
+      notice.className = 'preview-warning';
+      notice.textContent = 'Preview only. Submissions are disabled on this site.';
+      form.prepend(notice);
+      form.querySelectorAll('input,textarea,select,button[type=submit]').forEach(el => el.disabled = true);
+      form.addEventListener('submit', e => { e.preventDefault(); e.stopImmediatePropagation(); }, true);
+    }
+  }
+
+  const header = document.querySelector('header .header-inner');
+  const nav = header?.querySelector('#mainNav');
+  if (!nav) return;
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.id = 'compact-toggle';
+  toggle.textContent = 'Menu';
+  toggle.setAttribute('aria-controls','compact-links');
+  const panel = document.createElement('nav');
+  panel.id = 'compact-links';
+  panel.setAttribute('aria-label','Mobile navigation');
+
+  function link(parent, href, label) {
+    if (!href || href.startsWith('javascript:') || [...parent.querySelectorAll('a')].some(a => a.getAttribute('href') === href)) return;
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = label.trim();
+    if (href === '#sustainability-report') a.dataset.sustainabilityGate = '1';
+    parent.append(a);
+
+  }
+  for (const item of nav.querySelectorAll('.nav-item')) {
+    const main = item.querySelector('.nav-link');
+    if (!main) continue;
+    const name = main.dataset.section;
+    const label = {rnd:'R&D',founder:'Foundation'}[name] || main.textContent.trim();
+    const sub = item.querySelectorAll('a .mm-label');
+    if (!sub.length) { link(panel,main.getAttribute('href'),label); continue; }
+    const group = document.createElement('details');
+    const title = document.createElement('summary');
+    title.textContent = label;
+    group.append(title);
+    link(group,main.getAttribute('href'),label + ' overview');
+    for (const el of sub) link(group,el.closest('a').getAttribute('href'),el.textContent);
+    if (group.childElementCount > 1) panel.append(group);
+  }
+  link(panel,'careers.html','Careers');
+  link(panel,'contact.html','Contact us');
+  link(panel,'index.html#news-events','News & events');
+  link(panel,'#sustainability-report','Sustainability report');
+  for (const a of document.querySelectorAll('.top-bar a.top-bar-dd-item')) link(panel,a.getAttribute('href'),a.textContent);
+  const language = document.querySelector('#vpLangBtn');
+  if (language) {
+    const picker = document.createElement('button');
+    picker.type = 'button';
+    picker.textContent = 'Country and language';
+    picker.className = 'vp-preferences';
+    picker.onclick = () => { expand(false); language.click(); };
+    panel.append(picker);
+  }
+  const bar = document.createElement('div');
+  bar.id = 'compact-bar';
+  bar.innerHTML = '<a href="index.html"><img alt="" width="44" height="48" src="assets/vasudha-logo.webp"><span>VASUDHA PHARMA<br>CHEM LIMITED</span></a>';
+  bar.append(toggle,panel);
+  document.body.prepend(bar);
+  header.closest('header').classList.add('wide-header');
+  function expand(open) {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent = open ? 'Close' : 'Menu';
+  }
+  expand(false);
+  toggle.onclick = () => expand(panel.hidden);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !panel.hidden) { expand(false); toggle.focus(); }
+  });
+  document.addEventListener('click', e => {
+    if (!toggle.contains(e.target) && (!panel.contains(e.target) || e.target.closest('a'))) expand(false);
+  });
+  matchMedia('(max-width: 1240px)').addEventListener('change', () => expand(false));
+})();

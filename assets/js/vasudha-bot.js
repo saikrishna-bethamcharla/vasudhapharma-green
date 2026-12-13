@@ -1233,17 +1233,6 @@
             notes: (type ? '[' + type + '] ' : '') + (requirements || 'No additional notes')
           };
 
-          // Persist lead in localStorage for offline cache
-          try {
-            const existingVp = JSON.parse(localStorage.getItem('vp_bot_leads') || '[]');
-            existingVp.unshift(payload);
-            localStorage.setItem('vp_bot_leads', JSON.stringify(existingVp.slice(0, 50)));
-
-            const existing = JSON.parse(localStorage.getItem('vasudha_bot_rfqs') || '[]');
-            existing.unshift(payload);
-            localStorage.setItem('vasudha_bot_rfqs', JSON.stringify(existing.slice(0, 50)));
-          } catch (err) {}
-
           // Live Server Dispatch: Sends email alerts to admins & logs to staff/data/enquiries.json
           try {
             fetch('enquiry.php', {

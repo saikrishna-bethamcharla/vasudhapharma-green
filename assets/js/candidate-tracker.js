@@ -194,7 +194,7 @@
         trackerPanel.classList.add('active');
 
         // Check if candidate has an active application stored locally
-        const storedApp = localStorage.getItem('vp_user_application');
+        const storedApp = sessionStorage.getItem('vp_user_application');
         if (storedApp) {
           try {
             const parsed = JSON.parse(storedApp);
@@ -257,7 +257,7 @@
       }
 
       // Check localStorage for recently submitted application
-      const stored = localStorage.getItem('vp_user_application');
+      const stored = sessionStorage.getItem('vp_user_application');
       if (stored) {
         try {
           const parsed = JSON.parse(stored);
@@ -466,7 +466,7 @@
 
         // Store locally so applicant can track immediately
         try {
-          localStorage.setItem('vp_user_application', JSON.stringify({
+          sessionStorage.setItem('vp_user_application', JSON.stringify({
             id: data.id,
             name: data.name,
             role: data.role,

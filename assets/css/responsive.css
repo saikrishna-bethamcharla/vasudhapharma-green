@@ -1,0 +1,48 @@
+#compact-bar {display:none}
+#compact-toggle, #compact-links { display:none!important }
+.vp-preferences, .preview-warning {display:block;margin:auto;padding:12px 18px;background:white;color:#00563e;border:1px solid #006349;border-radius:8px;font:600 14px system-ui}
+.vp-preferences {cursor:pointer}
+body:has(#vpCookieBanner) :is(#vp-bot-launcher,#vp-bot-teaser) {visibility:hidden!important}
+body #globalReach .vp-globe-kpi-card .vp-globe-kpi-metric {color:#66ecc4!important;-webkit-text-fill-color:#66ecc4!important}
+body .loader-name {color:#b32026!important}
+@media(max-width:1240px){
+ body:has(#compact-bar) .top-bar,html body header.wide-header:has(#mainNav) {display:none!important}
+ body #compact-bar {display:flex;position:sticky;top:0;z-index:10000;background:white;align-items:center;justify-content:space-between;padding:10px 16px;box-shadow:0 1px 8px #00352418}
+ #compact-bar > a {display:flex;align-items:center;gap:9px;text-decoration:none;font:800 clamp(12px,3.7vw,16px)/1.2 Arial;color:#006342}
+ #compact-bar img {object-fit:contain}
+ body #compact-bar #compact-toggle {display:block!important;position:static!important;flex:none;background:#006448;color:white;border:0;border-radius:8px;font:600 14px system-ui;padding:12px;min-height:44px;cursor:pointer}
+ body #compact-bar #compact-links:not([hidden]) {display:block!important;position:absolute!important;inset:100% 0 auto!important;width:100%!important;height:auto!important;max-height:calc(100dvh - 85px)!important;overflow:auto!important;background:white!important;padding:8px 18px 24px!important;box-shadow:0 12px 20px #002b2826;transform:none!important;opacity:1!important;visibility:visible!important}
+ #compact-links :is(a,summary) {display:block!important;color:#064c40!important;padding:13px 4px!important;font:600 16px/1.4 system-ui!important;border-bottom:1px solid #d7e6df;cursor:pointer;text-decoration:none}
+ #compact-links summary:after {content:'+';float:right}
+ #compact-links details[open] summary:after {content:'−'}
+ #compact-links details a {padding-left:18px!important;font-weight:400!important}
+ body #globalReach :is(.vp-globe-container,.vp-globe-stage-wrap,.vp-globe-left-col,.vp-globe-header,.vp-globe-kpi-grid,.vp-globe-kpi-card,.vp-globe-header p,.vp-globe-main-heading) {min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;height:auto!important;white-space:normal!important;transform:none!important}
+ body #globalReach .vp-globe-stage-wrap {display:flex!important;flex-direction:column!important}
+ body #globalReach .vp-globe-container {padding:24px 18px!important}
+ body #globalReach .vp-globe-left-col {padding:0!important;position:relative!important;inset:auto!important}
+ body #globalReach .vp-globe-main-heading {font-size:clamp(26px,7.8vw,44px)!important;line-height:1.14!important}
+ body #globalReach .vp-globe-kpi-grid {display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))!important;gap:12px!important}
+ body #globalReach #vpGlobeStage {position:relative!important;width:100%!important;max-width:600px!important;inset:auto!important}
+}
+body .api-cell .api-view-btn[title="Add to RFQ Cart"]:not(:hover),
+body .mr-card .mr-card-header :is(.mr-year-pill,.mr-cat-badge),
+body .unit-card .unit-card-badges .unit-badge,
+body :is(.mfg-filter-btn,.mr-filter-btn) :is(.mr-filter-count,.mfg-filter-count) {
+  color:#005b43!important;
+  background:#e5f8ef!important;
+}
+body footer.vp-main-website-footer .footer-capsule-logo .logo-text span {color:#006047!important}
+body :is(a,button,summary,[tabindex]):focus-visible {outline:3px solid #00705c;outline-offset:3px;box-shadow:0 0 0 3px white}
+#compact-links .vp-preferences {margin:12px 0}
+@media(max-width:640px) {
+ body #globalReach.vp-globe-section {padding-top:8px!important}
+ body #vpCookieBanner {max-height:65dvh;overflow:auto}
+}
+body .mr-item,body .mr-card,body .vp-events-content-container,body .vp-events-heading,body footer.vp-main-website-footer {opacity:1!important}
+body .vp-events-title-wrap .vp-events-heading {color:#10273a!important;background:#fff!important}
+body footer.vp-main-website-footer ul li a:not(.footer-circle-btn) {color:#213949!important;background-color:#fff!important}
+body #associates-partner :is(.vik-tab.is-active,h4,div[style*="color: #10B981"]) {color:#006047!important}
+@media(prefers-reduced-motion:reduce) {
+  body .mr-item, body .vp-events-content-container {animation:none!important;transform:none!important;transition:none!important}
+}
+body .vik-tabs .vik-tab.is-active, body h4[style*="color: #10B981"] {color:#006047!important}
