@@ -8,7 +8,7 @@ body .loader-name {color:#b32026!important}
 @media(max-width:1240px){
  body:has(#compact-bar) .top-bar,html body header.wide-header:has(#mainNav) {display:none!important}
  body #compact-bar {display:flex;position:sticky;top:0;z-index:10000;background:white;align-items:center;justify-content:space-between;padding:10px 16px;box-shadow:0 1px 8px #00352418}
- #compact-bar > a {display:flex;align-items:center;gap:9px;text-decoration:none;font:800 clamp(12px,3.7vw,16px)/1.2 Arial;color:#006342}
+ #compact-bar > a {display:flex;align-items:center;gap:9px;text-decoration:none;font:800 clamp(12px,3.7vw,16px)/1.2 Arial;color:#ec3237}
  #compact-bar img {object-fit:contain}
  body #compact-bar #compact-toggle {display:block!important;position:static!important;flex:none;background:#006448;color:white;border:0;border-radius:8px;font:600 14px system-ui;padding:12px;min-height:44px;cursor:pointer}
  body #compact-bar #compact-links:not([hidden]) {display:block!important;position:absolute!important;inset:100% 0 auto!important;width:100%!important;height:auto!important;max-height:calc(100dvh - 85px)!important;overflow:auto!important;background:white!important;padding:8px 18px 24px!important;box-shadow:0 12px 20px #002b2826;transform:none!important;opacity:1!important;visibility:visible!important}
