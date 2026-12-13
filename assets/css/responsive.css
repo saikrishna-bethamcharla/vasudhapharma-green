@@ -46,3 +46,13 @@ body #associates-partner :is(.vik-tab.is-active,h4,div[style*="color: #10B981"])
   body .mr-item, body .vp-events-content-container {animation:none!important;transform:none!important;transition:none!important}
 }
 body .vik-tabs .vik-tab.is-active, body h4[style*="color: #10B981"] {color:#006047!important}
+@media (max-width: 680px) {
+  .research-partners {grid-template-columns:minmax(0,1fr)!important}
+  .research-partners > * {min-width:0;overflow-wrap:anywhere}
+}
+body #catTabTrack:not(.active) {color:#42556e!important}
+body .careers-search-strip {background:#006047!important}
+body .careers-search-strip label {color:white!important}
+body .careers-search-strip button[type=submit],body button.search-submit-btn,
+body .careers-alert strong,body .careers-area strong,
+body .vp-bag-copy .logo-text span {color:#005941!important;background:white!important}

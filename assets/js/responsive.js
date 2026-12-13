@@ -52,6 +52,7 @@
     for (const el of sub) link(group,el.closest('a').getAttribute('href'),el.textContent);
     if (group.childElementCount > 1) panel.append(group);
   }
+  link(panel,'manufacturing.html#manufacturing-footprint','Manufacturing footprint in India');
   link(panel,'careers.html','Careers');
   link(panel,'contact.html','Contact us');
   link(panel,'index.html#news-events','News & events');
