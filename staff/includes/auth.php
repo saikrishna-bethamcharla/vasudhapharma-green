@@ -122,7 +122,7 @@ function staff_desks() {
 function staff_can($desk, $u = null) {
   $u = $u ?: staff_user();
   if (!$u) return false;
-  if ($desk === 'directors') {
+  if ($desk === 'directors' || $desk === 'documents' || $desk === 'governance') {
     return ($u['role'] ?? '') === 'admin';
   }
   if ($desk === 'navigation') {
@@ -132,7 +132,6 @@ function staff_can($desk, $u = null) {
   if ($desk === 'candidates') return staff_can('careers', $u);
   if (($u['role'] ?? '') === 'hr' && ($desk === 'careers' || $desk === 'candidates')) return true;
   if (($u['role'] ?? '') === 'marketing' && $desk === 'marketing') return true;
-  if ((($u['dept'] ?? '') === 'documents' || ($u['dept'] ?? '') === 'governance') && ($desk === 'documents' || $desk === 'governance')) return true;
   return ($u['dept'] ?? '') === $desk;
 }
 function staff_can_jobs($u = null) {

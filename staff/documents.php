@@ -2,6 +2,11 @@
 require __DIR__ . '/includes/auth.php';
 staff_require_desk('documents');
 $u = staff_user();
+if (($u['role'] ?? '') !== 'admin') {
+  http_response_code(403);
+  echo 'Administrator privileges required to modify Annual Returns, Sustainability Reports, Policy Pages, and Documents.';
+  exit;
+}
 $docsData = staff_load_documents();
 if (!isset($docsData['documents']) || !is_array($docsData['documents'])) {
   $docsData['documents'] = [];
@@ -202,15 +207,22 @@ function staff_extract_policy_page_content($filePath) {
   $c = @file_get_contents($filePath);
   if (!$c) return null;
 
+  $heroPos = strpos($c, 'class="page-hero"');
+  $docPos = strpos($c, 'class="policy-doc"');
+  if ($heroPos === false || $docPos === false) {
+    return null;
+  }
+
   $h1Match = [];
   preg_match('/<h1[^>]*>([\s\S]*?)<\/h1>/i', $c, $h1Match);
   $title = !empty($h1Match[1]) ? trim(strip_tags($h1Match[1])) : '';
 
-  $heroEnd = strpos($c, '</section>', strpos($c, 'class="page-hero"'));
-  if ($heroEnd === false) $heroEnd = 0; else $heroEnd += 10;
+  $heroEnd = strpos($c, '</section>', $heroPos);
+  if ($heroEnd === false) return null;
+  $heroEnd += 10;
 
-  $nextSectionIdx = strpos($c, '<section class="news-section"');
-  $footerIdx = strpos($c, '<footer');
+  $nextSectionIdx = strpos($c, '<section class="news-section"', $heroEnd);
+  $footerIdx = strpos($c, '<footer', $heroEnd);
   $endIdx = ($nextSectionIdx !== false) ? $nextSectionIdx : (($footerIdx !== false) ? $footerIdx : strlen($c));
 
   $rawSection = substr($c, $heroEnd, $endIdx - $heroEnd);
@@ -229,22 +241,30 @@ function staff_update_policy_page_content($filePath, $newTitle, $newBody, $menuL
   $c = @file_get_contents($filePath);
   if (!$c) return false;
 
+  $heroPos = strpos($c, 'class="page-hero"');
+  $docPos = strpos($c, 'class="policy-doc"');
+  if ($heroPos === false || $docPos === false) {
+    return false;
+  }
+
   // Update H1 title
-  $c = preg_replace('/<h1[^>]*>[\s\S]*?<\/h1>/i', '<h1 style="font-size: 26px; color: var(--primary-red); margin: 0 0 8px; font-weight: 700;">' . htmlspecialchars($newTitle) . '</h1>', $c);
+  $c = preg_replace('/<h1[^>]*>[\s\S]*?<\/h1>/i', '<h1 style="font-size: 26px; color: var(--primary-red); margin: 0 0 8px; font-weight: 700;">' . htmlspecialchars($newTitle) . '</h1>', $c, 1);
 
   // Update Breadcrumb if present
   $lbl = htmlspecialchars($menuLabel ?: $newTitle);
-  $c = preg_replace('/<span>Policies<\/span>\s*<span[^>]*>\/<\/span>\s*<span>[^<]*<\/span>/i', '<span>Policies</span>\n        <span style="margin: 0 8px;">/</span>\n        <span>' . $lbl . '</span>', $c);
+  $c = preg_replace('/<span>Policies<\/span>\s*<span[^>]*>\/<\/span>\s*<span>[^<]*<\/span>/i', '<span>Policies</span>' . "\n        " . '<span style="margin: 0 8px;">/</span>' . "\n        " . '<span>' . $lbl . '</span>', $c);
 
-  // Update Main Policy Section Body
-  $heroEnd = strpos($c, '</section>', strpos($c, 'class="page-hero"'));
-  if ($heroEnd === false) $heroEnd = 0; else $heroEnd += 10;
+  // Re-locate hero & section bounds after H1/breadcrumb edits
+  $heroPos = strpos($c, 'class="page-hero"');
+  $heroEnd = strpos($c, '</section>', $heroPos);
+  if ($heroEnd === false) return false;
+  $heroEnd += 10;
 
-  $nextSectionIdx = strpos($c, '<section class="news-section"');
-  $footerIdx = strpos($c, '<footer');
+  $nextSectionIdx = strpos($c, '<section class="news-section"', $heroEnd);
+  $footerIdx = strpos($c, '<footer', $heroEnd);
   $endIdx = ($nextSectionIdx !== false) ? $nextSectionIdx : (($footerIdx !== false) ? $footerIdx : strlen($c));
 
-  $newSectionHtml = "\n  <section style=\"padding: 32px 0 72px;\">\n    <div class=\"container\">\n      <div class=\"policy-doc\" style=\"padding: 12px 0 32px; font-size: 15px; line-height: 1.75; color: #333;\">\n\n" . $newBody . "\n\n      </div>\n    </div>\n  </section>\n\n  ";
+  $newSectionHtml = "\n  <section class=\"page-section\" style=\"padding: 32px 0 72px;\">\n    <div class=\"container\">\n      <div class=\"policy-doc\" style=\"padding: 12px 0 32px; font-size: 15px; line-height: 1.75; color: #333;\">\n\n" . $newBody . "\n\n      </div>\n    </div>\n  </section>\n\n  ";
 
   $final = substr($c, 0, $heroEnd) . $newSectionHtml . substr($c, $endIdx);
   return file_put_contents($filePath, $final) !== false;
@@ -304,8 +324,40 @@ function staff_is_valid_pdf($tmpPath) {
   return $header === '%PDF-';
 }
 
+function staff_is_safe_site_relpath(string $relPath, string $siteRoot, array $allowedExtensions = ['html', 'pdf']): ?string {
+  $relPath = str_replace('\\', '/', trim($relPath));
+  if ($relPath === '' || strpos($relPath, "\0") !== false || strpos($relPath, '..') !== false || $relPath[0] === '/') {
+    return null;
+  }
+  $ext = strtolower(pathinfo($relPath, PATHINFO_EXTENSION));
+  if (!in_array($ext, $allowedExtensions, true)) {
+    return null;
+  }
+  $baseReal = realpath($siteRoot);
+  if ($baseReal === false) return null;
+  $abs = $siteRoot . '/' . $relPath;
+  $parentReal = realpath(dirname($abs));
+  if ($parentReal === false || strncmp($parentReal, $baseReal, strlen($baseReal)) !== 0) {
+    return null;
+  }
+  return $parentReal . DIRECTORY_SEPARATOR . basename($abs);
+}
+
+function staff_sanitize_policy_html(string $html): string {
+  // Strip dangerous executable tags and inline event handlers / javascript: URIs
+  $html = preg_replace('/<\s*(script|iframe|object|embed|applet|form|meta|link|base)[^>]*>[\s\S]*?<\/\s*\1\s*>/i', '', $html);
+  $html = preg_replace('/<\s*(script|iframe|object|embed|applet|form|meta|link|base)[^>]*\/?>/i', '', $html);
+  $html = preg_replace('/\son[a-z]+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $html);
+  $html = preg_replace('/(href|src)\s*=\s*(["\'])\s*(javascript|vbscript|data):[^"\']*\2/i', '$1=$2#$2', $html);
+  return $html;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   staff_verify_csrf();
+  if (($u['role'] ?? '') !== 'admin') {
+    http_response_code(403);
+    exit('Administrator privileges required.');
+  }
   $action = $_POST['action'] ?? '';
 
 
@@ -336,11 +388,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $err = 'Policy body content cannot be empty.';
     } else {
       $fileRel = $targetDoc['file'] ?? '';
-      $filePath = $siteRoot . '/' . $fileRel;
+      $filePath = staff_is_safe_site_relpath($fileRel, $siteRoot, ['html']);
 
-      if (!is_file($filePath) || substr($fileRel, -5) !== '.html') {
+      if (!$filePath || !is_file($filePath)) {
         $err = 'The selected policy is not an editable HTML web page (' . htmlspecialchars($fileRel) . ').';
       } else {
+        $bodyContent = staff_sanitize_policy_html($bodyContent);
         $updatedFile = staff_update_policy_page_content($filePath, $title, $bodyContent, $menuLabel);
         if ($updatedFile) {
           $docsData['documents'][$targetIdx]['title'] = $title;
@@ -389,6 +442,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       if (is_file($destPath)) {
         $err = 'A page with filename "' . htmlspecialchars($fileSlug) . '" already exists. Please choose a different slug.';
       } else {
+        $bodyContent = staff_sanitize_policy_html($bodyContent);
         $created = staff_create_policy_page($destPath, $title, $menuLabel, $bodyContent, $siteRoot);
         if ($created) {
           $newId = 'DOC-POLICY-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 4));
@@ -430,6 +484,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($title === '') {
       $err = 'Document title / website field name is required.';
     } elseif ($category === 'policy' && !empty($linkUrl) && (empty($_FILES['pdf_file']['tmp_name']) || !is_uploaded_file($_FILES['pdf_file']['tmp_name']))) {
+      if (preg_match('/^\s*(javascript|vbscript|data):/i', $linkUrl)) {
+        $err = 'Invalid or unsafe policy URL scheme.';
+      } else {
       // Policy linking to a page or custom URL
       $newId = 'DOC-POLICY-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 4));
       $newDoc = [
@@ -450,6 +507,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       staff_sync_html_governance_menus($docsData, $siteRoot);
       staff_log_audit('Policy Added', "Published policy '$title' with menu label '$menuLabel'", $title, 'Governance');
       $msg = 'Policy "' . htmlspecialchars($title) . '" successfully added to navigation menus and policies registry.';
+      }
     } elseif (empty($_FILES['pdf_file']['tmp_name']) || !is_uploaded_file($_FILES['pdf_file']['tmp_name'])) {
       $err = 'Please select a valid PDF document to upload.';
     } else {
@@ -591,7 +649,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($size > 50 * 1024 * 1024) {
           $err = 'Replacement PDF file size must be under 50 MB.';
         } else {
-          $destAbs = $siteRoot . '/' . $doc['file'];
+          $destAbs = staff_is_safe_site_relpath((string)($doc['file'] ?? ''), $siteRoot, ['pdf']);
+          if (!$destAbs) {
+            $err = 'Invalid or unsafe target PDF path.';
+          } else {
           $destDir = dirname($destAbs);
           if (!is_dir($destDir)) @mkdir($destDir, 0755, true);
 
@@ -602,6 +663,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $msg = 'PDF file, menu display name, and website fields for "' . htmlspecialchars($doc['title']) . '" successfully updated.';
           } else {
             $err = 'Failed to overwrite existing file. Check permissions on ' . htmlspecialchars($doc['file']) . '.';
+          }
           }
         }
       } else {
