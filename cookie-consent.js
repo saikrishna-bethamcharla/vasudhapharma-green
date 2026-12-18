@@ -8,7 +8,15 @@
     settings.type = 'button';
     settings.className = 'vp-preferences';
     settings.textContent = 'Cookie preferences';
-    footer.append(settings);
+    const bottomCenter = footer.querySelector('.footer-bottom-center');
+    const bottomBar = footer.querySelector('.footer-bottom-bar');
+    if (bottomCenter) {
+      bottomCenter.append(settings);
+    } else if (bottomBar) {
+      bottomBar.append(settings);
+    } else {
+      footer.append(settings);
+    }
     let choice;
     try {
       choice = localStorage.getItem(STORAGE_KEY);

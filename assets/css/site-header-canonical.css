@@ -1646,12 +1646,50 @@ footer::after {
 
 .footer-bottom-center {
   flex: 1 1 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 18px !important;
+  flex-wrap: wrap !important;
   color: #64748b !important;
   font-family: 'Inter', -apple-system, sans-serif !important;
   font-size: 13.5px !important;
   text-align: center !important;
-  padding: 0 16px !important;
+  padding: 0 76px 0 16px !important;
   white-space: nowrap !important;
+}
+
+.footer-bottom-center .vp-preferences,
+.footer-bottom-bar .vp-preferences {
+  margin: 0 !important;
+  padding: 7px 16px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(8px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(150%) !important;
+  border: 1px solid rgba(4, 112, 82, 0.45) !important;
+  color: #047052 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: all 0.2s ease !important;
+}
+
+.footer-bottom-center .vp-preferences:hover,
+.footer-bottom-bar .vp-preferences:hover {
+  background: #047052 !important;
+  border-color: #047052 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+}
+
+@media (max-width: 900px) {
+  .footer-bottom-center {
+    padding: 0 12px !important;
+    white-space: normal !important;
+  }
 }
 
 .footer-bottom-right {
@@ -2240,13 +2278,24 @@ footer.vp-main-website-footer .footer-top-section {
 }
 footer.vp-main-website-footer .footer-heading {
   color: #0f172a !important;
-  text-shadow: none !important;
+  font-weight: 700 !important;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.92) !important;
 }
+footer.vp-main-website-footer .footer-links-col li,
 footer.vp-main-website-footer .footer-links-col a {
-  color: #475569 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #1e293b !important;
+  font-weight: 500 !important;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.94), 0 1px 2px rgba(255, 255, 255, 0.9) !important;
+  padding: 2px 0 !important;
+  border-radius: 0 !important;
 }
 footer.vp-main-website-footer .footer-links-col a:hover {
-  color: #0f766e !important;
+  color: #006039 !important;
+  background: transparent !important;
+  background-color: transparent !important;
 }
 footer.vp-main-website-footer .footer-circle-btn {
   background: rgba(255, 255, 255, 0.85) !important;

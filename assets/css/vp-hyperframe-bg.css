@@ -395,3 +395,68 @@ html body .cta-banner .container:hover::before {
     animation: none;
   }
 }
+
+/* Uniform Transparent & High-Contrast Footer Links (removes stray white link boxes) */
+html body footer.vp-main-website-footer .footer-links-col,
+html body footer.vp-main-website-footer .footer-links-col li,
+html body footer.vp-main-website-footer .footer-links-col li a {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html body footer.vp-main-website-footer .footer-links-col li a {
+  color: #1e293b !important;
+  -webkit-text-fill-color: #1e293b !important;
+  font-weight: 500 !important;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(255, 255, 255, 0.9) !important;
+}
+html body footer.vp-main-website-footer .footer-links-col li a:hover {
+  color: #006039 !important;
+  -webkit-text-fill-color: #006039 !important;
+}
+
+/* Uniform Frosted-Glass Style for Remaining Opaque Cards (excluding headers, heroes, and .prod-card) */
+html body section:not(.hero):not(.vp-globe-section):not(.cp-hero) :is(
+  .mgmt-list > li,
+  .accred-badge,
+  .media-gallery-item,
+  .stat-pdf-card,
+  .job-card,
+  .job-detail,
+  .job-detail-card,
+  .cp-value-card,
+  .cp-card,
+  .ehs-card,
+  .ehs-detail-card,
+  .ehs-policy-card,
+  .policy-doc,
+  div[style*="background: #fff"],
+  div[style*="background:#fff"],
+  div[style*="background: #ffffff"],
+  div[style*="background:#ffffff"],
+  div[style*="background: #f8fafc"],
+  div[style*="background:#f8fafc"],
+  div[style*="background-color: #fff"],
+  div[style*="background-color: #ffffff"],
+  div[style*="background: linear-gradient(135deg, rgba(26,54,93"]
+):not(.prod-card):not(.prod-media):not(.vp-globe-kpi-card):not(.footer-capsule-logo):not(.btn):not(.btn-white):not([class*="badge"]):not([class*="pill"]):not([class*="logo"]):not([class*="modal"]):not([class*="backdrop"]):not([class*="toast"]) {
+  background: rgba(255, 255, 255, 0.48) !important;
+  background-color: rgba(255, 255, 255, 0.48) !important;
+  backdrop-filter: blur(8px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(150%) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Keep inner table rows/wrappers inside glassy cards clean and transparent */
+html body section:not(.hero):not(.vp-globe-section):not(.cp-hero) div[style*="border-radius"] table,
+html body section:not(.hero):not(.vp-globe-section):not(.cp-hero) div[style*="border-radius"] thead,
+html body section:not(.hero):not(.vp-globe-section):not(.cp-hero) div[style*="border-radius"] tbody,
+html body section:not(.hero):not(.vp-globe-section):not(.cp-hero) div[style*="border-radius"] tr,
+html body section:not(.hero):not(.vp-globe-section):not(.cp-hero) div[style*="border-radius"] th,
+html body section:not(.hero):not(.vp-globe-section):not(.cp-hero) div[style*="border-radius"] td {
+  background: transparent !important;
+  background-color: transparent !important;
+}
