@@ -179,7 +179,7 @@
           "image": "assets/cleanroom-corridor.webp",
           "title": "Quality Control",
           "sub": "cGMP labs & stability studies",
-          "url": "manufacturing.html#quality-control"
+          "url": "quality.html"
         }
       ],
       "columns": [
@@ -194,7 +194,7 @@
             {
               "label": "Quality Control",
               "sub": "Testing & release",
-              "url": "manufacturing.html#quality-control"
+              "url": "quality.html"
             }
           ]
         },
@@ -218,7 +218,7 @@
     {
       "id": "quality",
       "label": "Quality",
-      "url": "manufacturing.html#quality-control",
+      "url": "quality.html",
       "has_mega": true,
       "feature_cards": [
         {
@@ -226,14 +226,14 @@
           "image": "assets/cleanroom-corridor.webp",
           "title": "Quality Assurance (QA)",
           "sub": "cGMP compliance & global audits",
-          "url": "manufacturing.html#quality-control"
+          "url": "quality.html"
         },
         {
           "id": "qa_card_2",
           "image": "assets/technician-at-work-1.webp",
           "title": "Quality Control (QC)",
           "sub": "24/7 analytical laboratories",
-          "url": "manufacturing.html#quality-control"
+          "url": "quality.html"
         }
       ],
       "columns": [
@@ -243,17 +243,17 @@
             {
               "label": "Quality Assurance (QA)",
               "sub": "cGMP compliance & batch release",
-              "url": "manufacturing.html#quality-control"
+              "url": "quality.html"
             },
             {
               "label": "Global Accreditations",
               "sub": "USFDA, EDQM, WHO-GMP, PMDA",
-              "url": "manufacturing.html#quality-control"
+              "url": "quality.html"
             },
             {
               "label": "Audit Readiness",
               "sub": "100% regulatory audit track record",
-              "url": "manufacturing.html#quality-control"
+              "url": "quality.html"
             }
           ]
         },
@@ -263,17 +263,17 @@
             {
               "label": "Quality Control (QC)",
               "sub": "In-process & finished API release",
-              "url": "manufacturing.html#quality-control"
+              "url": "quality.html"
             },
             {
               "label": "Instrumentation & Testing",
               "sub": "HPLC, GC-MS, XRD & spectroscopy",
-              "url": "manufacturing.html#quality-control"
+              "url": "quality.html"
             },
             {
               "label": "Stability Studies",
               "sub": "ICH climatic zones stability testing",
-              "url": "manufacturing.html#quality-control"
+              "url": "quality.html"
             }
           ]
         }

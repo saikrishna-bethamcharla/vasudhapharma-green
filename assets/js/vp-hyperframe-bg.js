@@ -151,7 +151,7 @@
   function initQualityHeaderLink() {
     var qaLink = document.querySelector('#navItemQuality > a.nav-link, a.nav-link[data-section="quality"]');
     if (qaLink && (!qaLink.getAttribute('href') || qaLink.getAttribute('href').indexOf('javascript:') === 0)) {
-      qaLink.setAttribute('href', 'manufacturing.html#quality-control');
+      qaLink.setAttribute('href', 'quality.html');
     }
   }
 
