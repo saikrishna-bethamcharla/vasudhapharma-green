@@ -148,13 +148,22 @@
     });
   }
 
+  function initQualityHeaderLink() {
+    var qaLink = document.querySelector('#navItemQuality > a.nav-link, a.nav-link[data-section="quality"]');
+    if (qaLink && (!qaLink.getAttribute('href') || qaLink.getAttribute('href').indexOf('javascript:') === 0)) {
+      qaLink.setAttribute('href', 'manufacturing.html#quality-control');
+    }
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       initHyperframeBg();
       initEmptyStateResets();
+      initQualityHeaderLink();
     });
   } else {
     initHyperframeBg();
     initEmptyStateResets();
+    initQualityHeaderLink();
   }
 })();
