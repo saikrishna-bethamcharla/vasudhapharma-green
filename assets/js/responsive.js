@@ -69,7 +69,7 @@
   }
   const bar = document.createElement('div');
   bar.id = 'compact-bar';
-  bar.innerHTML = '<a href="index.html"><img alt="" width="44" height="48" src="assets/vasudha-logo.webp"><span>VASUDHA PHARMA<br>CHEM LIMITED</span></a>';
+  bar.innerHTML = '<a href="index.html" class="compact-capsule-logo"><span class="logo-hex-wrap" aria-hidden="true"><span class="logo-hex-body"><img alt="" width="34" height="34" src="assets/vasudha-logo.webp" class="logo-img"></span></span><span class="logo-text"><strong>VASUDHA PHARMA CHEM LIMITED</strong><span>Contributing to affordable health care...</span></span></a>';
   bar.append(toggle,panel);
   document.body.prepend(bar);
   header.closest('header').classList.add('wide-header');

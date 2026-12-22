@@ -1492,8 +1492,8 @@ footer::after {
 
 @media (max-width: 600px) {
   .footer-nav-split {
-    grid-template-columns: 1fr !important;
-    gap: 0 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0 20px !important;
   }
 }
 
@@ -1864,26 +1864,54 @@ footer::after {
 }
 
 @media (max-width: 768px) {
+  .footer-bottom-wrap .footer-container {
+    width: calc(100% - 24px) !important;
+  }
+  .footer-bottom-left {
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-content: center !important;
+  }
   .footer-capsule-logo {
-    height: 70px !important;
-    max-height: 70px !important;
-    min-height: 70px !important;
-    padding: 4px 18px 4px 8px !important;
-    border-radius: 35px !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 60px !important;
+    max-width: 100% !important;
+    width: auto !important;
+    padding: 6px 16px 6px 8px !important;
+    border-radius: 999px !important;
   }
   .footer-capsule-logo .logo-hex-wrap {
-    width: 60px !important;
-    height: 60px !important;
+    width: 48px !important;
+    height: 48px !important;
   }
   .footer-capsule-logo .logo-img {
-    width: 54px !important;
-    height: 54px !important;
+    width: 42px !important;
+    height: 42px !important;
+  }
+  .footer-capsule-logo .logo-text {
+    min-width: 0 !important;
+    white-space: normal !important;
+    text-align: left !important;
   }
   .footer-capsule-logo .logo-text strong {
-    font-size: 14px !important;
+    font-size: clamp(11px, 3.2vw, 14px) !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
   }
   .footer-capsule-logo .logo-text span {
-    font-size: 8px !important;
+    font-size: 8.5px !important;
+    white-space: normal !important;
+  }
+  .footer-bottom-center {
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    padding: 0 8px !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
   }
   .footer-bottom-right {
     margin-right: 0 !important;
@@ -1895,32 +1923,32 @@ footer::after {
   .footer-bottom-bar {
     flex-direction: column !important;
     text-align: center !important;
-    gap: 16px !important;
+    gap: 14px !important;
+    min-height: auto !important;
+    padding: 8px 0 !important;
   }
 }
 
 @media (max-width: 480px) {
   .footer-capsule-logo {
-    height: 56px !important;
-    max-height: 56px !important;
-    min-height: 56px !important;
-    padding: 2px 14px 2px 6px !important;
-    border-radius: 28px !important;
+    min-height: 52px !important;
+    padding: 5px 14px 5px 6px !important;
+    border-radius: 999px !important;
     gap: 8px !important;
   }
   .footer-capsule-logo .logo-hex-wrap {
-    width: 46px !important;
-    height: 46px !important;
+    width: 42px !important;
+    height: 42px !important;
   }
   .footer-capsule-logo .logo-img {
-    width: 40px !important;
-    height: 40px !important;
+    width: 36px !important;
+    height: 36px !important;
   }
   .footer-capsule-logo .logo-text strong {
-    font-size: 12px !important;
+    font-size: clamp(10.5px, 3vw, 12.5px) !important;
   }
   .footer-capsule-logo .logo-text span {
-    font-size: 7px !important;
+    font-size: 7.5px !important;
   }
 }
 
