@@ -57,7 +57,27 @@
   link(panel,'contact.html','Contact us');
   link(panel,'index.html#news-events','News & events');
   link(panel,'#sustainability-report','Sustainability report');
-  for (const a of document.querySelectorAll('.top-bar a.top-bar-dd-item')) link(panel,a.getAttribute('href'),a.textContent);
+  const topMenu = document.querySelector('.top-bar .top-bar-dd-menu');
+  if (topMenu) {
+    for (const child of topMenu.children) {
+      if (child.matches('a.top-bar-dd-item')) {
+        link(panel, child.getAttribute('href'), child.textContent);
+      } else if (child.classList.contains('top-bar-dd-sub')) {
+        const subTitle = child.querySelector('.top-bar-dd-sub-toggle')?.textContent.trim();
+        const subLinks = child.querySelectorAll('.top-bar-dd-submenu a.top-bar-dd-item');
+        if (subTitle && subLinks.length) {
+          const group = document.createElement('details');
+          const summary = document.createElement('summary');
+          summary.textContent = subTitle;
+          group.append(summary);
+          for (const a of subLinks) link(group, a.getAttribute('href'), a.textContent);
+          if (group.childElementCount > 1) panel.append(group);
+        }
+      }
+    }
+  } else {
+    for (const a of document.querySelectorAll('.top-bar a.top-bar-dd-item')) link(panel,a.getAttribute('href'),a.textContent);
+  }
   const language = document.querySelector('#vpLangBtn');
   if (language) {
     const picker = document.createElement('button');
