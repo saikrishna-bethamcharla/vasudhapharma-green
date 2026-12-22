@@ -45,14 +45,21 @@ body :is(a,button,summary,[tabindex]):focus-visible {outline:3px solid #00705c;o
 @media(max-width:640px) {
  html, body { overflow-x: clip !important; max-width: 100% !important; }
  body #globalReach.vp-globe-section {padding-top:8px!important;padding-bottom:16px!important;overflow-x:clip!important}
- body #globalReach .vp-globe-container {padding:18px 14px 12px!important}
- body #globalReach .vp-globe-kpi-grid {grid-template-columns:1fr!important;gap:10px!important}
- body #globalReach .vp-globe-kpi-card {padding:16px 18px!important;border-radius:16px!important}
- body #globalReach .vp-hero-counters {display:block!important;width:100%!important;max-width:100%!important;margin-top:12px!important;box-sizing:border-box!important}
- body #globalReach .vp-hero-counters .vp-counters-inner {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 10px!important;width:100%!important;max-width:100%!important;padding:16px 12px!important;box-sizing:border-box!important}
+ body #globalReach .vp-globe-container {padding:16px 14px 12px!important}
+ body #globalReach .vp-globe-main-heading {font-size:clamp(24px,7.2vw,34px)!important;line-height:1.15!important;margin-bottom:8px!important}
+ body #globalReach .vp-globe-header p {font-size:13.5px!important;line-height:1.45!important}
+ body #globalReach .vp-globe-kpi-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-bottom:12px!important}
+ body #globalReach .vp-globe-kpi-card {padding:14px 12px!important;border-radius:16px!important;min-height:0!important}
+ body #globalReach .vp-globe-kpi-card .vp-globe-kpi-metric {font-size:clamp(19px,5.2vw,24px)!important;line-height:1.1!important;margin-bottom:4px!important}
+ body #globalReach .vp-globe-kpi-card .vp-globe-kpi-title {font-size:12.5px!important;line-height:1.25!important;margin-bottom:4px!important}
+ body #globalReach .vp-globe-kpi-card .vp-globe-kpi-desc {font-size:11px!important;line-height:1.35!important}
+ body #globalReach .vp-hero-counters {display:block!important;width:100%!important;max-width:100%!important;margin-top:10px!important;box-sizing:border-box!important}
+ body #globalReach .vp-hero-counters .vp-counters-inner {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 8px!important;width:100%!important;max-width:100%!important;padding:14px 10px!important;border-radius:18px!important;box-sizing:border-box!important}
  body #globalReach .vp-hero-counters .vp-counter {min-width:0!important;width:100%!important;padding:4px!important;border-right:none!important;text-align:center!important;justify-content:center!important}
+ body #globalReach .vp-hero-counters .vp-counter strong {font-size:22px!important;line-height:1.1!important}
+ body #globalReach .vp-hero-counters .vp-counter span {font-size:10px!important;line-height:1.25!important}
  body #globalReach #vpGlobeStage,
- body #globalReach #vpGlobeCanvasContainer {max-width:330px!important;max-height:330px!important}
+ body #globalReach #vpGlobeCanvasContainer {max-width:300px!important;max-height:300px!important}
  body footer.vp-main-website-footer .footer-bottom-left {width:100%!important;max-width:100%!important;justify-content:center!important}
  body footer.vp-main-website-footer .footer-bottom-left a.footer-capsule-logo,
  body footer.vp-main-website-footer .footer-bottom-left a.logo {max-width:100%!important;width:auto!important;height:auto!important;min-height:54px!important;padding:6px 14px 6px 6px!important;gap:8px!important;flex-shrink:1!important;box-sizing:border-box!important}
@@ -66,8 +73,26 @@ body :is(a,button,summary,[tabindex]):focus-visible {outline:3px solid #00705c;o
  body footer.vp-main-website-footer .footer-bottom-left a.logo .logo-text strong {font-size:clamp(10.5px,3.1vw,13px)!important;white-space:normal!important;line-height:1.2!important}
  body footer.vp-main-website-footer .footer-bottom-left a.footer-capsule-logo .logo-text span,
  body footer.vp-main-website-footer .footer-bottom-left a.logo .logo-text span {font-size:8px!important;white-space:normal!important}
- body #products {margin-top:-28px!important;padding-top:165px!important}
+ body #products {margin-top:-28px!important;padding-top:165px!important;padding-bottom:48px!important}
  body #products .vp-hero-curve-bridge {height:170px!important}
+ body #products .prod-grid {display:flex!important;flex-direction:row!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:14px!important;padding:6px 2px 16px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ body #products .prod-grid::-webkit-scrollbar {display:none}
+ body #products .prod-grid .prod-card {flex:0 0 82vw!important;max-width:310px!important;scroll-snap-align:start!important;padding:14px!important;gap:12px!important;border-radius:18px!important;min-height:auto!important}
+ body #products .prod-grid .prod-card .prod-media {height:155px!important;min-height:155px!important;max-height:155px!important;border-radius:12px!important}
+ body #products .prod-grid .prod-card .prod-title {font-size:17.5px!important;line-height:1.25!important;margin-bottom:6px!important}
+ body #products .prod-grid .prod-card .prod-desc {font-size:13px!important;line-height:1.45!important}
+ body #globalEventsSection .vp-glass-event-card {width:255px!important;min-width:255px!important;padding:16px!important;border-radius:18px!important}
+ body #news-events .vp-events-grid,
+ body #news-events .news-grid {display:flex!important;flex-direction:row!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:14px!important;padding:4px 2px 16px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ body #news-events .vp-events-grid::-webkit-scrollbar,
+ body #news-events .news-grid::-webkit-scrollbar {display:none}
+ body #news-events .vp-event-card,
+ body #news-events .news-card {flex:0 0 80vw!important;max-width:300px!important;scroll-snap-align:start!important;border-radius:16px!important}
+ body #news-events .news-card-img,
+ body #news-events .vp-event-img {height:145px!important}
+ body #news-events .news-card-body,
+ body #news-events .vp-event-body {padding:14px!important}
+ body :is(.unit-card,.mr-card,.cta-card,.cta-banner) {padding:18px 16px!important;border-radius:18px!important;max-width:100%!important;box-sizing:border-box!important}
  body #vpCookieBanner {max-height:65dvh;overflow:auto}
 }
 body .mr-item,body .mr-card,body .vp-events-content-container,body .vp-events-heading,body footer.vp-main-website-footer {opacity:1!important}
