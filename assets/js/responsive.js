@@ -88,7 +88,7 @@
     toggle.innerHTML = open ? closeIcon : menuIcon;
   }
   expand(false);
-  toggle.onclick = () => expand(panel.hidden);
+  toggle.onclick = e => { e.stopPropagation(); expand(panel.hidden); };
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !panel.hidden) { expand(false); toggle.focus(); }
   });
