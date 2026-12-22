@@ -67,16 +67,25 @@
     picker.onclick = () => { expand(false); language.click(); };
     panel.append(picker);
   }
+  const menuIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>';
+  const closeIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
   const bar = document.createElement('div');
   bar.id = 'compact-bar';
   bar.innerHTML = '<a href="index.html" class="compact-capsule-logo"><span class="logo-hex-wrap" aria-hidden="true"><span class="logo-hex-body"><img alt="" width="34" height="34" src="assets/vasudha-logo.webp" class="logo-img"></span></span><span class="logo-text"><strong>VASUDHA PHARMA CHEM LIMITED</strong><span>Contributing to affordable health care...</span></span></a>';
+  const annivBadge = document.querySelector('.anniv-badge-wrap');
+  if (annivBadge) {
+    const mobileAnniv = annivBadge.cloneNode(true);
+    mobileAnniv.classList.add('compact-anniv-badge');
+    bar.append(mobileAnniv);
+  }
   bar.append(toggle,panel);
   document.body.prepend(bar);
   header.closest('header').classList.add('wide-header');
   function expand(open) {
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded',String(open));
-    toggle.textContent = open ? 'Close' : 'Menu';
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.innerHTML = open ? closeIcon : menuIcon;
   }
   expand(false);
   toggle.onclick = () => expand(panel.hidden);

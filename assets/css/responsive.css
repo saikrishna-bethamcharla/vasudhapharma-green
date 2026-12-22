@@ -7,15 +7,21 @@ body #globalReach .vp-globe-kpi-card .vp-globe-kpi-metric {color:#66ecc4!importa
 body .loader-name {color:#b32026!important}
 @media(max-width:1240px){
  body:has(#compact-bar) .top-bar,html body header.wide-header:has(#mainNav) {display:none!important}
- body #compact-bar {display:flex;position:sticky;top:0;z-index:10000;background:rgba(255,255,255,0.92);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid rgba(203,213,225,0.65);align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;box-shadow:0 4px 18px rgba(0,53,36,0.08)}
- #compact-bar > a.compact-capsule-logo {display:inline-flex;align-items:center;gap:9px;min-width:0;max-width:calc(100% - 86px);padding:4px 14px 4px 6px;background:#fff;border:1.5px solid rgba(203,213,225,0.92);border-radius:999px;box-shadow:0 2px 10px rgba(0,53,36,0.07),inset 0 1px 0 rgba(255,255,255,0.9);text-decoration:none;box-sizing:border-box}
- #compact-bar .compact-capsule-logo .logo-hex-wrap {width:38px;height:38px;flex:0 0 38px;position:relative;display:block}
+ body #compact-bar {display:flex;position:sticky;top:0;z-index:10000;background:rgba(255,255,255,0.94);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid rgba(0,100,72,0.14);align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;box-shadow:0 4px 18px rgba(0,53,36,0.08)}
+ #compact-bar > a.compact-capsule-logo {display:inline-flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;max-width:calc(100% - 96px);padding:4px 12px 4px 5px;background:#fff;border:1.5px solid rgba(0,100,72,0.22);border-radius:999px;box-shadow:0 2px 10px rgba(0,100,72,0.08),inset 0 1px 0 rgba(255,255,255,0.95);text-decoration:none;box-sizing:border-box}
+ #compact-bar .compact-capsule-logo .logo-hex-wrap {width:36px;height:36px;flex:0 0 36px;position:relative;display:block}
  #compact-bar .compact-capsule-logo .logo-hex-body {width:100%;height:100%;display:block;clip-path:polygon(50% 0%,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);background:linear-gradient(145deg,rgba(255,255,255,0.98) 0%,rgba(255,245,245,0.9) 100%);position:relative;overflow:hidden}
- #compact-bar .compact-capsule-logo .logo-img {position:absolute;inset:0;width:34px;height:34px;margin:auto;object-fit:contain;display:block}
+ #compact-bar .compact-capsule-logo .logo-img {position:absolute;inset:0;width:32px;height:32px;margin:auto;object-fit:contain;display:block}
  #compact-bar .compact-capsule-logo .logo-text {display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0}
- #compact-bar .compact-capsule-logo .logo-text strong {font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:clamp(10px,2.85vw,13.5px);font-weight:800;line-height:1.15;letter-spacing:0.015em;color:#EC3237;text-transform:uppercase;display:block;white-space:normal}
- #compact-bar .compact-capsule-logo .logo-text span {font-family:'Montserrat','Poppins','Inter',sans-serif;font-size:clamp(7.5px,2.1vw,9.5px);font-style:italic;font-weight:500;color:#0088AA;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
- body #compact-bar #compact-toggle {display:inline-flex!important;align-items:center;justify-content:center;position:static!important;flex:0 0 auto;background:linear-gradient(135deg,#047857,#006448);color:white;border:0;border-radius:999px;font:600 13.5px/1 system-ui;padding:0 16px;min-height:40px;box-shadow:0 2px 10px rgba(0,100,72,0.24);cursor:pointer}
+ #compact-bar .compact-capsule-logo .logo-text strong {font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:clamp(9.5px,2.6vw,13px);font-weight:800;line-height:1.15;letter-spacing:0.015em;color:#EC3237!important;-webkit-text-fill-color:#EC3237!important;text-transform:uppercase;display:block;white-space:normal}
+ #compact-bar .compact-capsule-logo .logo-text span {font-family:'Montserrat','Poppins','Inter',sans-serif;font-size:clamp(7px,1.9vw,9px);font-style:italic;font-weight:500;color:#006448!important;-webkit-text-fill-color:#006448!important;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+ #compact-bar .compact-anniv-badge {display:flex!important;flex-direction:column;align-items:center;justify-content:center;flex:0 0 auto;margin:0!important;padding:0!important}
+ #compact-bar .compact-anniv-badge .anniv-badge {width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
+ #compact-bar .compact-anniv-badge .anniv-core {inset:3px!important}
+ #compact-bar .compact-anniv-badge .anniv-num {font-size:11px!important;line-height:1!important}
+ #compact-bar .compact-anniv-badge .anniv-lbl {font-size:5.5px!important;line-height:1!important}
+ #compact-bar .compact-anniv-badge .anniv-since {display:none!important}
+ body #compact-bar #compact-toggle {display:inline-flex!important;align-items:center;justify-content:center;position:static!important;flex:0 0 auto;width:40px;height:40px;min-height:40px;padding:0;background:linear-gradient(135deg,#047857,#006448);color:white;border:0;border-radius:999px;box-shadow:0 2px 10px rgba(0,100,72,0.24);cursor:pointer}
  body #compact-bar #compact-links:not([hidden]) {display:block!important;position:absolute!important;inset:100% 0 auto!important;width:100%!important;height:auto!important;max-height:calc(100dvh - 76px)!important;overflow:auto!important;background:rgba(255,255,255,0.97)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;padding:10px 16px 24px!important;box-shadow:0 16px 32px rgba(0,43,40,0.16)!important;border-top:1px solid rgba(203,213,225,0.5)!important;transform:none!important;opacity:1!important;visibility:visible!important}
  #compact-links :is(a,summary) {display:block!important;color:#064c40!important;padding:13px 4px!important;font:600 16px/1.4 system-ui!important;border-bottom:1px solid #d7e6df;cursor:pointer;text-decoration:none}
  #compact-links summary:after {content:'+';float:right}
@@ -24,10 +30,10 @@ body .loader-name {color:#b32026!important}
  body #globalReach :is(.vp-globe-container,.vp-globe-stage-wrap,.vp-globe-left-col,.vp-globe-header,.vp-globe-kpi-grid,.vp-globe-kpi-card,.vp-globe-header p,.vp-globe-main-heading) {min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;height:auto!important;white-space:normal!important;transform:none!important}
  body #globalReach .vp-globe-stage-wrap {display:flex!important;flex-direction:column!important}
  body #globalReach .vp-globe-container {padding:24px 18px!important}
- body #globalReach .vp-globe-left-col {padding:0!important;position:relative!important;inset:auto!important}
+ body #globalReach .vp-globe-left-col {order:2!important;padding:0!important;position:relative!important;inset:auto!important}
  body #globalReach .vp-globe-main-heading {font-size:clamp(26px,7.8vw,44px)!important;line-height:1.14!important}
  body #globalReach .vp-globe-kpi-grid {display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))!important;gap:12px!important}
- body #globalReach #vpGlobeStage {position:relative!important;width:100%!important;max-width:400px!important;height:auto!important;min-height:0!important;inset:auto!important;margin:8px auto 0!important}
+ body #globalReach #vpGlobeStage {order:1!important;position:relative!important;width:100%!important;max-width:400px!important;height:auto!important;min-height:0!important;inset:auto!important;margin:4px auto 14px!important}
  body #globalReach #vpGlobeCanvasContainer {width:100%!important;max-width:380px!important;height:auto!important;max-height:380px!important;aspect-ratio:1!important;margin:0 auto!important}
 }
 body .api-cell .api-view-btn[title="Add to RFQ Cart"]:not(:hover),
