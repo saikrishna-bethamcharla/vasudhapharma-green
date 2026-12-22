@@ -5749,11 +5749,12 @@
       section.founder-hero-full {
         background:
           linear-gradient(180deg,
-            rgba(255,255,255,0.97) 0%,
-            rgba(255,255,255,0.92) 50%,
-            rgba(255,255,255,0.45) 100%),
-          url('assets/founder-hero-bg.webp') right top / cover no-repeat !important;
-        padding: 40px 0 48px !important;
+            rgba(255,255,255,0.05) 0px,
+            rgba(255,255,255,0.18) 180px,
+            rgba(255,255,255,0.94) 260px,
+            #ffffff 330px),
+          url('assets/founder-hero-bg.webp') center top / 100% auto no-repeat #ffffff !important;
+        padding: 230px 0 44px !important;
       }
       #pagebanner.founder-hero-full .hero-content.founder-hero-text,
       section.founder-hero-full .hero-content.founder-hero-text {
@@ -10405,7 +10406,7 @@
 
         var iw = img.naturalWidth || 960;
         var ih = img.naturalHeight || 540;
-        var scale = Math.min(w / iw, h / ih);
+        var scale = Math.min(w / iw, h / ih) * (w <= 768 ? 1.85 : 1);
         var dw = iw * scale;
         var dh = ih * scale;
         var dx = (w - dw) / 2;
