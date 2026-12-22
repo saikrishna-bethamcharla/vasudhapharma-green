@@ -11,7 +11,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <style>
   body{font-family:Arial,sans-serif;margin:0;color:#222;background:#fff}
-  .wrap{max-width:800px;margin:40px auto;padding:0 20px 60px;line-height:1.7}
+  .wrap{position:relative;z-index:3;max-width:800px;margin:40px auto;padding:0 20px 60px;line-height:1.7}
+  footer.vp-main-website-footer{position:relative;z-index:3}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
   h1{color:#006047}
   a{color:#006047}
   table{border-collapse:collapse;width:100%;font-size:14px}
@@ -136,12 +138,12 @@
     <p>Vasudha Pharma Chem Limited uses cookies on this website. A cookie is a small file stored in your browser.</p>
     <h2>Essential</h2>
     <p>Needed for the site to work. These run even if you choose “Essential only”.</p>
-    <table>
+    <div class="table-scroll"><table>
       <tr><th>Name</th><th>Purpose</th></tr>
       <tr><td>vp_cookie_consent</td><td>Remembers Accept all or Essential only</td></tr>
       <tr><td>Survey dismiss flag</td><td>Stops the feedback popup after you answer or close it</td></tr>
       <tr><td>Language / region</td><td>Remembers LN and India header choice where used</td></tr>
-    </table>
+    </table></div>
     <h2>Optional</h2>
     <p>Used only if you click <strong>Accept all</strong>.</p>
     <table>

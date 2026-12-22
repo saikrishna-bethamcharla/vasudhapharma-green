@@ -247,6 +247,14 @@
     }
   </style>
   <link rel="stylesheet" href="assets/css/heading-gradient.css?v=3.1">
+  <style>
+    @media (max-width: 768px) {
+      header { position: static !important; padding: 14px 16px !important; }
+      .wrap { padding: 0 14px !important; }
+      .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; }
+      .table-scroll table { min-width: 520px; }
+    }
+  </style>
   <link rel="stylesheet" href="assets/css/vasudha-3d-scroll.css">
   <link rel="stylesheet" href="assets/css/site-header-canonical.css">
 </head>
@@ -285,12 +293,12 @@
           </button>
         </div>
       </div>
-      <table>
+      <div class="table-scroll"><table>
         <thead>
           <tr><th>ID</th><th>Title</th><th>Department</th><th>Location</th><th>Status</th><th style="text-align:right">Action</th></tr>
         </thead>
         <tbody id="rows"></tbody>
-      </table>
+      </table></div>
     </div>
 
     <div class="card" id="editor">

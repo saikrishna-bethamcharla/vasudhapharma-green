@@ -18,7 +18,6 @@
 
   const header = document.querySelector('header .header-inner');
   const nav = header?.querySelector('#mainNav');
-  if (!nav) return;
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.id = 'compact-toggle';
@@ -37,20 +36,31 @@
     parent.append(a);
 
   }
-  for (const item of nav.querySelectorAll('.nav-item')) {
-    const main = item.querySelector('.nav-link');
-    if (!main) continue;
-    const name = main.dataset.section;
-    const label = {rnd:'R&D',founder:'Foundation'}[name] || main.textContent.trim();
-    const sub = item.querySelectorAll('a .mm-label');
-    if (!sub.length) { link(panel,main.getAttribute('href'),label); continue; }
-    const group = document.createElement('details');
-    const title = document.createElement('summary');
-    title.textContent = label;
-    group.append(title);
-    link(group,main.getAttribute('href'),label + ' overview');
-    for (const el of sub) link(group,el.closest('a').getAttribute('href'),el.textContent);
-    if (group.childElementCount > 1) panel.append(group);
+  if (nav) {
+    for (const item of nav.querySelectorAll('.nav-item')) {
+      const main = item.querySelector('.nav-link');
+      if (!main) continue;
+      const name = main.dataset.section;
+      const label = {rnd:'R&D',founder:'Foundation'}[name] || main.textContent.trim();
+      const sub = item.querySelectorAll('a .mm-label');
+      if (!sub.length) { link(panel,main.getAttribute('href'),label); continue; }
+      const group = document.createElement('details');
+      const title = document.createElement('summary');
+      title.textContent = label;
+      group.append(title);
+      link(group,main.getAttribute('href'),label + ' overview');
+      for (const el of sub) link(group,el.closest('a').getAttribute('href'),el.textContent);
+      if (group.childElementCount > 1) panel.append(group);
+    }
+  } else {
+    link(panel,'index.html','Home');
+    link(panel,'about-us.html','About Us');
+    link(panel,'products.html','Products');
+    link(panel,'manufacturing.html','Manufacturing');
+    link(panel,'quality.html','Quality');
+    link(panel,'ehs.html','EHS');
+    link(panel,'rnd.html','R&D');
+    link(panel,'founder.html','Foundation');
   }
   link(panel,'manufacturing.html#manufacturing-footprint','Manufacturing footprint in India');
   link(panel,'careers.html','Careers');
@@ -95,12 +105,21 @@
   const annivBadge = document.querySelector('.anniv-badge-wrap');
   if (annivBadge) {
     const mobileAnniv = annivBadge.cloneNode(true);
+    mobileAnniv.style.removeProperty('display');
+    const innerAnniv = mobileAnniv.querySelector('.anniv-badge');
+    if (innerAnniv) innerAnniv.style.removeProperty('display');
     mobileAnniv.classList.add('compact-anniv-badge');
     bar.append(mobileAnniv);
+  } else {
+    const fallbackAnniv = document.createElement('div');
+    fallbackAnniv.className = 'anniv-badge-wrap compact-anniv-badge';
+    fallbackAnniv.title = '31 Years of Excellence — Since 1994';
+    fallbackAnniv.innerHTML = '<div class="anniv-badge" aria-label="31 years of excellence since 1994"><div class="anniv-ring" aria-hidden="true"></div><div class="anniv-ring anniv-ring--2" aria-hidden="true"></div><div class="anniv-core"><span class="anniv-num">31</span><span class="anniv-lbl">YEARS</span></div></div><span class="anniv-since">Since 1994</span>';
+    bar.append(fallbackAnniv);
   }
   bar.append(toggle,panel);
   document.body.prepend(bar);
-  header.closest('header').classList.add('wide-header');
+  if (header) header.closest('header').classList.add('wide-header');
   function expand(open) {
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded',String(open));

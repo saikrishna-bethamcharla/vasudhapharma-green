@@ -25,6 +25,10 @@
 
 .hero,
 .cp-hero,
+.careers-hero,
+.careers-search-strip,
+.careers-alert,
+.wrap,
 html body .mfg-hero-wrap {
   position: relative;
   z-index: 3;
