@@ -35,7 +35,10 @@ body footer.vp-main-website-footer .footer-capsule-logo .logo-text span {color:#
 body :is(a,button,summary,[tabindex]):focus-visible {outline:3px solid #00705c;outline-offset:3px;box-shadow:0 0 0 3px white}
 #compact-links .vp-preferences {margin:12px 0}
 @media(max-width:640px) {
- body #globalReach.vp-globe-section {padding-top:8px!important}
+ html, body { overflow-x: clip !important; max-width: 100% !important; }
+ body #globalReach.vp-globe-section {padding-top:8px!important;overflow-x:clip!important}
+ body #globalReach .vp-globe-kpi-grid {grid-template-columns:1fr!important}
+ body #globalReach .vp-hero-counters {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important;box-sizing:border-box!important}
  body #vpCookieBanner {max-height:65dvh;overflow:auto}
 }
 body .mr-item,body .mr-card,body .vp-events-content-container,body .vp-events-heading,body footer.vp-main-website-footer {opacity:1!important}
