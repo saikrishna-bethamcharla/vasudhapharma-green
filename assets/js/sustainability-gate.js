@@ -135,7 +135,7 @@
         .then(function (result) {
           if (result.ok && result.data && result.data.ok) {
             statusBox.className = 'vp-sust-msg ok';
-            statusBox.textContent = 'Thank you! Your request has been submitted to our team (cro@vasudhapharma.com). Our representative will review your details and share the Sustainability Report with you shortly.';
+            statusBox.textContent = 'Thank you! Your request has been submitted to our team. Our representative will review your details and share the Sustainability Report with you shortly.';
             form.reset();
           } else {
             statusBox.className = 'vp-sust-msg err';

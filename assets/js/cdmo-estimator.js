@@ -187,7 +187,7 @@
           }
         })
         .catch(function (err) {
-          alert('Notice: We encountered a temporary delay submitting your request. Please email cdmo@vasudhapharma.com or contact us directly.');
+          alert('Notice: We encountered a temporary delay submitting your request. Please try again or reach out through our Contact Us page.');
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<i class="fas fa-file-contract"></i> Submit Inquiry &amp; Request CDA';

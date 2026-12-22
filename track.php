@@ -184,5 +184,5 @@ if (isset($mockSamples[$queryId])) {
 echo json_encode([
     'ok'    => false,
     'found' => false,
-    'error' => "Application reference \"{$queryId}\" was not found in active records. Please check the reference code or email HR at wisdom@vasudhapharma.com."
+    'error' => "Application reference \"{$queryId}\" was not found in active records. Please check the reference code or reach out to our HR team via the Contact Us page."
 ]);

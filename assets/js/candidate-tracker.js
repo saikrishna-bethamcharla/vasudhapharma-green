@@ -522,7 +522,7 @@
         window.scrollTo({ top: 250, behavior: 'smooth' });
       } catch (error) {
         if (errorBox) {
-          errorBox.textContent = error.message || 'An error occurred while submitting your application. Please check your connection or email your CV directly to wisdom@vasudhapharma.com.';
+          errorBox.textContent = error.message || 'An error occurred while submitting your application. Please check your connection and try again.';
           errorBox.hidden = false;
         }
       } finally {

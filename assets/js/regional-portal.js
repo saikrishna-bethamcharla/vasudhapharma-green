@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       })
       .catch(function (err) {
-        alert('Notice: Unable to send inquiry at this moment. Please email wisdom@vasudhapharma.com directly.');
+        alert('Notice: Unable to send inquiry at this moment. Please try again shortly or reach out via our Contact Us page.');
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = origText;

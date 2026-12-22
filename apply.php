@@ -339,7 +339,7 @@ if ($email) {
     </div>
 
     <p style="font-size: 13px; color: #64748B; line-height: 1.5;">
-      If you have questions or need to submit updated certifications, you may reply directly to our HR team at <a href="mailto:wisdom@vasudhapharma.com" style="color:#006039; font-weight:600;">wisdom@vasudhapharma.com</a> citing your Reference ID.
+      If you have questions or need to submit updated certifications, you may reply directly to our HR team citing your Reference ID.
     </p>
 
     <div class="footer">
