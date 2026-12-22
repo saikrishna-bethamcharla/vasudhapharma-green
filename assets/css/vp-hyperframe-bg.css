@@ -484,3 +484,19 @@ html body #globalEventsSection .vp-events-nav-btn:hover svg,
 html body #globalEventsSection .vp-events-nav-btn:hover svg * {
   stroke: #ffffff !important;
 }
+
+/* Ensure footer social circle icons & news-close buttons always keep visible contrast */
+html body footer.vp-main-website-footer .footer-circle-btn svg,
+html body footer.vp-main-website-footer .footer-circle-btn i {
+  color: inherit !important;
+  fill: currentColor !important;
+}
+html body .news-close {
+  color: #0f172a !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+}
+html body .news-close:hover {
+  background: #0f766e !important;
+  color: #ffffff !important;
+}
