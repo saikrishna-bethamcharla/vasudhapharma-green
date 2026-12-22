@@ -646,9 +646,9 @@
     // Scales to fill the container proportionally with safe headroom for 3D partner elevation
     var minDim = Math.min(w, h);
     if (w < 480) {
-      sphereRadius = Math.max(140, Math.floor(minDim * 0.46));
+      sphereRadius = Math.max(150, Math.floor(minDim * 0.49));
     } else if (w < 768) {
-      sphereRadius = Math.max(200, Math.floor(minDim * 0.47));
+      sphereRadius = Math.max(200, Math.floor(minDim * 0.49));
     } else {
       // Large cinematic scale filling the container cleanly
       sphereRadius = Math.max(300, Math.floor(minDim * 0.485));
