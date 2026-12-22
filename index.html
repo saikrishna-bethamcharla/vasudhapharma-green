@@ -1498,6 +1498,13 @@
       border-top: 1px solid rgba(226, 232, 240, 0.8) !important;
       padding: 76px 0 !important;
     }
+    #globalEventsSection .vp-events-topbar,
+    #globalEventsSection .vp-events-title-wrap,
+    #globalEventsSection .vp-events-heading {
+      background: transparent !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
     #globalEventsSection .vp-events-heading {
       color: #0f172a !important;
       -webkit-text-fill-color: #0f172a !important;
@@ -1505,21 +1512,32 @@
       filter: none !important;
     }
     #globalEventsSection .vp-events-heading span {
+      background: transparent !important;
       color: #0f766e !important;
       -webkit-text-fill-color: #0f766e !important;
       text-shadow: none !important;
       filter: none !important;
     }
     #globalEventsSection .vp-events-nav-btn {
-      background: #ffffff !important;
-      border: 1px solid #cbd5e1 !important;
+      background: rgba(255, 255, 255, 0.85) !important;
+      border: 1px solid rgba(15, 23, 42, 0.16) !important;
       color: #0f172a !important;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06) !important;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+    }
+    #globalEventsSection .vp-events-nav-btn svg,
+    #globalEventsSection .vp-events-nav-btn svg * {
+      stroke: #0f172a !important;
+      opacity: 1 !important;
+      visibility: visible !important;
     }
     #globalEventsSection .vp-events-nav-btn:hover {
       background: #0f766e !important;
       border-color: #0f766e !important;
       color: #ffffff !important;
+    }
+    #globalEventsSection .vp-events-nav-btn:hover svg,
+    #globalEventsSection .vp-events-nav-btn:hover svg * {
+      stroke: #ffffff !important;
     }
     #globalEventsSection .vp-glass-event-card {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.58) 100%) !important;
