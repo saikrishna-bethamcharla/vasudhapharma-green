@@ -77,12 +77,14 @@ body :is(a,button,summary,[tabindex]):focus-visible {outline:3px solid #00705c;o
  body footer.vp-main-website-footer .footer-bottom-left a.logo .logo-text span {font-size:8px!important;white-space:normal!important}
  body #products {margin-top:-28px!important;padding-top:165px!important;padding-bottom:48px!important}
  body #products .vp-hero-curve-bridge {height:170px!important}
- body #products .prod-grid {display:flex!important;flex-direction:row!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:14px!important;padding:6px 2px 16px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
- body #products .prod-grid::-webkit-scrollbar {display:none}
- body #products .prod-grid .prod-card {flex:0 0 82vw!important;max-width:310px!important;scroll-snap-align:start!important;padding:14px!important;gap:12px!important;border-radius:18px!important;min-height:auto!important}
- body #products .prod-grid .prod-card .prod-media {height:155px!important;min-height:155px!important;max-height:155px!important;border-radius:12px!important}
- body #products .prod-grid .prod-card .prod-title {font-size:17.5px!important;line-height:1.25!important;margin-bottom:6px!important}
- body #products .prod-grid .prod-card .prod-desc {font-size:13px!important;line-height:1.45!important}
+ body .prod-grid {display:flex!important;flex-direction:row!important;align-items:stretch!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:14px!important;padding:6px 2px 16px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ body .prod-grid::-webkit-scrollbar {display:none}
+ body .prod-grid .prod-card {display:flex!important;flex-direction:column!important;align-self:stretch!important;flex:0 0 82vw!important;max-width:310px!important;scroll-snap-align:start!important;padding:14px!important;gap:12px!important;border-radius:18px!important;min-height:0!important;height:auto!important;box-sizing:border-box!important}
+ body .prod-grid .prod-card .prod-media {width:100%!important;height:155px!important;min-height:155px!important;max-height:155px!important;flex:0 0 155px!important;border-radius:12px!important}
+ body .prod-grid .prod-card .prod-body {display:flex!important;flex-direction:column!important;flex:1 1 auto!important;padding:0!important}
+ body .prod-grid .prod-card .prod-title {font-size:17.5px!important;line-height:1.25!important;margin-bottom:6px!important}
+ body .prod-grid .prod-card .prod-desc {font-size:13px!important;line-height:1.45!important;margin-bottom:12px!important}
+ body .prod-grid .prod-card .prod-body > :last-child {margin-top:auto!important}
  body #globalEventsSection .vp-glass-event-card {width:255px!important;min-width:255px!important;padding:16px!important;border-radius:18px!important}
  body #news-events .vp-events-grid,
  body #news-events .news-grid {display:flex!important;flex-direction:row!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:14px!important;padding:4px 2px 16px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
