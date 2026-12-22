@@ -259,7 +259,7 @@
         </div>
         <div class="vp-page-links-grid">
           ${pages.map(p => `
-            <a href="${BASE_PREFIX}${p.url}" class="vp-page-card-link" target="_blank" rel="noopener noreferrer">
+            <a href="${BASE_PREFIX}${p.url}" class="vp-page-card-link">
               <span class="vp-page-card-icon">${p.icon}</span>
               <div class="vp-page-card-text">
                 <span class="vp-page-card-name">${escapeHtml(p.short_title || p.title)}</span>
@@ -296,7 +296,7 @@
           </div>
           <div class="vp-page-links-grid">
             ${catPages.map(p => `
-              <a href="${BASE_PREFIX}${p.url}" class="vp-page-card-link" target="_blank" rel="noopener noreferrer">
+              <a href="${BASE_PREFIX}${p.url}" class="vp-page-card-link">
                 <span class="vp-page-card-icon">${p.icon}</span>
                 <div class="vp-page-card-text">
                   <span class="vp-page-card-name">${escapeHtml(p.title)}</span>
@@ -342,8 +342,8 @@
             </div>
             ${job.role ? `<div style="font-size:11.5px; color:var(--vp-bot-text); margin-bottom:6px; line-height:1.4;">${escapeHtml(job.role.substring(0, 115))}...</div>` : ''}
             <div style="display:flex; gap:6px; margin-top:4px;">
-              <a href="${BASE_PREFIX}apply.html?job=${encodeURIComponent(job.id || job.title)}" class="vp-chip" style="font-size:11px; padding:4px 8px; text-decoration:none; margin:0;" target="_blank">Apply Online &rarr;</a>
-              <a href="${BASE_PREFIX}careers.html" class="vp-chip" style="font-size:11px; padding:4px 8px; text-decoration:none; margin:0;" target="_blank">Role Details</a>
+              <a href="${BASE_PREFIX}apply.html?job=${encodeURIComponent(job.id || job.title)}" class="vp-chip" style="font-size:11px; padding:4px 8px; text-decoration:none; margin:0;">Apply Online &rarr;</a>
+              <a href="${BASE_PREFIX}careers.html" class="vp-chip" style="font-size:11px; padding:4px 8px; text-decoration:none; margin:0;">Role Details</a>
             </div>
           </div>
         `;
@@ -356,10 +356,10 @@
         To submit your profile for ongoing consideration, email your CV directly to our Talent Acquisition team at <a href="mailto:wisdom@vasudhapharma.com" style="color:var(--vp-bot-accent); font-weight:600;">wisdom@vasudhapharma.com</a>.
       </p>
       <div class="vp-chips-container" style="margin-top:10px;">
-        <a href="${BASE_PREFIX}careers.html" class="vp-chip" target="_blank">💼 View All Careers</a>
-        <a href="${BASE_PREFIX}apply.html" class="vp-chip" target="_blank">📝 Apply for a Position</a>
-        <a href="${BASE_PREFIX}talent-community.html" class="vp-chip" target="_blank">🌟 Join Talent Network</a>
-        <a href="${BASE_PREFIX}student-opportunities.html" class="vp-chip" target="_blank">🎓 Campus &amp; Internships</a>
+        <a href="${BASE_PREFIX}careers.html" class="vp-chip">💼 View All Careers</a>
+        <a href="${BASE_PREFIX}apply.html" class="vp-chip">📝 Apply for a Position</a>
+        <a href="${BASE_PREFIX}talent-community.html" class="vp-chip">🌟 Join Talent Network</a>
+        <a href="${BASE_PREFIX}student-opportunities.html" class="vp-chip">🎓 Campus &amp; Internships</a>
       </div>
     `;
     appendMessageToDOM('bot', html, true);
@@ -1532,7 +1532,7 @@
         if (prods.length > 5) {
           responseHtml += `
             <p style="margin-top:8px; font-size:12px; color:var(--vp-bot-text-muted);">
-              Showing top 5 matches. Browse our full commercial catalog on our <a href="${BASE_PREFIX}products.html" target="_blank">Complete 265+ Products Directory</a>.
+              Showing top 5 matches. Browse our full commercial catalog on our <a href="${BASE_PREFIX}products.html">Complete 265+ Products Directory</a>.
             </p>
           `;
         }
