@@ -196,7 +196,7 @@ html body section:not(.hero):not(.vp-globe-section):not(.cp-hero) :is(
   p,
   li,
   td,
-  th,
+  tbody th,
   .section-header p,
   .section-desc,
   .vp-mol-subtitle,
