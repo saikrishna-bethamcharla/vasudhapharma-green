@@ -976,8 +976,7 @@ header #mainNav .nav-item, nav .nav-item, .nav-item { position: static !importan
 /* Modal Card Container */
 .news-overlay .news-section,
 #newsOverlay .news-section,
-#newsOverlay #news-events,
-#news-events {
+#newsOverlay #news-events {
   max-width: 1220px !important;
   margin: 20px auto 40px !important;
   background: #ffffff !important;

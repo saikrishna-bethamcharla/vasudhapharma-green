@@ -5299,18 +5299,19 @@
     .stat-unit-title {
       font-size: 20px;
       font-weight: 700;
-      color: #2aa5c9;
+      color: #0e6f8c;
       margin: 0 0 22px;
     }
     .stat-pdf-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 28px 20px;
-      align-items: start;
+      align-items: stretch;
     }
     .stat-pdf-card {
       display: flex;
       flex-direction: column;
+      height: 100%;
       align-items: center;
       text-align: center;
       text-decoration: none;
@@ -5355,6 +5356,7 @@
       .stat-pdf-grid {
         grid-template-columns: 1fr 1fr;
         gap: 20px 12px;
+        align-items: stretch;
       }
     }
 

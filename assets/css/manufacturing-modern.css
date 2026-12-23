@@ -934,6 +934,12 @@ a.unit-location-chip:hover {
   .mfg-ehs-grid {
     grid-template-columns: 1fr;
   }
+  .unit-quick-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ud-facts-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .mfg-ehs-card {

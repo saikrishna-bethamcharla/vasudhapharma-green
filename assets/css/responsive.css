@@ -3,6 +3,7 @@
 .vp-preferences, .preview-warning {display:block;margin:auto;padding:12px 18px;background:white;color:#00563e;border:1px solid #006349;border-radius:8px;font:600 14px system-ui}
 .vp-preferences {cursor:pointer}
 body:has(#vpCookieBanner) :is(#vp-bot-launcher,#vp-bot-teaser) {visibility:hidden!important}
+body:has(#vpCookieBanner) #scrollTopBtn {visibility:hidden!important;pointer-events:none!important}
 body #globalReach .vp-globe-kpi-card .vp-globe-kpi-metric {color:#66ecc4!important;-webkit-text-fill-color:#66ecc4!important}
 body .loader-name {color:#b32026!important}
 @media(max-width:1240px){
@@ -86,16 +87,13 @@ body :is(a,button,summary,[tabindex]):focus-visible {outline:3px solid #00705c;o
  body .prod-grid .prod-card .prod-desc {font-size:13px!important;line-height:1.45!important;margin-bottom:12px!important}
  body .prod-grid .prod-card .prod-body > :last-child {margin-top:auto!important}
  body #globalEventsSection .vp-glass-event-card {width:255px!important;min-width:255px!important;padding:16px!important;border-radius:18px!important}
- body #news-events .vp-events-grid,
- body #news-events .news-grid {display:flex!important;flex-direction:row!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:14px!important;padding:4px 2px 16px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
- body #news-events .vp-events-grid::-webkit-scrollbar,
- body #news-events .news-grid::-webkit-scrollbar {display:none}
- body #news-events .vp-event-card,
- body #news-events .news-card {flex:0 0 80vw!important;max-width:300px!important;scroll-snap-align:start!important;border-radius:16px!important}
- body #news-events .news-card-img,
- body #news-events .vp-event-img {height:145px!important}
- body #news-events .news-card-body,
- body #news-events .vp-event-body {padding:14px!important}
+ body :is(.vp-events-grid,.news-grid) {display:flex!important;flex-direction:row!important;align-items:stretch!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:14px!important;padding:4px 2px 16px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ body .news-overlay :is(.vp-events-grid,.news-grid) {display:grid!important;overflow-x:visible!important}
+ body :is(.vp-events-grid,.news-grid)::-webkit-scrollbar {display:none}
+ body :is(.vp-event-card,.news-card) {display:flex!important;flex-direction:column!important;align-self:stretch!important;flex:0 0 80vw!important;max-width:300px!important;scroll-snap-align:start!important;border-radius:16px!important;height:auto!important}
+ body .news-overlay :is(.vp-event-card,.news-card) {flex:initial!important;max-width:none!important}
+ body :is(.news-card-img,.vp-event-img) {height:145px!important}
+ body :is(.news-card-body,.vp-event-body) {padding:14px!important;display:flex!important;flex-direction:column!important;flex:1 1 auto!important}
  body :is(.unit-card,.mr-card,.cta-card,.cta-banner) {padding:18px 16px!important;border-radius:18px!important;max-width:100%!important;box-sizing:border-box!important}
  body :is(.vp-fac-card,.contact-form-card,.inquiry-card,#applyMainForm,.apply-card,.careers-apply-wrap) {padding:16px 14px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
  body .vp-fac-card :is(.vp-fac-head,.vp-fac-meta-row,.vp-fac-actions) {display:flex!important;flex-wrap:wrap!important;gap:6px 10px!important;max-width:100%!important}
@@ -108,7 +106,7 @@ body :is(a,button,summary,[tabindex]):focus-visible {outline:3px solid #00705c;o
  body .vf-seva-tab {flex:0 0 auto!important}
  body .vf-collage-grid {grid-template-columns:1fr!important;gap:12px!important}
  body .vf-collage-item {grid-column:auto!important;grid-row:auto!important;min-height:200px!important}
- body .vf-collage-item img,
+ body .vf-collage-item img {opacity:1!important;visibility:visible!important;aspect-ratio:16/10!important;height:auto!important;width:100%!important;object-fit:cover!important;display:block!important}
  body #founderGallery .fg-slide img {opacity:1!important;visibility:visible!important;height:220px!important;width:100%!important;object-fit:cover!important;display:block!important}
  body a[href*="vikasith.com"] {background:#006448!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
  body :is(.api-table,.int-table,.pellet-table,.pip-table,.udev-table) .api-head {display:none!important}
@@ -127,13 +125,17 @@ body :is(a,button,summary,[tabindex]):focus-visible {outline:3px solid #00705c;o
  body .media-gallery-card img,
  body .media-gallery-item img {opacity:1!important;visibility:visible!important;display:block!important;width:100%!important;height:220px!important;object-fit:cover!important}
  body :is(.job-detail-card,.cp-val-card,.cp-values-grid) {width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;padding:16px 14px!important;box-sizing:border-box!important}
+ body .cp-form-box {padding:16px 14px!important}
+ body :is(#applyMainForm,#catTrackSearchForm,#catSearchInput,#catSearchBtn) {width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+ body #jobDetail {position:static!important}
+ body .job-card {min-height:142px!important}
  body .job-detail-card :is(h1,h2,h3,p,ul,li) {max-width:100%!important;margin-left:0!important;margin-right:0!important}
  body footer.vp-main-website-footer .footer-container {width:100%!important;max-width:100%!important;padding:0 18px!important;box-sizing:border-box!important}
  body footer.vp-main-website-footer .footer-bottom-wrap {padding-bottom:92px!important}
  body #vpCookieBanner {max-height:65dvh;overflow:auto}
 }
 body .mr-item,body .mr-card,body .vp-events-content-container,body .vp-events-heading,body footer.vp-main-website-footer {opacity:1!important}
-body .vp-events-title-wrap .vp-events-heading {color:#10273a!important;background:#fff!important}
+body .vp-events-title-wrap .vp-events-heading {color:#10273a!important}
 body footer.vp-main-website-footer ul li a:not(.footer-circle-btn) {color:#213949!important;background:transparent!important;background-color:transparent!important}
 body #associates-partner :is(.vik-tab.is-active,h4,div[style*="color: #10B981"]) {color:#006047!important}
 @media(prefers-reduced-motion:reduce) {
@@ -150,3 +152,8 @@ body .careers-search-strip label {color:white!important}
 body .careers-search-strip button[type=submit],body button.search-submit-btn,
 body .careers-alert strong,body .careers-area strong,
 body .vp-bag-copy .logo-text span {color:#005941!important;background:white!important}
+body .careers-h, body .careers-alert a[href^="mailto:"] {color:#006448!important}
+body button.prod-enquire {background:#006448!important;color:#ffffff!important}
+body h2.stat-unit-title {color:#0e6f8c!important}
+body .anniv-lbl {color:#c81e24!important}
+body .ehs-badge, body [style*="background:#0e8f6c"], body [style*="background: #0e8f6c"] {background-color:#006448!important}

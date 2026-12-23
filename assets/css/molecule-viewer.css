@@ -322,6 +322,7 @@
   gap: 12px;
 }
 .vp-mol-spec-item {
+  min-width: 0;
   background: #F8FAFC;
   border: 1px solid #F1F5F9;
   padding: 10px 14px;
