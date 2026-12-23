@@ -159,5 +159,6 @@ body button.prod-enquire {background:#006448!important;color:#ffffff!important}
 body h2.stat-unit-title {color:#0e6f8c!important}
 html body .anniv-badge .anniv-core .anniv-lbl,
 html body #compact-bar .compact-anniv-badge .anniv-core .anniv-lbl {color:#c81e24!important}
-html body table thead tr[style*="0d7a8a"] th {color:#ffffff!important}
+html body:not(.home-page) table thead tr[style*="0d7a8a"] th,
+html body table thead tr[style*="0d7a8a"] th {color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;text-shadow:none!important}
 body .ehs-badge, body [style*="background:#0e8f6c"], body [style*="background: #0e8f6c"] {background-color:#006448!important}
