@@ -127,6 +127,8 @@ body :is(a,button,summary,[tabindex]):focus-visible {outline:3px solid #00705c;o
  body :is(.job-detail-card,.cp-val-card,.cp-values-grid) {width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;padding:16px 14px!important;box-sizing:border-box!important}
  body .cp-form-box {padding:16px 14px!important}
  body :is(#applyMainForm,#catTrackSearchForm,#catSearchInput,#catSearchBtn) {width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+ html body #applyMainForm > div {grid-template-columns:1fr!important}
+ html body #applyMainForm :is(input,select,textarea,button) {width:100%!important;max-width:100%!important;box-sizing:border-box!important}
  body #jobDetail {position:static!important}
  body .job-card {min-height:142px!important}
  body .job-detail-card :is(h1,h2,h3,p,ul,li) {max-width:100%!important;margin-left:0!important;margin-right:0!important}
@@ -155,5 +157,7 @@ body .vp-bag-copy .logo-text span {color:#005941!important;background:white!impo
 body .careers-h, body .careers-alert a[href^="mailto:"] {color:#006448!important}
 body button.prod-enquire {background:#006448!important;color:#ffffff!important}
 body h2.stat-unit-title {color:#0e6f8c!important}
-body .anniv-lbl {color:#c81e24!important}
+html body .anniv-badge .anniv-core .anniv-lbl,
+html body #compact-bar .compact-anniv-badge .anniv-core .anniv-lbl {color:#c81e24!important}
+html body table thead tr[style*="0d7a8a"] th {color:#ffffff!important}
 body .ehs-badge, body [style*="background:#0e8f6c"], body [style*="background: #0e8f6c"] {background-color:#006448!important}
