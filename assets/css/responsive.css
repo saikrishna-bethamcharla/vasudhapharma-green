@@ -78,14 +78,24 @@ body :is(a,button,summary,[tabindex]):focus-visible {outline:3px solid #00705c;o
  body footer.vp-main-website-footer .footer-bottom-left a.logo .logo-text span {font-size:8px!important;white-space:normal!important}
  body #products {margin-top:-28px!important;padding-top:165px!important;padding-bottom:48px!important}
  body #products .vp-hero-curve-bridge {height:170px!important}
- body .prod-grid {display:flex!important;flex-direction:row!important;align-items:stretch!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:14px!important;padding:6px 2px 16px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
- body .prod-grid::-webkit-scrollbar {display:none}
- body .prod-grid .prod-card {display:flex!important;flex-direction:column!important;align-self:stretch!important;flex:0 0 82vw!important;max-width:310px!important;scroll-snap-align:start!important;padding:14px!important;gap:12px!important;border-radius:18px!important;min-height:0!important;height:auto!important;box-sizing:border-box!important}
- body .prod-grid .prod-card .prod-media {width:100%!important;height:155px!important;min-height:155px!important;max-height:155px!important;flex:0 0 155px!important;border-radius:12px!important}
- body .prod-grid .prod-card .prod-body {display:flex!important;flex-direction:column!important;flex:1 1 auto!important;padding:0!important}
- body .prod-grid .prod-card .prod-title {font-size:17.5px!important;line-height:1.25!important;margin-bottom:6px!important}
- body .prod-grid .prod-card .prod-desc {font-size:13px!important;line-height:1.45!important;margin-bottom:12px!important}
- body .prod-grid .prod-card .prod-body > :last-child {margin-top:auto!important}
+ html body #products .prod-grid,
+ html body .prod-grid {display:flex!important;flex-direction:row!important;align-items:stretch!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:visible!important;scroll-snap-type:x mandatory!important;gap:14px!important;padding:6px 2px 16px!important;margin:12px 0 0!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ html body #products .prod-grid::-webkit-scrollbar,
+ html body .prod-grid::-webkit-scrollbar {display:none}
+ html body #products .prod-grid .prod-card,
+ html body .prod-grid .prod-card {position:relative!important;top:auto!important;transform:none!important;opacity:1!important;display:flex!important;flex-direction:column!important;align-self:stretch!important;flex:0 0 82vw!important;width:82vw!important;max-width:310px!important;scroll-snap-align:start!important;padding:14px!important;gap:12px!important;border-radius:18px!important;min-height:0!important;height:auto!important;box-sizing:border-box!important}
+ html body #products .prod-grid .prod-card .prod-media,
+ html body .prod-grid .prod-card .prod-media {order:1!important;width:100%!important;height:155px!important;min-height:155px!important;max-height:155px!important;flex:0 0 155px!important;border-radius:12px!important}
+ html body #products .prod-grid .prod-card .prod-body,
+ html body .prod-grid .prod-card .prod-body {order:2!important;display:flex!important;flex-direction:column!important;flex:1 1 auto!important;padding:0!important}
+ html body #products .prod-grid .prod-card .prod-title,
+ html body .prod-grid .prod-card .prod-title {font-size:17.5px!important;line-height:1.25!important;margin-bottom:6px!important}
+ html body #products .prod-grid .prod-card .prod-desc,
+ html body .prod-grid .prod-card .prod-desc,
+ html body #products .prod-grid .prod-card .prod-body p,
+ html body .prod-grid .prod-card .prod-body p {font-size:13px!important;line-height:1.45!important;margin-bottom:12px!important}
+ html body #products .prod-grid .prod-card .prod-body > :last-child,
+ html body .prod-grid .prod-card .prod-body > :last-child {margin-top:auto!important}
  body #globalEventsSection .vp-glass-event-card {width:255px!important;min-width:255px!important;padding:16px!important;border-radius:18px!important}
  body :is(.vp-events-grid,.news-grid) {display:flex!important;flex-direction:row!important;align-items:stretch!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:14px!important;padding:4px 2px 16px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
  body .news-overlay :is(.vp-events-grid,.news-grid) {display:grid!important;overflow-x:visible!important}
