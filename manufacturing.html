@@ -1010,7 +1010,11 @@
     .mfg-hero-wrap .pipeline-section {
       position: relative;
       z-index: 2;
-      background: transparent;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: none !important;
+      box-shadow: none !important;
       padding: 0 0 56px;
     }
     .mfg-hero-wrap .pipeline-stats {
@@ -6811,9 +6815,32 @@
 
   <!-- Manufacturing hero + stats (shared background) -->
   <div class="mfg-hero-wrap">
-    <video class="mfg-bg-video" autoplay muted loop playsinline preload="auto" poster="assets/video/unit5-plant-bg-poster.webp?v=2" aria-hidden="true">
+    <video class="mfg-bg-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/video/unit5-plant-bg-poster.webp?v=2" aria-hidden="true">
       <source src="assets/video/unit5-plant-bg.mp4?v=2" type="video/mp4">
     </video>
+    <script>
+      (function () {
+        var v = document.currentScript && document.currentScript.previousElementSibling;
+        if (!v || v.tagName !== 'VIDEO') return;
+        v.muted = true;
+        v.defaultMuted = true;
+        v.playsInline = true;
+        function tryPlay() {
+          if (v.paused) {
+            var p = v.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+        }
+        tryPlay();
+        v.addEventListener('canplay', tryPlay, { once: true });
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) tryPlay();
+        });
+        ['touchstart', 'scroll', 'click'].forEach(function (ev) {
+          window.addEventListener(ev, tryPlay, { once: true, passive: true });
+        });
+      })();
+    </script>
     <div class="mfg-bg-scrim" aria-hidden="true"></div>
     <section class="hero page-section" id="pagebanner" data-section="pagebanner" style="padding: 64px 0 28px;">
     <div class="container">
