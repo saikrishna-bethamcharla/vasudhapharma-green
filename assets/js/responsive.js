@@ -33,7 +33,7 @@
   topToggle.setAttribute('aria-controls', 'compact-top-drawer');
   topToggle.setAttribute('aria-expanded', 'false');
   topToggle.setAttribute('aria-label', 'Open corporate quick links');
-  topToggle.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>';
+  topToggle.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg>';
 
   const topBackdrop = document.createElement('div');
   topBackdrop.id = 'compact-top-backdrop';
@@ -81,7 +81,6 @@
     link(panel,'rnd.html','R&D');
     link(panel,'founder.html','Foundation');
   }
-  link(panel,'manufacturing.html#manufacturing-footprint','Manufacturing footprint in India');
 
   link(topBody,'index.html#news-events','News & Events');
   link(topBody,'#sustainability-report','Sustainability Report');
@@ -143,10 +142,9 @@
     fallbackAnniv.innerHTML = '<div class="anniv-badge" aria-label="31 years of excellence since 1994"><div class="anniv-ring" aria-hidden="true"></div><div class="anniv-ring anniv-ring--2" aria-hidden="true"></div><div class="anniv-core"><span class="anniv-num">31</span><span class="anniv-lbl">YEARS</span></div></div><span class="anniv-since">Since 1994</span>';
     bar.append(fallbackAnniv);
   }
-  bar.prepend(topToggle);
   bar.append(toggle,panel);
   document.body.prepend(bar);
-  document.body.append(topBackdrop, topDrawer);
+  document.body.append(topToggle, topBackdrop, topDrawer);
   if (header) header.closest('header').classList.add('wide-header');
   function expandTop(open) {
     if (open) expand(false);

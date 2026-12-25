@@ -8,15 +8,15 @@ body #globalReach .vp-globe-kpi-card .vp-globe-kpi-metric {color:#66ecc4!importa
 body .loader-name {color:#b32026!important}
 @media(max-width:1240px){
  body:has(#compact-bar) .top-bar,body:has(#compact-bar) .vp-c-top,body:has(#compact-bar) .vp-c-bar,html body header.wide-header:has(#mainNav) {display:none!important}
- body #compact-bar {display:flex;position:sticky;top:0;z-index:10000;background:rgba(255,255,255,0.94);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid rgba(0,100,72,0.14);align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;box-shadow:0 4px 18px rgba(0,53,36,0.08)}
- body #compact-bar #compact-top-toggle {display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;width:36px;height:36px;padding:0;background:linear-gradient(145deg,#ecfdf5,#ffffff);color:#006448;border:1.5px solid rgba(0,100,72,0.28);border-radius:11px;box-shadow:0 2px 8px rgba(0,100,72,0.12);cursor:pointer}
- #compact-bar #compact-top-toggle svg {pointer-events:none}
- #compact-bar > a.compact-capsule-logo {display:inline-flex;align-items:center;gap:7px;min-width:0;flex:1 1 auto;max-width:calc(100% - 134px);padding:4px 10px 4px 4px;background:#fff;border:1.5px solid rgba(0,100,72,0.22);border-radius:999px;box-shadow:0 2px 10px rgba(0,100,72,0.08),inset 0 1px 0 rgba(255,255,255,0.95);text-decoration:none;box-sizing:border-box}
+ body #compact-bar {display:flex;position:sticky;top:0;z-index:10000;background:rgba(255,255,255,0.94);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid rgba(0,100,72,0.14);align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;box-shadow:0 4px 18px rgba(0,53,36,0.08)}
+ body #compact-top-toggle {display:inline-flex!important;align-items:center;justify-content:center;position:fixed;left:0;top:78px;z-index:9998;width:30px;height:40px;padding:0 2px 0 0;background:linear-gradient(135deg,rgba(0,100,72,0.92),rgba(0,136,170,0.92));color:#ffffff;border:1px solid rgba(255,255,255,0.35);border-left:0;border-radius:0 13px 13px 0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:2px 4px 14px rgba(0,53,36,0.24);cursor:pointer}
+ #compact-top-toggle svg {pointer-events:none}
+ #compact-bar > a.compact-capsule-logo {display:inline-flex;align-items:center;gap:7px;min-width:0;flex:1 1 auto;max-width:calc(100% - 92px);padding:4px 12px 4px 5px;background:#fff;border:1.5px solid rgba(0,100,72,0.22);border-radius:999px;box-shadow:0 2px 10px rgba(0,100,72,0.08),inset 0 1px 0 rgba(255,255,255,0.95);text-decoration:none;box-sizing:border-box}
  #compact-bar .compact-capsule-logo .logo-hex-wrap {width:34px;height:34px;flex:0 0 34px;position:relative;display:block}
  #compact-bar .compact-capsule-logo .logo-hex-body {width:100%;height:100%;display:block;clip-path:polygon(50% 0%,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);background:linear-gradient(145deg,rgba(255,255,255,0.98) 0%,rgba(255,245,245,0.9) 100%);position:relative;overflow:hidden}
  #compact-bar .compact-capsule-logo .logo-img {position:absolute;inset:0;width:30px;height:30px;margin:auto;object-fit:contain;display:block}
- #compact-bar .compact-capsule-logo .logo-text {display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0}
- #compact-bar .compact-capsule-logo .logo-text strong {font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:clamp(8.8px,2.35vw,12px);font-weight:800;line-height:1.15;letter-spacing:0.012em;color:#EC3237!important;-webkit-text-fill-color:#EC3237!important;text-transform:uppercase;display:block;white-space:normal}
+ #compact-bar .compact-capsule-logo .logo-text {display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0;flex:1 1 auto}
+ #compact-bar .compact-capsule-logo .logo-text strong {font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:clamp(8.5px,2.7vw,12px);font-weight:800;line-height:1.15;letter-spacing:0.01em;color:#EC3237!important;-webkit-text-fill-color:#EC3237!important;text-transform:uppercase;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #compact-bar .compact-capsule-logo .logo-text span {font-family:'Montserrat','Poppins','Inter',sans-serif;font-size:clamp(6.8px,1.8vw,8.5px);font-style:italic;font-weight:500;color:#006448!important;-webkit-text-fill-color:#006448!important;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
  body #compact-top-backdrop:not([hidden]) {display:block!important;position:fixed;inset:0;z-index:10001;background:rgba(15,23,42,0.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:1!important}
  @keyframes vpDrawerSlideIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
@@ -28,8 +28,8 @@ body .loader-name {color:#b32026!important}
  .compact-drawer-close {display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.14);color:#ffffff;cursor:pointer}
  .compact-drawer-body {flex:1 1 auto;overflow:auto;padding:8px 16px 28px}
  .compact-drawer-body :is(a,summary) {display:block!important;color:#064c40!important;padding:12px 4px!important;font:600 15px/1.4 system-ui!important;border-bottom:1px solid #e2ece7;cursor:pointer;text-decoration:none}
- .compact-drawer-body summary:after {content:'+';float:right}
- .compact-drawer-body details[open] summary:after {content:'−'}
+ .compact-drawer-body details > summary:after {content:'+';float:right}
+ .compact-drawer-body details[open] > summary:after {content:'−'}
  .compact-drawer-body details a,
  .compact-drawer-body details details summary {padding-left:14px!important;font-weight:500!important;font-size:14px!important}
  .compact-drawer-body details details a {padding-left:26px!important;font-weight:400!important;font-size:13.5px!important}
@@ -41,8 +41,8 @@ body .loader-name {color:#b32026!important}
  #compact-bar #compact-toggle svg {pointer-events:none}
  body #compact-bar #compact-links:not([hidden]) {display:block!important;position:absolute!important;inset:100% 0 auto!important;width:100%!important;height:auto!important;max-height:calc(100dvh - 76px)!important;overflow:auto!important;background:#ffffff!important;padding:10px 16px 24px!important;box-shadow:0 16px 32px rgba(0,43,40,0.18)!important;border-top:1px solid rgba(203,213,225,0.65)!important;transform:none!important;opacity:1!important;visibility:visible!important}
  #compact-links :is(a,summary) {display:block!important;color:#064c40!important;padding:13px 4px!important;font:600 16px/1.4 system-ui!important;border-bottom:1px solid #d7e6df;cursor:pointer;text-decoration:none}
- #compact-links summary:after {content:'+';float:right}
- #compact-links details[open] summary:after {content:'−'}
+ #compact-links details > summary:after {content:'+';float:right}
+ #compact-links details[open] > summary:after {content:'−'}
  #compact-links details a {padding-left:18px!important;font-weight:400!important}
  body #globalReach :is(.vp-globe-container,.vp-globe-stage-wrap,.vp-globe-left-col,.vp-globe-header,.vp-globe-kpi-grid,.vp-globe-kpi-card,.vp-globe-header p,.vp-globe-main-heading) {min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;height:auto!important;white-space:normal!important;transform:none!important}
  body #globalReach .vp-globe-stage-wrap {display:flex!important;flex-direction:column!important}
@@ -123,6 +123,11 @@ body :is(a,button,summary,[tabindex]):focus-visible {outline:3px solid #00705c;o
  body :is(.news-card-img,.vp-event-img) {height:145px!important}
  body :is(.news-card-body,.vp-event-body) {padding:14px!important;display:flex!important;flex-direction:column!important;flex:1 1 auto!important}
  body :is(.unit-card,.mr-card,.cta-card,.cta-banner) {padding:18px 16px!important;border-radius:18px!important;max-width:100%!important;box-sizing:border-box!important}
+ body .accred-grid {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important}
+ body .accred-grid > * {width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;box-sizing:border-box!important}
+ body .accred-grid > :last-child:nth-child(odd) {grid-column:1 / -1!important;max-width:calc(50% - 6px)!important;justify-self:center!important}
+ body .pipeline-stats {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important}
+ body .pipeline-stats > * {width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;padding:16px 12px!important;box-sizing:border-box!important}
  body :is(.vp-fac-card,.contact-form-card,.inquiry-card,#applyMainForm,.apply-card,.careers-apply-wrap) {padding:16px 14px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
  body .vp-fac-card :is(.vp-fac-head,.vp-fac-meta-row,.vp-fac-actions) {display:flex!important;flex-wrap:wrap!important;gap:6px 10px!important;max-width:100%!important}
  body .vp-fac-meta-val,
@@ -161,7 +166,8 @@ body :is(a,button,summary,[tabindex]):focus-visible {outline:3px solid #00705c;o
  body .job-card {min-height:142px!important}
  body .job-detail-card :is(h1,h2,h3,p,ul,li) {max-width:100%!important;margin-left:0!important;margin-right:0!important}
  body footer.vp-main-website-footer .footer-container {width:100%!important;max-width:100%!important;padding:0 18px!important;box-sizing:border-box!important}
- body footer.vp-main-website-footer .footer-zailabs-credit {max-width:100%!important;padding:6px 10px!important;font-size:11px!important;white-space:normal!important;box-sizing:border-box!important}
+ body footer.vp-main-website-footer .footer-zailabs-credit {display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:max-content!important;max-width:100%!important;padding:6px 10px!important;font-size:10.5px!important;line-height:1.2!important;white-space:nowrap!important;box-sizing:border-box!important}
+ body footer.vp-main-website-footer .footer-zailabs-credit a {display:inline-flex!important;align-items:center!important;gap:4px!important;white-space:nowrap!important}
  body footer.vp-main-website-footer .footer-bottom-wrap {padding-bottom:92px!important}
  body #vpCookieBanner {max-height:65dvh;overflow:auto}
 }
