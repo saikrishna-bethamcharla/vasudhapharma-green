@@ -5,7 +5,7 @@
 body:has(#vpCookieBanner) :is(#vp-bot-launcher,#vp-bot-teaser) {visibility:hidden!important}
 body:has(#vpCookieBanner) #scrollTopBtn {visibility:hidden!important;pointer-events:none!important}
 body #globalReach .vp-globe-kpi-card .vp-globe-kpi-metric {color:#66ecc4!important;-webkit-text-fill-color:#66ecc4!important}
-body .loader-name {color:#b32026!important}
+body .loader-name {color:#EC3237!important;-webkit-text-fill-color:#EC3237!important;font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-weight:800!important;text-transform:uppercase!important}
 @media(max-width:1240px){
  body:has(#compact-bar) .top-bar,body:has(#compact-bar) .vp-c-top,body:has(#compact-bar) .vp-c-bar,html body header.wide-header:has(#mainNav) {display:none!important}
  body #compact-bar {display:flex;position:sticky;top:0;z-index:10000;background:rgba(255,255,255,0.94);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid rgba(0,100,72,0.14);align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;box-shadow:0 4px 18px rgba(0,53,36,0.08)}
@@ -18,7 +18,7 @@ body .loader-name {color:#b32026!important}
  #compact-bar .compact-capsule-logo .logo-img {position:absolute;inset:0;width:30px;height:30px;margin:auto;object-fit:contain;display:block}
  #compact-bar .compact-capsule-logo .logo-text {display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0;flex:1 1 auto}
  #compact-bar .compact-capsule-logo .logo-text strong {font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:clamp(8.5px,2.7vw,12px);font-weight:800;line-height:1.15;letter-spacing:0.01em;color:#EC3237!important;-webkit-text-fill-color:#EC3237!important;text-transform:uppercase;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- #compact-bar .compact-capsule-logo .logo-text span {font-family:'Montserrat','Poppins','Inter',sans-serif;font-size:clamp(6.8px,1.8vw,8.5px);font-style:italic;font-weight:500;color:#006448!important;-webkit-text-fill-color:#006448!important;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+ #compact-bar .compact-capsule-logo .logo-text span {font-family:'Montserrat','Poppins','Inter',sans-serif;font-size:clamp(6.8px,1.8vw,8.5px);font-style:italic;font-weight:500;color:#0088AA!important;-webkit-text-fill-color:#0088AA!important;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
  body #compact-top-backdrop:not([hidden]) {display:block!important;position:fixed;inset:0;z-index:10001;background:rgba(15,23,42,0.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:1!important}
  @keyframes vpDrawerSlideIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
  body #compact-top-drawer:not([hidden]) {display:flex!important;flex-direction:column;position:fixed;top:0;left:0;bottom:0;width:min(82vw,310px);z-index:10002;background:#ffffff;border-radius:0 24px 24px 0!important;overflow:hidden;box-shadow:10px 0 38px rgba(0,43,40,0.22);transform:translateX(0)!important;animation:vpDrawerSlideIn 0.25s cubic-bezier(0.16,1,0.3,1) both}
@@ -203,7 +203,7 @@ body .careers-search-strip {background:#006047!important}
 body .careers-search-strip label {color:white!important}
 body .careers-search-strip button[type=submit],body button.search-submit-btn,
 body .careers-alert strong,body .careers-area strong,
-body .vp-bag-copy .logo-text span {color:#005941!important;background:white!important}
+body .vp-bag-copy .logo-text span {color:#0088AA!important;background:white!important}
 body .careers-h, body .careers-alert a[href^="mailto:"] {color:#006448!important}
 body button.prod-enquire {background:#006448!important;color:#ffffff!important}
 body h2.stat-unit-title {color:#0e6f8c!important}
@@ -212,3 +212,40 @@ html body #compact-bar .compact-anniv-badge .anniv-core .anniv-lbl {color:#c81e2
 html body:not(.home-page) table thead tr[style*="0d7a8a"] th,
 html body table thead tr[style*="0d7a8a"] th {color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;text-shadow:none!important}
 body .ehs-badge, body [style*="background:#0e8f6c"], body [style*="background: #0e8f6c"] {background-color:#006448!important}
+
+/* Strict Brand Identity Lock — Logo Red (#EC3237), Company Name (Inter 800, #EC3237), Tagline (Montserrat italic 500, #0088AA) */
+html body .logo-text strong,
+html body header a.logo .logo-text strong,
+html body #compact-bar .compact-capsule-logo .logo-text strong,
+html body footer a.footer-capsule-logo .logo-text strong,
+html body .footer-bottom-left a.footer-capsule-logo .logo-text strong,
+html body .vp-foot-bottom .logo-text strong,
+html body #surveyOverlay .survey-brand .logo-text strong,
+html body .loader-name {
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;
+  font-weight:800!important;
+  color:#EC3237!important;
+  -webkit-text-fill-color:#EC3237!important;
+  text-transform:uppercase!important;
+}
+html body .logo-text span:not(.logo-since),
+html body header a.logo .logo-text span:not(.logo-since),
+html body #compact-bar .compact-capsule-logo .logo-text span,
+html body footer a.footer-capsule-logo .logo-text span,
+html body .footer-bottom-left a.footer-capsule-logo .logo-text span,
+html body .vp-foot-bottom .logo-text span,
+html body #surveyOverlay .survey-brand .logo-text span {
+  font-family:'Montserrat','Poppins','Inter',sans-serif!important;
+  font-style:italic!important;
+  font-weight:500!important;
+  color:#0088AA!important;
+  -webkit-text-fill-color:#0088AA!important;
+}
+html body .logo-img,
+html body .compact-capsule-logo .logo-img,
+html body .footer-capsule-logo .logo-img,
+html body .loader-logo,
+html body #vpLoader img,
+html body .page-loader img {
+  filter:none!important;
+}

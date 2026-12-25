@@ -5585,7 +5585,7 @@
     .logo-text strong,
     .logo-since,
     .logo-text .logo-since {
-      color: #006039 !important;
+      color: #EC3237 !important;
     }
     .logo-text .logo-since::after {
       background: linear-gradient(90deg, #006039 0%, rgba(236, 50, 55, 0.45) 60%, transparent 100%) !important;
@@ -5654,7 +5654,7 @@
   .logo-text strong {
     font-size: 21px !important;
     font-weight: 800 !important;
-    color: #006039 !important;
+    color: #EC3237 !important;
     letter-spacing: 0.35px !important;
     line-height: 1.2 !important;
     white-space: nowrap !important;
