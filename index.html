@@ -4026,6 +4026,7 @@ let loopWidth = 0;
     let isPaused = false;
     let resumeTimeout = null;
     let lastTime = performance.now();
+    let virtualPos = scroller.scrollLeft || 0;
     const speed = 40; // Pixels per second: silky smooth, easy reading pace
 
     function pause(duration) {
@@ -4042,6 +4043,7 @@ let loopWidth = 0;
     function resume() {
       if (resumeTimeout) clearTimeout(resumeTimeout);
       isPaused = false;
+      virtualPos = scroller.scrollLeft;
       lastTime = performance.now();
     }
 
@@ -4050,6 +4052,7 @@ let loopWidth = 0;
     scroller.addEventListener('mouseleave', () => resume());
     scroller.addEventListener('touchstart', () => pause(), { passive: true });
     scroller.addEventListener('touchend', () => pause(2500), { passive: true });
+    scroller.addEventListener('touchcancel', () => pause(2500), { passive: true });
 
     // Handle seamless wrap on manual scroll (wheel, touch, or drag)
     scroller.addEventListener('scroll', () => {
@@ -4059,6 +4062,9 @@ let loopWidth = 0;
         } else if (scroller.scrollLeft <= 0 && isPaused) {
           scroller.scrollLeft += loopWidth;
         }
+      }
+      if (isPaused || Math.abs(scroller.scrollLeft - virtualPos) > 3) {
+        virtualPos = scroller.scrollLeft;
       }
     }, { passive: true });
 
@@ -4089,6 +4095,7 @@ let loopWidth = 0;
     function startTicker() {
       if (tickerRafId) cancelAnimationFrame(tickerRafId);
       isScrollerVisible = true;
+      virtualPos = scroller.scrollLeft || 0;
       lastTime = performance.now();
       tickerRafId = requestAnimationFrame(tick);
     }
@@ -4107,10 +4114,13 @@ let loopWidth = 0;
       lastTime = now;
 
       if (!isPaused && loopWidth > 0) {
-        scroller.scrollLeft += speed * dt;
-        if (scroller.scrollLeft >= loopWidth) {
-          scroller.scrollLeft -= loopWidth;
+        virtualPos += speed * dt;
+        if (virtualPos >= loopWidth) {
+          virtualPos -= loopWidth;
         }
+        scroller.scrollLeft = virtualPos;
+      } else {
+        virtualPos = scroller.scrollLeft;
       }
 
       tickerRafId = requestAnimationFrame(tick);
@@ -4206,6 +4216,7 @@ let loopWidth = 0;
     let isPaused = false;
     let resumeTimeout = null;
     let lastTime = performance.now();
+    let virtualPos = scroller.scrollLeft || 0;
     const speed = 40; // Pixels per second
 
     function pause(duration) {
@@ -4222,6 +4233,7 @@ let loopWidth = 0;
     function resume() {
       if (resumeTimeout) clearTimeout(resumeTimeout);
       isPaused = false;
+      virtualPos = scroller.scrollLeft;
       lastTime = performance.now();
     }
 
@@ -4229,6 +4241,7 @@ let loopWidth = 0;
     scroller.addEventListener('mouseleave', () => resume());
     scroller.addEventListener('touchstart', () => pause(), { passive: true });
     scroller.addEventListener('touchend', () => pause(2500), { passive: true });
+    scroller.addEventListener('touchcancel', () => pause(2500), { passive: true });
 
     scroller.addEventListener('scroll', () => {
       if (loopWidth > 0) {
@@ -4237,6 +4250,9 @@ let loopWidth = 0;
         } else if (scroller.scrollLeft <= 0 && isPaused) {
           scroller.scrollLeft += loopWidth;
         }
+      }
+      if (isPaused || Math.abs(scroller.scrollLeft - virtualPos) > 3) {
+        virtualPos = scroller.scrollLeft;
       }
     }, { passive: true });
 
@@ -4265,6 +4281,7 @@ let loopWidth = 0;
     function startTicker() {
       if (tickerRafId) cancelAnimationFrame(tickerRafId);
       isScrollerVisible = true;
+      virtualPos = scroller.scrollLeft || 0;
       lastTime = performance.now();
       tickerRafId = requestAnimationFrame(tick);
     }
@@ -4283,10 +4300,13 @@ let loopWidth = 0;
       lastTime = now;
 
       if (!isPaused && loopWidth > 0) {
-        scroller.scrollLeft += speed * dt;
-        if (scroller.scrollLeft >= loopWidth) {
-          scroller.scrollLeft -= loopWidth;
+        virtualPos += speed * dt;
+        if (virtualPos >= loopWidth) {
+          virtualPos -= loopWidth;
         }
+        scroller.scrollLeft = virtualPos;
+      } else {
+        virtualPos = scroller.scrollLeft;
       }
 
       tickerRafId = requestAnimationFrame(tick);
