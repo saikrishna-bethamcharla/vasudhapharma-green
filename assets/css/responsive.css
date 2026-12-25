@@ -145,7 +145,8 @@ body :is(a,button,summary,[tabindex]):focus-visible {outline:3px solid #00705c;o
  body .vf-collage-grid {grid-template-columns:1fr!important;gap:12px!important}
  body .vf-collage-item {grid-column:auto!important;grid-row:auto!important;min-height:200px!important}
  body .vf-collage-item img {opacity:1!important;visibility:visible!important;aspect-ratio:16/10!important;height:auto!important;width:100%!important;object-fit:cover!important;display:block!important}
- body #founderGallery .fg-slide img {opacity:1!important;visibility:visible!important;height:220px!important;width:100%!important;object-fit:cover!important;display:block!important}
+ body #founderGallery .fg-slide {background:#e2e8f0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;min-height:175px!important}
+ body #founderGallery .fg-slide img {position:relative!important;z-index:1!important;opacity:1!important;visibility:visible!important;height:220px!important;width:100%!important;object-fit:cover!important;display:block!important}
  body a[href*="vikasith.com"] {background:#006448!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
  body :is(.api-table,.int-table,.pellet-table,.pip-table,.udev-table) .api-head {display:none!important}
  body :is(.api-table,.int-table,.pellet-table,.pip-table,.udev-table) :is(.api-row,.pellet-row,.int-row,.pip-row,.udev-row) {display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:8px 10px!important;padding:14px!important;width:100%!important;box-sizing:border-box!important}

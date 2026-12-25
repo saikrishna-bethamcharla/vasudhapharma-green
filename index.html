@@ -1653,12 +1653,23 @@
       color: #475569 !important;
     }
     #foundation-moments .fg-slide {
-      background: rgba(255, 255, 255, 0.82) !important;
-      backdrop-filter: blur(20px) saturate(180%) !important;
-      -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+      background: #e2e8f0 !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 1px solid rgba(15, 23, 42, 0.1) !important;
       border-radius: 18px !important;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08) !important;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1) !important;
+      overflow: hidden !important;
+    }
+    #foundation-moments .fg-slide img {
+      position: relative !important;
+      z-index: 1 !important;
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      opacity: 1 !important;
+      visibility: visible !important;
     }
 
     /* 5. Bottom CTA Banner (iOS Light Liquid Glass) */
@@ -4341,6 +4352,11 @@ let loopWidth = 0;
       .then(function(res) { return res.ok ? res.json() : null; })
       .then(function(data) {
         if (data && Array.isArray(data.moments) && data.moments.length > 0) {
+          var existing = Array.prototype.map.call(trackMoments.querySelectorAll('img'), function(img) {
+            return img.getAttribute('src');
+          });
+          var same = data.moments.every(function(src) { return existing.indexOf(src) !== -1; });
+          if (same && existing.length >= data.moments.length * 2) return;
           // Double the items for seamless wide screen scrolling with sleek cards
           var list = data.moments.concat(data.moments);
           var orig = list.map(function(src, i) {
