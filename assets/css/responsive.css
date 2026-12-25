@@ -18,10 +18,9 @@ body .loader-name {color:#b32026!important}
  #compact-bar .compact-capsule-logo .logo-text {display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0}
  #compact-bar .compact-capsule-logo .logo-text strong {font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:clamp(8.8px,2.35vw,12px);font-weight:800;line-height:1.15;letter-spacing:0.012em;color:#EC3237!important;-webkit-text-fill-color:#EC3237!important;text-transform:uppercase;display:block;white-space:normal}
  #compact-bar .compact-capsule-logo .logo-text span {font-family:'Montserrat','Poppins','Inter',sans-serif;font-size:clamp(6.8px,1.8vw,8.5px);font-style:italic;font-weight:500;color:#006448!important;-webkit-text-fill-color:#006448!important;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
- body #compact-top-backdrop:not([hidden]) {display:block!important;position:fixed;inset:0;z-index:10001;background:rgba(15,23,42,0.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity 0.25s ease}
- body #compact-top-backdrop.is-open:not([hidden]) {opacity:1!important}
- body #compact-top-drawer:not([hidden]) {display:flex!important;flex-direction:column;position:fixed;top:0;left:0;bottom:0;width:min(82vw,310px);z-index:10002;background:#ffffff;box-shadow:8px 0 32px rgba(0,43,40,0.22);transform:translateX(-100%);transition:transform 0.28s cubic-bezier(0.16,1,0.3,1)}
- body #compact-top-drawer.is-open:not([hidden]) {transform:translateX(0)!important}
+ body #compact-top-backdrop:not([hidden]) {display:block!important;position:fixed;inset:0;z-index:10001;background:rgba(15,23,42,0.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:1!important}
+ @keyframes vpDrawerSlideIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+ body #compact-top-drawer:not([hidden]) {display:flex!important;flex-direction:column;position:fixed;top:0;left:0;bottom:0;width:min(82vw,310px);z-index:10002;background:#ffffff;box-shadow:8px 0 32px rgba(0,43,40,0.22);transform:translateX(0)!important;animation:vpDrawerSlideIn 0.25s cubic-bezier(0.16,1,0.3,1) both}
  .compact-drawer-head {display:flex;align-items:center;justify-content:space-between;padding:16px;background:linear-gradient(135deg,#006448,#0088aa);color:#ffffff}
  .compact-drawer-brand {display:flex;flex-direction:column;gap:2px}
  .compact-drawer-brand strong {font:700 15px/1.2 system-ui;letter-spacing:0.01em;color:#ffffff}
