@@ -4063,7 +4063,7 @@ let loopWidth = 0;
           scroller.scrollLeft += loopWidth;
         }
       }
-      if (isPaused || Math.abs(scroller.scrollLeft - virtualPos) > 3) {
+      if (isPaused) {
         virtualPos = scroller.scrollLeft;
       }
     }, { passive: true });
@@ -4251,7 +4251,7 @@ let loopWidth = 0;
           scroller.scrollLeft += loopWidth;
         }
       }
-      if (isPaused || Math.abs(scroller.scrollLeft - virtualPos) > 3) {
+      if (isPaused) {
         virtualPos = scroller.scrollLeft;
       }
     }, { passive: true });
