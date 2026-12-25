@@ -152,10 +152,9 @@
     if (open) expand(false);
     topDrawer.hidden = !open;
     topBackdrop.hidden = !open;
-    requestAnimationFrame(() => {
-      topDrawer.classList.toggle('is-open', open);
-      topBackdrop.classList.toggle('is-open', open);
-    });
+    if (open) void topDrawer.offsetWidth;
+    topDrawer.classList.toggle('is-open', open);
+    topBackdrop.classList.toggle('is-open', open);
     topToggle.setAttribute('aria-expanded', String(open));
   }
   function expand(open) {
