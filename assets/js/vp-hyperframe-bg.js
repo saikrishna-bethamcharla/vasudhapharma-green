@@ -36,9 +36,10 @@
     }
 
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = w <= 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       w = window.innerWidth || 1280;
       h = window.innerHeight || 800;
+      if (w <= 768) dpr = 1;
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -89,18 +90,36 @@
       frames[idx] = img;
     }
 
-    [0, 19, 39, 59, 78].forEach(preload);
-    if (!reduce) {
+    function startBackgroundPreload() {
+      if (reduce) {
+        preload(TOTAL_FRAMES - 1);
+        return;
+      }
       var nextLoad = 0;
+      preload(0);
       function pumpLoads() {
-        for (var b = 0; b < 6 && nextLoad < TOTAL_FRAMES; b++, nextLoad++) {
+        var batch = window.innerWidth <= 768 ? 3 : 6;
+        for (var b = 0; b < batch && nextLoad < TOTAL_FRAMES; b++, nextLoad++) {
           preload(nextLoad);
         }
         if (nextLoad < TOTAL_FRAMES) {
-          setTimeout(pumpLoads, 40);
+          setTimeout(pumpLoads, window.innerWidth <= 768 ? 90 : 40);
         }
       }
-      setTimeout(pumpLoads, 60);
+      setTimeout(pumpLoads, 400);
+    }
+
+    if (document.readyState === 'complete') {
+      startBackgroundPreload();
+    } else {
+      window.addEventListener('load', startBackgroundPreload, { once: true });
+    }
+
+    var rafPending = false;
+    function scheduleTick() {
+      if (rafPending || reduce) return;
+      rafPending = true;
+      requestAnimationFrame(tick);
     }
 
     function updateTargetFromScroll() {
@@ -109,6 +128,7 @@
       var maxScroll = Math.max(1, (doc.scrollHeight || document.body.scrollHeight) - window.innerHeight);
       var progress = Math.min(1, Math.max(0, (window.scrollY || 0) / maxScroll));
       targetFrame = progress * (TOTAL_FRAMES - 1);
+      scheduleTick();
     }
 
     window.addEventListener('scroll', updateTargetFromScroll, { passive: true });
@@ -117,18 +137,18 @@
     updateTargetFromScroll();
 
     function tick() {
+      rafPending = false;
       var diff = targetFrame - currentFrame;
       if (Math.abs(diff) > 0.05) {
-        currentFrame += diff * 0.16;
+        currentFrame += diff * 0.22;
         var idx = Math.round(currentFrame);
         if (idx !== lastDrawn) drawFrame(idx);
+        scheduleTick();
       } else if (lastDrawn !== Math.round(targetFrame)) {
         currentFrame = targetFrame;
         drawFrame(Math.round(currentFrame));
       }
-      if (!reduce) requestAnimationFrame(tick);
     }
-    tick();
   }
 
   function initEmptyStateResets() {

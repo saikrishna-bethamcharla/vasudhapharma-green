@@ -51,22 +51,29 @@
     return;
   }
 
+  // Skip heavy ambient 3D particle canvas on touch/mobile devices to keep scrolling snappy
+  var isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  var enableParticleCanvas = !isTouch && window.innerWidth > 992;
+
   /* ==========================================================================
-     2. Ambient 3D Molecular Depth Canvas
+     2. Ambient 3D Molecular Depth Canvas (Desktop Only)
      ========================================================================== */
-  var canvas = document.createElement('canvas');
-  canvas.id = 'vp3dBackgroundCanvas';
-  document.body.insertBefore(canvas, document.body.firstChild);
-
-  var ctx = canvas.getContext('2d');
-  var width = (canvas.width = window.innerWidth);
-  var height = (canvas.height = window.innerHeight);
-
-  var particles = [];
-  var particleCount = Math.min(48, Math.floor(window.innerWidth / 35));
-  var mouse = { x: width / 2, y: height / 2, targetX: width / 2, targetY: height / 2 };
+  var canvas = null, ctx = null, width = 0, height = 0, particles = [], particleCount = 0;
+  var mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
   var scrollVelocity = 0;
   var lastScrollY = window.scrollY;
+  if (enableParticleCanvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'vp3dBackgroundCanvas';
+    document.body.insertBefore(canvas, document.body.firstChild);
+
+    ctx = canvas.getContext('2d');
+    width = (canvas.width = window.innerWidth);
+    height = (canvas.height = window.innerHeight);
+
+    particleCount = Math.min(36, Math.floor(window.innerWidth / 42));
+    mouse = { x: width / 2, y: height / 2, targetX: width / 2, targetY: height / 2 };
+  }
 
   // Particle constructor
   function Particle() {
@@ -166,17 +173,28 @@
     rafId = requestAnimationFrame(renderLoop);
   }
 
-  renderLoop();
+  if (enableParticleCanvas && ctx) {
+    renderLoop();
 
-  window.addEventListener('resize', function () {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
+    window.addEventListener('resize', function () {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }, { passive: true });
 
-  window.addEventListener('mousemove', function (e) {
-    mouse.targetX = e.clientX;
-    mouse.targetY = e.clientY;
-  }, { passive: true });
+    window.addEventListener('mousemove', function (e) {
+      mouse.targetX = e.clientX;
+      mouse.targetY = e.clientY;
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden && !rafId) {
+        renderLoop();
+      }
+    });
+  }
 
   /* ==========================================================================
      3. Interactive 3D Magnetic Card Tilt
@@ -224,10 +242,8 @@
   });
 
   /* ==========================================================================
-     5. Smooth Momentum / Lerp Inertia Scroll
+     5. Smooth Momentum / Lerp Inertia Scroll (Desktop Non-Touch Only)
      ========================================================================== */
-  // Seamless virtual-scroll momentum without interfering with native inputs or anchors
-  var isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   if (!isTouch && window.innerWidth > 992) {
     var targetY = window.scrollY;
     var currentY = window.scrollY;
