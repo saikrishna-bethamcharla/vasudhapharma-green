@@ -14,10 +14,10 @@
   position: fixed;
   top: 0;
   left: 0;
-  height: 3.5px;
+  height: 3px;
   width: 0%;
-  background: linear-gradient(90deg, #006039 0%, #10B981 45%, #10B981 80%, #00d2ff 100%);
-  box-shadow: 0 0 12px rgba(29, 184, 138, 0.75), 0 0 4px rgba(255, 255, 255, 0.9);
+  background: linear-gradient(90deg, #00482B 0%, #006448 55%, #10B981 100%);
+  box-shadow: none;
   z-index: 100000;
   pointer-events: none;
   transition: width 0.08s cubic-bezier(0.2, 0.8, 0.2, 1);
