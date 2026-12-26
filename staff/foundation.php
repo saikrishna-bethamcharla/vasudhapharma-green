@@ -153,7 +153,7 @@ if (!function_exists('staff_sync_foundation_marquees_to_html')) {
         foreach ($moments as $src) {
           $mHtmlIndex .= '          <div class="fg-slide" aria-hidden="true"><img src="' . htmlspecialchars($src) . '" alt="" loading="eager"></div>' . "\n";
         }
-        $indexHtml = preg_replace('/(<div class="fg-track" id="fgTrackMoments">)[\s\S]*?(<\/div>\s*<\/div>\s*<\/div>\s*<\/section>\s*<!-- CTA Banner)/i', '$1' . "\n" . $mHtmlIndex . '        </div>' . "\n" . '      </div>' . "\n" . '    </div>' . "\n" . '  </section>' . "\n\n  <!-- CTA Banner', $indexHtml);
+        $indexHtml = preg_replace('/(<div class="fg-track" id="fgTrackMoments">)[\s\S]*?(<\/div>\s*<\/div>\s*<\/div>\s*<\/section>\s*<!-- CTA Banner)/i', '$1' . "\n" . $mHtmlIndex . '        </div>' . "\n" . '      </div>' . "\n" . '    </div>' . "\n" . '  </section>' . "\n\n  <!-- CTA Banner", $indexHtml);
         file_put_contents($indexPath, $indexHtml);
       }
     }
