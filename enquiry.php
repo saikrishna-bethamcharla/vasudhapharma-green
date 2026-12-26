@@ -40,7 +40,7 @@ if (!is_dir($dataDir)) {
 }
 
 $recipients = [
-    'wisdom@vasudhapharma.com'
+    'ai.vasudhapharma@gmail.com'
 ];
 
 $mailDomain = 'vasudhapharma.com';
@@ -183,7 +183,7 @@ if ($type === 'survey' || $type === 'Website Survey') {
         'MIME-Version: 1.0',
         'Content-Type: text/html; charset=UTF-8',
         'From: Vasudha Survey Desk <noreply@' . $mailDomain . '>',
-        'Reply-To: wisdom@vasudhapharma.com',
+        'Reply-To: ai.vasudhapharma@gmail.com',
         'Auto-Submitted: auto-generated',
         'X-Auto-Response-Suppress: All',
         'X-Mailer: VasudhaDesk/1.0'

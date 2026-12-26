@@ -94,7 +94,7 @@ array_unshift($existing, $record);
 
 // 2. Format and Send Notification Email
 $recipients = [
-    'wisdom@vasudhapharma.com'
+    'ai.vasudhapharma@gmail.com'
 ];
 $subject = "[VPCL Contact Inquiry] {$contactId}: {$name} — {$department} ({$company})";
 

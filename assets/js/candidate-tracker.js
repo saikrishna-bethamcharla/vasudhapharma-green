@@ -375,7 +375,7 @@
             We could not find active records for <code>${queryId}</code>. Please double-check your Reference ID received upon application submission or via email.
           </p>
           <div style="font-size:13px; color:#006039;">
-            Need help? Contact Talent Acquisition at <a href="mailto:wisdom@vasudhapharma.com" style="color:#006039; font-weight:700;">wisdom@vasudhapharma.com</a>
+            Need help? Contact Talent Acquisition at <a href="mailto:ai.vasudhapharma@gmail.com" style="color:#006039; font-weight:700;">ai.vasudhapharma@gmail.com</a>
           </div>
         </div>
       `;

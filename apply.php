@@ -204,7 +204,7 @@ array_unshift($apps, $appRecord);
 
 // 5. Send Notification Email to HR
 $recipients = [
-    'wisdom@vasudhapharma.com'
+    'ai.vasudhapharma@gmail.com'
 ];
 $subject = "[VPCL Career Application] {$genId}: {$name} — {$job}";
 $mailDomain = 'vasudhapharma.com';
@@ -354,7 +354,7 @@ if ($email) {
         'MIME-Version: 1.0',
         'Content-Type: text/html; charset=UTF-8',
         'From: Vasudha Talent Acquisition <noreply@' . $mailDomain . '>',
-        'Reply-To: wisdom@vasudhapharma.com',
+        'Reply-To: ai.vasudhapharma@gmail.com',
         'Auto-Submitted: auto-generated',
         'X-Mailer: VasudhaDesk/1.0'
     ];

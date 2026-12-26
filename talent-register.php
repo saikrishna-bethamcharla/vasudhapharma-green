@@ -117,7 +117,7 @@ staff_save_talent_pool($pool);
 
 // 1. Send Notification Email to HR & Wisdom
 $recipients = [
-    'wisdom@vasudhapharma.com'
+    'ai.vasudhapharma@gmail.com'
 ];
 $subject = "[Vasudha Talent Network] New Profile: {$name} — {$domainLabel} ({$expLabel})";
 $mailDomain = 'vasudhapharma.com';
@@ -237,7 +237,7 @@ if ($email) {
         'MIME-Version: 1.0',
         'Content-Type: text/html; charset=UTF-8',
         'From: Vasudha Talent Acquisition <noreply@' . $mailDomain . '>',
-        'Reply-To: wisdom@vasudhapharma.com',
+        'Reply-To: ai.vasudhapharma@gmail.com',
         'Auto-Submitted: auto-generated',
         'X-Mailer: VasudhaDesk/1.0'
     ];
