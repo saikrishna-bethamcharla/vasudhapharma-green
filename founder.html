@@ -5744,7 +5744,30 @@
         background-size: auto 92% !important;
       }
     }
-    @media (max-width: 900px) {
+    @media (min-width: 561px) and (max-width: 900px) {
+      #pagebanner.founder-hero-full,
+      section.founder-hero-full {
+        background:
+          linear-gradient(180deg,
+            rgba(255,255,255,0) 0px,
+            rgba(255,255,255,0) 260px,
+            rgba(255,255,255,0.92) 345px,
+            #ffffff 395px),
+          url('assets/founder-hero-bg.webp') right top / 100% auto no-repeat #f5f6f6 !important;
+        padding: 235px 0 44px !important;
+      }
+      #pagebanner.founder-hero-full .container,
+      section.founder-hero-full .container {
+        width: 100% !important;
+        padding: 0 24px !important;
+      }
+      #pagebanner.founder-hero-full .hero-content.founder-hero-text,
+      section.founder-hero-full .hero-content.founder-hero-text {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+    }
+    @media (max-width: 560px) {
       #pagebanner.founder-hero-full,
       section.founder-hero-full {
         background:
