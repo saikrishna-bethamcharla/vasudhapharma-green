@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-05 07:29",
+  "updated": "2026-12-26 09:23",
   "items": [
     {
       "id": "api-amitriptyline-hcl",
@@ -4192,10 +4192,10 @@
       "composition": "",
       "pellet_type": "",
       "product_code": "",
-      "status": "pipeline",
+      "status": "deleted",
       "public_page": "under-development.html",
-      "note": "",
-      "updated_at": "2026-10-05T07:29:50.072Z"
+      "note": "Removed 2026-12-26: not in company product list (Product list VPCL.xlsx, Underdevelopment API sheet).",
+      "updated_at": "2026-12-26T03:53:44.000Z"
     },
     {
       "id": "PR-DEV-006",
@@ -4230,6 +4230,23 @@
       "public_page": "under-development.html",
       "note": "",
       "updated_at": "2026-10-05T07:29:50.072Z"
+    },
+    {
+      "id": "PR-DEV-027",
+      "name": "Edoxaban Tosylate monohydrate",
+      "category": "Under Development",
+      "cas_no": "1229194-11-9",
+      "specifications": "In-House",
+      "dmf_status": "Under Development",
+      "therapeutic": "Anti coagulant",
+      "intermediate_name": "",
+      "composition": "",
+      "pellet_type": "",
+      "product_code": "",
+      "status": "pipeline",
+      "public_page": "under-development.html",
+      "note": "",
+      "updated_at": "2026-12-26T03:53:44.000Z"
     },
     {
       "id": "PR-DEV-008",
@@ -4383,6 +4400,23 @@
       "public_page": "under-development.html",
       "note": "",
       "updated_at": "2026-10-05T07:29:50.073Z"
+    },
+    {
+      "id": "PR-DEV-026",
+      "name": "Oxcarbazepine",
+      "category": "Under Development",
+      "cas_no": "28721-07-5",
+      "specifications": "IP/USP/BP/Ph.Eur",
+      "dmf_status": "Under Development",
+      "therapeutic": "Anti convulsant",
+      "intermediate_name": "",
+      "composition": "",
+      "pellet_type": "",
+      "product_code": "",
+      "status": "pipeline",
+      "public_page": "under-development.html",
+      "note": "",
+      "updated_at": "2026-12-26T03:53:44.000Z"
     },
     {
       "id": "PR-DEV-017",

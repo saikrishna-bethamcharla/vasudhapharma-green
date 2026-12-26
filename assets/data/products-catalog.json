@@ -3779,22 +3779,6 @@
     "dmf_status": "Under Development"
   },
   {
-    "name": "Dexlansoprazole Sesquihydrate",
-    "category": "under-dev",
-    "category_label": "Under Development",
-    "cas": "313640-86-7",
-    "specs": "IP",
-    "filings": "Pipeline / Scale-up",
-    "page": "under-development.html",
-    "therapeutic": "Gastroenterology",
-    "sub_category": "Proton Pump Inhibitor (PPI)",
-    "synonyms": [
-      "Prevacid",
-      "Zoton"
-    ],
-    "dmf_status": "Under Development"
-  },
-  {
     "name": "Dexlansoprazole Anhydrous",
     "category": "under-dev",
     "category_label": "Under Development",
@@ -3824,6 +3808,19 @@
       "Savaysa",
       "Lixiana"
     ],
+    "dmf_status": "Under Development"
+  },
+  {
+    "name": "Edoxaban Tosylate monohydrate",
+    "category": "under-dev",
+    "category_label": "Under Development",
+    "cas": "1229194-11-9",
+    "specs": "In-House",
+    "filings": "",
+    "page": "under-development.html",
+    "therapeutic": "",
+    "sub_category": "",
+    "synonyms": [],
     "dmf_status": "Under Development"
   },
   {
@@ -3962,6 +3959,19 @@
       "Saheli",
       "Centron"
     ],
+    "dmf_status": "Under Development"
+  },
+  {
+    "name": "Oxcarbazepine",
+    "category": "under-dev",
+    "category_label": "Under Development",
+    "cas": "28721-07-5",
+    "specs": "IP/USP/BP/Ph.Eur",
+    "filings": "",
+    "page": "under-development.html",
+    "therapeutic": "",
+    "sub_category": "",
+    "synonyms": [],
     "dmf_status": "Under Development"
   },
   {

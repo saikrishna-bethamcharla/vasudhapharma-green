@@ -145,20 +145,61 @@ if (!is_array($registry) || !isset($registry['items']) || !is_array($registry['i
         }
     }
 
-    // The overview page advertises the same totals.
-    $productsPage = $root . '/products.html';
-    if (is_file($productsPage)) {
-        $checks++;
-        $overview = (string)file_get_contents($productsPage);
-        $sum = 0;
-        if (preg_match_all('/<span class="prod-total">Total:\s*(\d+)<\/span>/i', $overview, $m)) {
-            foreach ($m[1] as $value) $sum += (int)$value;
+    // The overview cards advertise the same totals. Five cards are backed by
+    // registry buckets; "Under Development Intermediates" is a separate
+    // pipeline count declared on its product card
+    // (staff/data/product-cards.json) and is not part of the registry, so it
+    // is checked against that declaration instead of the registry total.
+    // Under Development APIs and Intermediates are separate categories.
+    $declaredTotals = [];
+    $cardsFile = $root . '/staff/data/product-cards.json';
+    if (is_file($cardsFile)) {
+        $cards = json_decode((string)file_get_contents($cardsFile), true);
+        if (is_array($cards)) {
+            foreach ($cards as $card) {
+                if (isset($card['title'], $card['total'])
+                    && preg_match('/(\d+)/', (string)$card['total'], $tm)) {
+                    $declaredTotals[trim((string)$card['title'])] = (int)$tm[1];
+                }
+            }
         }
-        if ($sum !== $total) {
-            vp_fail(sprintf(
-                'Overview: products.html advertises %d catalogue items in total but the registry holds %d.',
-                $sum, $total
-            ));
+    }
+    $bucketLabels = [];
+    foreach (staff_catalog_page_map() as $def) {
+        $bucketLabels[html_entity_decode($def['label'], ENT_QUOTES, 'UTF-8')] = $def['bucket'];
+    }
+    foreach (['products.html', 'index.html'] as $overviewPage) {
+        $path = $root . '/' . $overviewPage;
+        if (!is_file($path)) continue;
+        $checks++;
+        $overview = (string)file_get_contents($path);
+        if (!preg_match_all('/<h3>\s*(.*?)\s*<\/h3>\s*<span class="prod-total">Total:\s*(\d+)<\/span>/is', $overview, $m, PREG_SET_ORDER)) {
+            vp_fail('Overview: ' . $overviewPage . ' has no product card totals.');
+            continue;
+        }
+        foreach ($m as $cardMatch) {
+            $title = trim(html_entity_decode(strip_tags($cardMatch[1]), ENT_QUOTES, 'UTF-8'));
+            $advertised = (int)$cardMatch[2];
+            if (isset($bucketLabels[$title])) {
+                if ($advertised !== $counts[$bucketLabels[$title]]) {
+                    vp_fail(sprintf(
+                        'Overview: %s card "%s" advertises %d but the registry holds %d — save the Marketing desk again.',
+                        $overviewPage, $title, $advertised, $counts[$bucketLabels[$title]]
+                    ));
+                }
+            } elseif (isset($declaredTotals[$title])) {
+                if ($advertised !== $declaredTotals[$title]) {
+                    vp_fail(sprintf(
+                        'Overview: %s card "%s" advertises %d but staff/data/product-cards.json declares %d.',
+                        $overviewPage, $title, $advertised, $declaredTotals[$title]
+                    ));
+                }
+            } else {
+                vp_fail(sprintf(
+                    'Overview: %s card "%s" (Total: %d) matches no registry bucket and no declared product card.',
+                    $overviewPage, $title, $advertised
+                ));
+            }
         }
     }
 }

@@ -570,17 +570,43 @@ function staff_sync_html_product_catalogs($data, $siteRoot) {
   $buckets = staff_catalog_partition($items);
   $pages = staff_catalog_page_map();
 
-  // 1. Update the per-category totals on the products overview page.
-  $prodFile = $siteRoot . '/products.html';
-  if (is_file($prodFile)) {
+  // 1. Update the per-category totals on the overview cards. The same cards
+  // render on products.html and index.html, and their stored definitions in
+  // staff/data/product-cards.json are what a product-card save re-renders
+  // from — update all three or a later save reverts the totals. Cards with
+  // no registry bucket (Under Development Intermediates, CMO / CDMO) keep
+  // their declared totals; APIs and intermediates are separate categories.
+  $labelCounts = [];
+  foreach ($pages as $def) {
+    $labelCounts[html_entity_decode($def['label'], ENT_QUOTES, 'UTF-8')] = count($buckets[$def['bucket']]);
+  }
+  foreach (['products.html', 'index.html'] as $overviewPage) {
+    $prodFile = $siteRoot . '/' . $overviewPage;
+    if (!is_file($prodFile)) continue;
     $c = file_get_contents($prodFile);
-    foreach ($pages as $page => $def) {
-      $count = count($buckets[$def['bucket']]);
-      $pattern = '/(<h3>\s*' . preg_quote($def['label'], '/') . '\s*<\/h3>\s*<span class="prod-total">Total:\s*)\d+(<\/span>)/i';
+    foreach ($labelCounts as $label => $count) {
+      $labelPattern = str_replace('&', '(?:&|&amp;)', preg_quote($label, '/'));
+      $pattern = '/(<h3>\s*' . $labelPattern . '\s*<\/h3>\s*<span class="prod-total">Total:\s*)\d+(<\/span>)/i';
       $c = preg_replace($pattern, '${1}' . $count . '${2}', $c);
     }
     if (@file_put_contents($prodFile, $c, LOCK_EX) === false) {
-      $problems[] = 'products.html (not writable — category totals left stale)';
+      $problems[] = $overviewPage . ' (not writable — category totals left stale)';
+    }
+  }
+  $cardsFile = $siteRoot . '/staff/data/product-cards.json';
+  if (is_file($cardsFile)) {
+    $cards = json_decode((string)file_get_contents($cardsFile), true);
+    if (is_array($cards)) {
+      foreach ($cards as $i => $card) {
+        $title = trim((string)($card['title'] ?? ''));
+        if (isset($labelCounts[$title])) {
+          $cards[$i]['total'] = 'Total: ' . $labelCounts[$title];
+        }
+      }
+      $json = json_encode($cards, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+      if ($json === false || @file_put_contents($cardsFile, $json . "\n", LOCK_EX) === false) {
+        $problems[] = 'staff/data/product-cards.json (not writable — card totals left stale)';
+      }
     }
   }
 
